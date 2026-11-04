@@ -23,6 +23,66 @@ export type Database = {
   };
   public: {
     Tables: {
+      assignment_submissions: {
+        Row: {
+          created_at: string;
+          day_number: number;
+          demo_url: string | null;
+          feedback: string | null;
+          github_url: string | null;
+          graded_at: string | null;
+          id: string;
+          score: number | null;
+          screenshot_paths: NonNullable<Json>;
+          status: string;
+          submission_notes: string | null;
+          submitted_at: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day_number: number;
+          demo_url?: string | null;
+          feedback?: string | null;
+          github_url?: string | null;
+          graded_at?: string | null;
+          id?: string;
+          score?: number | null;
+          screenshot_paths?: NonNullable<Json>;
+          status?: string;
+          submission_notes?: string | null;
+          submitted_at?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          day_number?: number;
+          demo_url?: string | null;
+          feedback?: string | null;
+          github_url?: string | null;
+          graded_at?: string | null;
+          id?: string;
+          score?: number | null;
+          screenshot_paths?: NonNullable<Json>;
+          status?: string;
+          submission_notes?: string | null;
+          submitted_at?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "assignment_submissions_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       curriculum_days: {
         Row: {
           assignment_description: string;

@@ -1,22 +1,22 @@
-import { ClipboardList } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { StageStub } from "@/components/stage-stub";
+import { AssignmentsExplorer } from "@/components/assignments/assignments-explorer";
+import { getAssignments, computePhaseGateSummaries } from "@/lib/assignments-data";
 
-export default function AssignmentsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AssignmentsPage() {
+  const assignments = await getAssignments();
+  const phaseGates = computePhaseGateSummaries(assignments);
+  const submittedOrBetter = assignments.filter((a) => a.status !== "not_started" && a.status !== "in_progress").length;
+  const passed = assignments.filter((a) => a.status === "passed").length;
+
   return (
     <div>
-      <PageHeader title="Assignments" description="Submit work and track grading against clear acceptance criteria." />
-      <StageStub
-        icon={ClipboardList}
+      <PageHeader
         title="Assignments"
-        stage={6}
-        whatItWillDo={[
-          "Submit GitHub links, demo URLs, and screenshots for each assignment",
-          "Track status from Not Started through Passed",
-          "See mentor feedback, scores, and revision requirements",
-          "Filter by category: coding, debugging, algorithms, architecture, AI, startup",
-        ]}
+        description={`${submittedOrBetter} submitted, ${passed} passed, out of ${assignments.length} assignments.`}
       />
+      <AssignmentsExplorer assignments={assignments} phaseGates={phaseGates} />
     </div>
   );
 }
