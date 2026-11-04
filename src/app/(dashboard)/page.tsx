@@ -11,6 +11,8 @@ import { getPhaseForDay } from "@/config/phases";
 import { formatLearningDate, PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
 import { getDashboardData } from "@/lib/dashboard-data";
 import { getMotivationMessage } from "@/lib/motivation";
+import { getDailyLearningData } from "@/lib/daily-learning-data";
+import { DayTypeBadge } from "@/components/roadmap/day-badges";
 
 // Reads live DB state and "today"'s date on every request — must never be statically cached.
 export const dynamic = "force-dynamic";
@@ -23,6 +25,7 @@ function formatHours(minutes: number): string {
 export default async function OverviewPage() {
   const data = await getDashboardData();
   const { currentDayNumber, startDate } = data;
+  const todayLearning = await getDailyLearningData(currentDayNumber);
   const today = data.last7Days[data.last7Days.length - 1]?.date ?? startDate;
   const phase = getPhaseForDay(currentDayNumber);
   const motivation = getMotivationMessage({
@@ -96,17 +99,37 @@ export default async function OverviewPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card className="border-dashed">
-          <CardContent className="flex items-start gap-3 py-6">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-              <BookOpenCheck className="size-4.5" />
-            </span>
-            <div>
-              <p className="text-sm font-medium">Today&apos;s Learning</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Today&apos;s objectives, tasks, and timer arrive in Stage 5, once the curriculum (Stage 4) is seeded.
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Today&apos;s Learning</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {todayLearning.day ? (
+              <div className="flex items-start gap-3">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                  <BookOpenCheck className="size-4.5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1 flex items-center gap-2">
+                    <DayTypeBadge dayType={todayLearning.day.dayType} />
+                  </div>
+                  <p className="truncate text-sm font-medium">{todayLearning.day.topic}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {todayLearning.progress.completedTaskIndices.length} / {todayLearning.day.tasks.length} tasks
+                    checked
+                  </p>
+                  <Button asChild size="sm" variant="outline" className="mt-3 gap-1.5">
+                    <Link href="/daily">
+                      Open Today&apos;s Plan <ArrowRight className="size-3.5" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Today&apos;s content hasn&apos;t been written yet — check the Roadmap for what&apos;s available.
               </p>
-            </div>
+            )}
           </CardContent>
         </Card>
         <Card className="border-dashed">
