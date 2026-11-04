@@ -1,0 +1,1228 @@
+{
+  "phaseNumber": 4,
+  "title": "Frontend Product Engineering",
+  "focus": "Next.js and production-grade frontend apps",
+  "startDay": 91,
+  "endDay": 120,
+  "days": [
+    {
+      "dayNumber": 91,
+      "dayType": "learning",
+      "topic": "Introduction to Next.js and the App Router",
+      "subtopic": "Why a React framework, and how App Router projects are structured",
+      "objectives": [
+        "Explain what Next.js adds on top of plain React",
+        "Create a new Next.js App Router project",
+        "Understand the file-based routing convention (app/ folder, page.tsx, layout.tsx)"
+      ],
+      "concepts": [
+        "Why frameworks exist: routing, data fetching, and build tooling solved for you",
+        "File-based routing in the App Router",
+        "page.tsx vs layout.tsx vs route groups",
+        "The project folder structure Next.js expects"
+      ],
+      "tasks": [
+        "Create a new Next.js App Router project with TypeScript and Tailwind enabled",
+        "Explore the generated app/ folder and identify page.tsx and layout.tsx",
+        "Create two new routes (e.g. /about and /contact) by adding folders with page.tsx files",
+        "Run the dev server and navigate between your new pages",
+        "Write a short note comparing this to plain React Router from Phase 3's capstone"
+      ],
+      "exercises": [
+        "Add a nested route (e.g. /blog/first-post) and confirm the URL matches the folder structure",
+        "Break a route on purpose (typo a folder name) and observe the 404 page"
+      ],
+      "assignmentTitle": "First Next.js Project",
+      "assignmentDescription": "Create a Next.js App Router project with at least 3 working routes (home, about, and one nested route), each with distinct content.",
+      "deliverable": "A running Next.js project with 3+ working routes, pushed to GitHub.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 90: Phase 3 assessment"],
+      "resources": [{ "title": "Next.js Docs: Routing Fundamentals", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/routing" }],
+      "completionCriteria": [
+        "The project runs locally without errors",
+        "At least 3 routes work correctly, including one nested route",
+        "The project is pushed to GitHub"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain file-based routing to someone who only knows React Router?",
+        "Do I understand the difference between page.tsx and layout.tsx?"
+      ]
+    },
+    {
+      "dayNumber": 92,
+      "dayType": "learning",
+      "topic": "Routing and Layouts in Next.js",
+      "subtopic": "Shared layouts, nested layouts, and navigation",
+      "objectives": [
+        "Build a shared layout that wraps multiple pages",
+        "Nest layouts for section-specific UI",
+        "Navigate between pages using the Link component"
+      ],
+      "concepts": [
+        "Root layout vs nested layouts",
+        "Why Link is used instead of <a> for internal navigation",
+        "Shared UI (nav bars, footers) living in layouts, not repeated per page"
+      ],
+      "tasks": [
+        "Build a root layout with a shared navigation bar and footer",
+        "Add a nested layout for a section of your site (e.g. all /blog/* pages share a sidebar)",
+        "Replace every internal <a> tag with Next.js's Link component",
+        "Add an active-link style that highlights the current page in your nav",
+        "Test that layouts persist (don't remount) when navigating between pages that share them"
+      ],
+      "exercises": [
+        "Add a loading indicator that only appears briefly during client-side navigation",
+        "Create a route group (parentheses folder) to organize routes without affecting the URL"
+      ],
+      "assignmentTitle": "Shared Layout System",
+      "assignmentDescription": "Build a root layout and at least one nested layout for your 3-route project, with working navigation and an active-link highlight.",
+      "deliverable": "A project with a working shared layout, nested layout, and highlighted active navigation link.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 91: Introduction to Next.js"],
+      "resources": [{ "title": "Next.js Docs: Layouts and Pages", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/routing/layouts-and-templates" }],
+      "completionCriteria": [
+        "The root layout renders on every page",
+        "The nested layout only renders for its section",
+        "The active link is correctly highlighted based on the current route"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand why layouts don't remount on navigation?",
+        "Could I explain route groups to someone new to Next.js?"
+      ]
+    },
+    {
+      "dayNumber": 93,
+      "dayType": "learning",
+      "topic": "Server Components vs Client Components",
+      "subtopic": "Choosing where your code runs",
+      "objectives": [
+        "Explain the difference between a Server Component and a Client Component",
+        "Decide when a component needs the 'use client' directive",
+        "Avoid common mistakes mixing server-only and client-only code"
+      ],
+      "concepts": [
+        "Server Components render on the server and send HTML, not JS, to the browser",
+        "Client Components are needed for interactivity (state, effects, event handlers)",
+        "The 'use client' directive and where to place it",
+        "Passing data from Server Components to Client Components as props"
+      ],
+      "tasks": [
+        "Identify which of your existing components need to be Client Components (anything with useState, useEffect, or onClick) and add 'use client'",
+        "Build a Server Component that fetches or computes data and passes it to a Client Component for interactivity",
+        "Deliberately try to use useState in a Server Component and read the error",
+        "Write a short note explaining, in your own words, why Next.js defaults to Server Components",
+        "Review your Day 91-92 project and convert any component that doesn't need interactivity back to a Server Component"
+      ],
+      "exercises": [
+        "Build a 'like button' Client Component that receives an initial count as a prop from a Server Component parent"
+      ],
+      "assignmentTitle": "Server/Client Component Audit",
+      "assignmentDescription": "Audit your project so far: correctly mark every interactive component as a Client Component, and keep everything else as a Server Component, with a written note explaining each decision.",
+      "deliverable": "A project where every component is correctly marked, plus a written explanation of each Client Component's purpose.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 92: Routing and layouts"],
+      "resources": [{ "title": "Next.js Docs: Server and Client Components", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/rendering/composition-patterns" }],
+      "completionCriteria": [
+        "Every interactive component correctly has 'use client'",
+        "No Server Component uses hooks or browser-only APIs",
+        "The written explanation correctly justifies each Client Component"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I decide, without guessing, whether a new component needs 'use client'?",
+        "Do I understand what information can and can't cross the server/client boundary?"
+      ]
+    },
+    {
+      "dayNumber": 94,
+      "dayType": "practice",
+      "topic": "Practice: Building a Multi-Page Next.js Site",
+      "subtopic": "Combining routing, layouts, and component types",
+      "objectives": [
+        "Practice building a small multi-page site end to end without step-by-step instructions",
+        "Reinforce Server/Client Component decisions in a fresh context"
+      ],
+      "concepts": [
+        "Planning a site's page structure before building it"
+      ],
+      "tasks": [
+        "Plan a 5-page personal site (home, about, projects, blog index, contact) on paper first",
+        "Build all 5 pages with a shared layout and working navigation",
+        "Add at least one Client Component (e.g. a contact form with local state, no real submission yet)",
+        "Make the site responsive using Tailwind, reusing Phase 3 skills",
+        "Deploy nothing yet — just confirm everything works locally across all 5 pages"
+      ],
+      "exercises": [
+        "Add a dynamic route (e.g. /projects/[slug]) that renders different content based on the URL parameter"
+      ],
+      "assignmentTitle": "Five-Page Practice Site",
+      "assignmentDescription": "Build and push a 5-page Next.js site with shared layout, working navigation, one dynamic route, and at least one Client Component.",
+      "deliverable": "A working 5-page site on GitHub, including a dynamic route.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 93: Server vs Client Components"],
+      "resources": [{ "title": "Next.js Docs: Dynamic Routes", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/routing/dynamic-routes" }],
+      "completionCriteria": [
+        "All 5 pages render correctly with shared navigation",
+        "The dynamic route correctly reads its URL parameter",
+        "The site is responsive on mobile and desktop widths"
+      ],
+      "selfAssessmentQuestions": [
+        "Did planning the page structure first make building faster?",
+        "How confident do I feel setting up a new Next.js site without a tutorial now?"
+      ]
+    },
+    {
+      "dayNumber": 95,
+      "dayType": "learning",
+      "topic": "Data Fetching in Next.js",
+      "subtopic": "Fetching data in Server Components",
+      "objectives": [
+        "Fetch data directly inside an async Server Component",
+        "Understand caching basics for fetch requests in Next.js",
+        "Pass fetched data down to child components"
+      ],
+      "concepts": [
+        "async Server Components and awaiting data directly in the component",
+        "Next.js's fetch caching behavior (and when to opt out with no-store)",
+        "Fetching from an external API vs your own backend (none yet — simulate with a public API or local JSON)"
+      ],
+      "tasks": [
+        "Convert one of your pages into an async Server Component that fetches data (use a public API like a free joke/quote API, or a local JSON file)",
+        "Render the fetched data as a list",
+        "Experiment with cache: 'no-store' vs the default caching and observe the difference by changing your data source between loads",
+        "Handle the case where the fetch fails (basic error message, full error boundaries come next)",
+        "Write a short note on where you'd fetch data from once you have your own backend (Phase 5)"
+      ],
+      "exercises": [
+        "Fetch a list, then fetch details for one item based on a dynamic route parameter"
+      ],
+      "assignmentTitle": "Server-Side Data Fetching",
+      "assignmentDescription": "Add a page that fetches a list of items from a public API or local JSON directly in an async Server Component, renders them, and handles a basic fetch failure.",
+      "deliverable": "A working page demonstrating server-side data fetching with basic error handling.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 94: Multi-page practice site"],
+      "resources": [{ "title": "Next.js Docs: Fetching Data", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/data-fetching/fetching-caching-and-revalidating" }],
+      "completionCriteria": [
+        "Data is correctly fetched inside an async Server Component",
+        "The fetched data renders correctly as a list",
+        "A fetch failure shows a basic error message instead of crashing"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between fetching in a Server Component versus a traditional useEffect fetch?",
+        "Do I understand roughly when Next.js caches a fetch and when it doesn't?"
+      ]
+    },
+    {
+      "dayNumber": 96,
+      "dayType": "project",
+      "topic": "Project: Blog-Style Site with Data Fetching (Part 1)",
+      "subtopic": "A real project combining routing, layouts, and data fetching",
+      "objectives": [
+        "Build a small blog-style site that fetches and displays a list of posts",
+        "Apply this week's skills in one cohesive project"
+      ],
+      "concepts": [
+        "Combining a list page and a detail page using dynamic routes"
+      ],
+      "tasks": [
+        "Plan a blog site: a home page listing posts, and a dynamic [slug] page showing one post's full content",
+        "Store your posts as a local JSON array (title, slug, summary, content, date) since you don't have a backend yet",
+        "Build the list page as an async Server Component that reads and renders the posts",
+        "Build the dynamic detail page that finds the matching post by slug",
+        "Add a 'post not found' state for an invalid slug"
+      ],
+      "exercises": [
+        "Sort posts by date, newest first"
+      ],
+      "assignmentTitle": "Blog-Style Site (Part 1)",
+      "assignmentDescription": "Build project06.tsx (a Next.js project) with a post list page and a working dynamic detail page reading from local JSON data.",
+      "deliverable": "A working blog list + detail page flow, tested with at least 5 sample posts.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 95: Data fetching"],
+      "resources": [],
+      "completionCriteria": [
+        "The list page correctly shows all posts",
+        "The detail page correctly shows the right post for a given slug",
+        "An invalid slug shows a clear 'not found' message instead of crashing"
+      ],
+      "selfAssessmentQuestions": [
+        "Did using local JSON instead of a real API make this easier to focus on routing and rendering?",
+        "What would need to change here once I have a real backend?"
+      ]
+    },
+    {
+      "dayNumber": 97,
+      "dayType": "review",
+      "topic": "Project: Blog-Style Site (Part 2) + Week Review",
+      "subtopic": "Polishing the blog project and reviewing this week",
+      "objectives": [
+        "Finish and polish the blog-style site",
+        "Review Next.js routing, layouts, components, and data fetching from this week"
+      ],
+      "concepts": [
+        "Polish: metadata, empty states, and code cleanliness"
+      ],
+      "tasks": [
+        "Add basic page metadata (title, description) to the list and detail pages using Next.js's metadata API",
+        "Add an empty state for when there are zero posts",
+        "Push the finished blog site to GitHub with a clear commit message",
+        "Re-explain Server vs Client Components from memory, then check your explanation against Day 93's notes",
+        "Write a short weekly reflection: what clicked, what's still unclear about the App Router"
+      ],
+      "exercises": [
+        "Add a simple 'related posts' section showing 2 other posts on the detail page"
+      ],
+      "assignmentTitle": "Week Wrap-Up: Blog Site",
+      "assignmentDescription": "Finish and push the blog-style site with metadata and an empty state, then write a short weekly reflection.",
+      "deliverable": "A finished, pushed blog site plus a written weekly reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 96: Blog-style site (Part 1)"],
+      "resources": [{ "title": "Next.js Docs: Metadata", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/optimizing/metadata" }],
+      "completionCriteria": [
+        "Metadata is set correctly on both page types",
+        "The empty state displays correctly when there are no posts",
+        "The project is pushed to GitHub with a genuine reflection written"
+      ],
+      "selfAssessmentQuestions": [
+        "Which part of the App Router model am I still fuzzy on?",
+        "Could I rebuild this blog site's routing from scratch without notes?"
+      ]
+    },
+    {
+      "dayNumber": 98,
+      "dayType": "learning",
+      "topic": "Loading States and Suspense",
+      "subtopic": "Showing feedback while data loads",
+      "objectives": [
+        "Use Next.js's loading.tsx file convention for route-level loading states",
+        "Use React Suspense boundaries for component-level loading",
+        "Build a skeleton loading UI"
+      ],
+      "concepts": [
+        "The loading.tsx file convention and automatic Suspense wrapping",
+        "Suspense boundaries around slow-loading components",
+        "Skeleton screens vs spinners"
+      ],
+      "tasks": [
+        "Add a loading.tsx file to your blog list route and observe it during navigation (simulate slowness with an artificial delay)",
+        "Wrap one slow component in its own Suspense boundary with a fallback",
+        "Build a simple skeleton UI (gray placeholder blocks) matching your post list's shape",
+        "Compare the user experience of a spinner versus a skeleton screen",
+        "Remove the artificial delay once you've confirmed the loading states work"
+      ],
+      "exercises": [
+        "Add a loading state to the blog detail page separately from the list page"
+      ],
+      "assignmentTitle": "Loading States Practice",
+      "assignmentDescription": "Add a route-level loading.tsx and at least one component-level Suspense boundary with a skeleton fallback to your blog project.",
+      "deliverable": "A project demonstrating both route-level and component-level loading states.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 97: Blog site review"],
+      "resources": [{ "title": "Next.js Docs: Loading UI and Streaming", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming" }],
+      "completionCriteria": [
+        "The route-level loading state displays during navigation",
+        "The Suspense boundary correctly shows its fallback while loading",
+        "The skeleton UI reasonably matches the loaded content's shape"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between loading.tsx and a manual Suspense boundary?",
+        "Does a skeleton screen actually feel faster to me than a spinner?"
+      ]
+    },
+    {
+      "dayNumber": 99,
+      "dayType": "learning",
+      "topic": "Error Boundaries and Error Handling in Next.js",
+      "subtopic": "Gracefully handling things going wrong",
+      "objectives": [
+        "Use Next.js's error.tsx file convention for route-level error handling",
+        "Build a user-friendly error UI with a retry option",
+        "Distinguish expected errors (handled in code) from unexpected ones (caught by error boundaries)"
+      ],
+      "concepts": [
+        "The error.tsx file convention (must be a Client Component)",
+        "The reset() function for retrying after an error",
+        "not-found.tsx for 404-style 'not found' pages"
+      ],
+      "tasks": [
+        "Add an error.tsx to your blog route and deliberately throw an error to test it",
+        "Add a reset button that calls the provided reset() function",
+        "Add a custom not-found.tsx page for your dynamic blog route",
+        "Review where you used plain 'not found' text in Day 96/97 and upgrade it to use Next.js's notFound() function instead",
+        "Write a short note on the difference between an error.tsx boundary and your own try/catch from Phase 1"
+      ],
+      "exercises": [
+        "Add a global error.tsx at the root of the app for errors outside any specific route"
+      ],
+      "assignmentTitle": "Error Handling Upgrade",
+      "assignmentDescription": "Add error.tsx and not-found.tsx to your blog project, each tested by deliberately triggering the error or missing-post case.",
+      "deliverable": "A project with working error.tsx and not-found.tsx pages, both verified by deliberately triggering them.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 98: Loading states"],
+      "resources": [{ "title": "Next.js Docs: Error Handling", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/routing/error-handling" }],
+      "completionCriteria": [
+        "error.tsx correctly catches a deliberately thrown error",
+        "The reset button successfully retries",
+        "not-found.tsx correctly displays for a missing blog post"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain when error.tsx fires versus when I should handle an error manually?",
+        "Is my error UI something that wouldn't scare or confuse a real user?"
+      ]
+    },
+    {
+      "dayNumber": 100,
+      "dayType": "learning",
+      "topic": "Forms in Next.js",
+      "subtopic": "Server Actions for form handling",
+      "objectives": [
+        "Build a form that submits using a Server Action",
+        "Understand the basic flow: form submission -> server function -> response",
+        "Show a pending/submitting state during a Server Action"
+      ],
+      "concepts": [
+        "Server Actions: functions marked 'use server' that run on the server when a form submits",
+        "The useFormStatus and useActionState hooks for pending state and results",
+        "Progressive enhancement: forms that work even before JavaScript loads"
+      ],
+      "tasks": [
+        "Build a simple contact form using a Server Action that logs the submitted data on the server",
+        "Add a pending state to the submit button using useFormStatus",
+        "Return a success message from the Server Action and display it using useActionState",
+        "Compare this to how you would have built the same form with a Client Component and fetch in Phase 3",
+        "Write a short note on when you'd choose a Server Action versus a client-side fetch"
+      ],
+      "exercises": [
+        "Add a second field to the form and pass both values to the Server Action"
+      ],
+      "assignmentTitle": "Server Action Form",
+      "assignmentDescription": "Build a working contact form using a Server Action, with a pending state and a success message shown after submission.",
+      "deliverable": "A working form that submits via a Server Action and shows pending and success states.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 99: Error handling"],
+      "resources": [{ "title": "Next.js Docs: Forms", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/data-fetching/forms-and-mutations" }],
+      "completionCriteria": [
+        "The form successfully submits through a Server Action",
+        "A pending state displays while submitting",
+        "A success message displays after a successful submission"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain what 'use server' does to a function?",
+        "Do I understand why this form would still partially work without JavaScript?"
+      ]
+    },
+    {
+      "dayNumber": 101,
+      "dayType": "learning",
+      "topic": "Form Validation Patterns",
+      "subtopic": "Validating input on both the client and the server",
+      "objectives": [
+        "Add client-side validation for immediate feedback",
+        "Add server-side validation as the real source of truth",
+        "Display field-specific error messages clearly"
+      ],
+      "concepts": [
+        "Why client-side validation alone is never enough (it can be bypassed)",
+        "Validating inside a Server Action before processing data",
+        "Returning field-level errors from a Server Action"
+      ],
+      "tasks": [
+        "Add basic client-side validation to your Day 100 form (required fields, email format)",
+        "Add matching server-side validation inside the Server Action, rejecting invalid data",
+        "Return specific error messages per field from the Server Action and display them under each field",
+        "Deliberately bypass client-side validation (e.g. by disabling JavaScript briefly or submitting bad data another way) and confirm server-side validation still catches it",
+        "Write a short note on why both layers of validation matter"
+      ],
+      "exercises": [
+        "Add a minimum-length validation rule to a text field with a clear error message"
+      ],
+      "assignmentTitle": "Two-Layer Form Validation",
+      "assignmentDescription": "Add matching client-side and server-side validation to your contact form, with field-specific error messages, and prove the server-side check works even if the client-side check is bypassed.",
+      "deliverable": "A form with working two-layer validation and a short note explaining the test that proved the server-side layer works.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 100: Server Action form"],
+      "resources": [],
+      "completionCriteria": [
+        "Client-side validation gives immediate feedback on invalid input",
+        "Server-side validation independently rejects invalid data",
+        "Error messages are specific to each field, not a single generic message"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain to a beginner why skipping server-side validation is risky?",
+        "Are my error messages genuinely helpful, or just technically correct?"
+      ]
+    },
+    {
+      "dayNumber": 102,
+      "dayType": "practice",
+      "topic": "Practice: Forms with Validation and Error States",
+      "subtopic": "Mixed practice combining this week's form skills",
+      "objectives": [
+        "Build a second, different form from scratch without step-by-step guidance",
+        "Reinforce Server Actions, validation, and error display"
+      ],
+      "concepts": [
+        "Applying a learned pattern to a new, unfamiliar form shape"
+      ],
+      "tasks": [
+        "Build a 'newsletter signup' form (email only) using a Server Action with validation",
+        "Build a 'feedback rating' form (a short comment plus a 1-5 rating) using a Server Action with validation",
+        "Add pending and success states to both forms",
+        "Review both forms for duplicated logic and extract a shared validation helper if useful",
+        "Time yourself building the second form and compare to how long the first one took"
+      ],
+      "exercises": [
+        "Add a 'thank you' redirect or message after successful newsletter signup"
+      ],
+      "assignmentTitle": "Two More Forms",
+      "assignmentDescription": "Build a newsletter signup form and a feedback rating form, both using Server Actions with validation, pending states, and success messages.",
+      "deliverable": "Two additional working, validated forms pushed to your project.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 101: Form validation patterns"],
+      "resources": [],
+      "completionCriteria": [
+        "Both forms correctly validate and submit via Server Actions",
+        "Both forms show pending and success states",
+        "Any duplicated validation logic has been extracted into a shared helper"
+      ],
+      "selfAssessmentQuestions": [
+        "Was the second form noticeably faster to build than the first?",
+        "What form-building step do I still need to slow down and think through carefully?"
+      ]
+    },
+    {
+      "dayNumber": 103,
+      "dayType": "project",
+      "topic": "Project: Feedback Form App (Part 1)",
+      "subtopic": "A small real app combining this week's form and data skills",
+      "objectives": [
+        "Build an app where submitted feedback is stored and then displayed",
+        "Combine Server Actions, validation, and server-side data fetching"
+      ],
+      "concepts": [
+        "Storing data in memory or a local JSON file as a stand-in for a real database (Phase 6 brings real databases)"
+      ],
+      "tasks": [
+        "Plan a Feedback Form App: a form to submit feedback (name, comment, rating), and a page listing all submitted feedback",
+        "Build the submission form with validation using a Server Action",
+        "Store submissions in a simple in-memory array or append to a local JSON file on the server",
+        "Build the list page that reads and displays all submissions, newest first",
+        "Use revalidatePath (or a simple refresh) so the list page updates after a new submission"
+      ],
+      "exercises": [
+        "Add an average rating calculation at the top of the list page"
+      ],
+      "assignmentTitle": "Feedback Form App (Part 1)",
+      "assignmentDescription": "Build project07.tsx (a Next.js project): a validated feedback submission form plus a list page showing all submissions and the average rating.",
+      "deliverable": "A working feedback app where new submissions appear in the list without a manual server restart.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 102: Forms practice", "Day 95: Data fetching"],
+      "resources": [{ "title": "Next.js Docs: revalidatePath", "type": "docs", "url": "https://nextjs.org/docs/app/api-reference/functions/revalidatePath" }],
+      "completionCriteria": [
+        "Submitting feedback correctly validates and stores the entry",
+        "The list page correctly shows all submissions after a new one is added",
+        "The average rating is calculated correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I understand why the list needed to 'revalidate' after a submission?",
+        "What would I need to change here once I have a real database in Phase 6?"
+      ]
+    },
+    {
+      "dayNumber": 104,
+      "dayType": "assessment",
+      "topic": "Project: Feedback Form App (Part 2) + Week Assessment",
+      "subtopic": "Polishing the feedback app and testing this week's skills",
+      "objectives": [
+        "Finish and polish the Feedback Form App",
+        "Demonstrate this week's skills (loading, errors, forms, validation) in a self-assessment"
+      ],
+      "concepts": [
+        "Final polish: empty states, loading states, and error handling together in one app"
+      ],
+      "tasks": [
+        "Add a loading state to the feedback list page and an error.tsx for the whole route",
+        "Add an empty state for when there's no feedback yet",
+        "Push the finished app to GitHub with a clear commit message",
+        "Complete a self-assessment: build one new small form with validation, from memory, without referring to past code",
+        "Grade yourself honestly using the grading bands and note anything you'll revisit before next week"
+      ],
+      "exercises": [
+        "Add simple client-side character-count feedback on the comment field as the user types"
+      ],
+      "assignmentTitle": "Week Assessment: Feedback App + Skills Check",
+      "assignmentDescription": "Finish and push the Feedback Form App with loading/empty/error states, then complete one new self-assessment form from memory with an honest self-graded score.",
+      "deliverable": "A finished, pushed Feedback Form App plus one self-assessment form and a self-graded score.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 103: Feedback Form App (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "Loading, empty, and error states are all handled in the feedback app",
+        "The project is pushed to GitHub",
+        "The self-assessment form is attempted honestly from memory"
+      ],
+      "selfAssessmentQuestions": [
+        "Which part of form handling (Server Actions, validation, or state) is strongest for me now?",
+        "What would I score myself this week, and why?"
+      ]
+    },
+    {
+      "dayNumber": 105,
+      "dayType": "learning",
+      "topic": "Authentication UI Patterns",
+      "subtopic": "Designing sign-in, sign-up, and protected-page UI (no real backend yet)",
+      "objectives": [
+        "Build sign-in and sign-up form UIs following common patterns",
+        "Design a 'protected page' placeholder experience for signed-out users",
+        "Understand, at a UI level, what a real auth system will need later"
+      ],
+      "concepts": [
+        "Common auth UI patterns: sign in, sign up, forgot password, signed-out placeholder",
+        "Where real authentication will plug in later (Stage 9-style, previewed here at the UI level only)",
+        "Client-side-only 'fake' auth state for now (a variable, not real security) purely to practice the UI"
+      ],
+      "tasks": [
+        "Build a sign-in form UI (email + password) with validation, with a Server Action that currently just simulates success",
+        "Build a sign-up form UI with the same pattern",
+        "Build a simple 'signed out' placeholder component shown on pages that will eventually require auth",
+        "Write a clear comment in your code marking this as UI-only, not real authentication yet",
+        "Research (reading only, no implementation) how a real provider like Supabase Auth would plug into these same forms"
+      ],
+      "exercises": [
+        "Add a 'forgot password' form UI, following the same validated-form pattern"
+      ],
+      "assignmentTitle": "Authentication UI Set",
+      "assignmentDescription": "Build sign-in, sign-up, and forgot-password form UIs with validation, clearly marked as UI-only placeholders for now, plus a signed-out placeholder component.",
+      "deliverable": "Three working auth-related form UIs and one signed-out placeholder component.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 101: Form validation patterns"],
+      "resources": [],
+      "completionCriteria": [
+        "All three auth forms validate correctly",
+        "The signed-out placeholder renders clearly and makes sense in context",
+        "Code clearly documents that this is UI-only, not real authentication"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I have a rough mental model of where real authentication will plug into these forms later?",
+        "Are these forms good enough to reuse directly in my capstone project?"
+      ]
+    },
+    {
+      "dayNumber": 106,
+      "dayType": "learning",
+      "topic": "Dashboard Design Patterns and Reusable Components",
+      "subtopic": "Building a component library for dashboard-style apps",
+      "objectives": [
+        "Identify common dashboard UI patterns (stat cards, nav sidebar, data tables)",
+        "Build a small library of reusable components for these patterns",
+        "Practice component composition from Phase 3 in a dashboard context"
+      ],
+      "concepts": [
+        "Common SaaS dashboard anatomy: sidebar, topbar, stat cards, content area",
+        "Designing components to be reusable across different data, not hardcoded"
+      ],
+      "tasks": [
+        "Build a reusable StatCard component that accepts a label, value, and icon as props",
+        "Build a reusable Sidebar component with a list of nav items passed as props",
+        "Build a reusable simple DataTable component that renders rows and columns from an array of objects",
+        "Compose all three into a mock dashboard page with sample data",
+        "Write a short note on what makes a component 'reusable' versus 'one-off'"
+      ],
+      "exercises": [
+        "Add a loading skeleton variant to the StatCard component"
+      ],
+      "assignmentTitle": "Dashboard Component Library",
+      "assignmentDescription": "Build StatCard, Sidebar, and DataTable as reusable components, then compose them into a single mock dashboard page using sample data.",
+      "deliverable": "A mock dashboard page built entirely from your 3 reusable components.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 94: Multi-page practice site"],
+      "resources": [],
+      "completionCriteria": [
+        "All three components correctly accept props and render different data without code changes",
+        "The mock dashboard page composes all three components correctly",
+        "Components are organized in their own files, not inline in the page"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I reuse these exact components in a completely different project?",
+        "Which component design decision am I least sure about?"
+      ]
+    },
+    {
+      "dayNumber": 107,
+      "dayType": "project",
+      "topic": "Capstone Planning: Pick Your SaaS Idea + Routing/Layout Shell",
+      "subtopic": "Starting the Phase 4 capstone project",
+      "objectives": [
+        "Choose a simple SaaS product idea to build for the rest of the phase",
+        "Plan its core pages and build the routing/layout shell"
+      ],
+      "concepts": [
+        "Scoping a small but complete product idea (not too ambitious for 2 weeks)",
+        "Planning an app's information architecture before building"
+      ],
+      "tasks": [
+        "Pick a simple SaaS idea you can realistically build in 2 weeks (e.g. a habit tracker, a simple invoice generator, a reading list manager, or your own idea)",
+        "List the core pages your app needs (e.g. landing page, dashboard, a detail page, a settings page)",
+        "Build the routing and layout shell for all planned pages (empty pages are fine for now)",
+        "Reuse your Day 106 component library (Sidebar, StatCard, DataTable) in the shell where relevant",
+        "Write a one-paragraph product description as if explaining it to a friend"
+      ],
+      "exercises": [
+        "Sketch (in a comment block or a separate note) what each page's layout will roughly look like"
+      ],
+      "assignmentTitle": "Capstone Kickoff",
+      "assignmentDescription": "Choose your SaaS idea, write a one-paragraph description, and build the full routing/layout shell for all planned pages.",
+      "deliverable": "A chosen product idea, a written description, and a working routing/layout shell with empty pages.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 106: Dashboard components"],
+      "resources": [],
+      "completionCriteria": [
+        "A clear, realistically-scoped product idea has been chosen and described",
+        "All planned routes exist and are reachable through navigation",
+        "The layout shell reuses existing reusable components where appropriate"
+      ],
+      "selfAssessmentQuestions": [
+        "Is my chosen idea realistically scoped for 2 weeks of part-time work?",
+        "Would a stranger understand what my app does from my one-paragraph description?"
+      ]
+    },
+    {
+      "dayNumber": 108,
+      "dayType": "project",
+      "topic": "Capstone: Marketing/Landing Page",
+      "subtopic": "Building the public-facing page for your SaaS idea",
+      "objectives": [
+        "Build a landing page that explains and sells the product idea",
+        "Apply responsive design and component reuse to a marketing context"
+      ],
+      "concepts": [
+        "Landing page anatomy: hero section, features, call to action"
+      ],
+      "tasks": [
+        "Build a hero section with a headline, short description, and a call-to-action button",
+        "Build a features section highlighting 3-4 core features of your app",
+        "Make the landing page fully responsive",
+        "Link the call-to-action button to your (currently empty) sign-up page",
+        "Get feedback on your one-paragraph description from Day 107 by rereading it fresh and revising the headline if needed"
+      ],
+      "exercises": [
+        "Add a simple pricing section with one or two plans, even if billing isn't implemented yet"
+      ],
+      "assignmentTitle": "Capstone Landing Page",
+      "assignmentDescription": "Build a complete, responsive landing page for your SaaS idea with a hero section, features section, and working call-to-action link.",
+      "deliverable": "A finished, responsive landing page for your capstone project.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 107: Capstone kickoff"],
+      "resources": [],
+      "completionCriteria": [
+        "The landing page clearly explains what the product does",
+        "The page is responsive across mobile and desktop widths",
+        "The call-to-action correctly links to the sign-up page"
+      ],
+      "selfAssessmentQuestions": [
+        "Would this landing page convince a stranger to try my product?",
+        "What's the weakest part of this page visually or in its messaging?"
+      ]
+    },
+    {
+      "dayNumber": 109,
+      "dayType": "project",
+      "topic": "Capstone: Dashboard Pages with Data Fetching",
+      "subtopic": "Building the core app experience",
+      "objectives": [
+        "Build the main dashboard page(s) for your SaaS idea",
+        "Fetch and display real (locally stored) data relevant to your product"
+      ],
+      "concepts": [
+        "Turning a generic dashboard component library into a specific product experience"
+      ],
+      "tasks": [
+        "Design the data shape your app needs (e.g. habits, invoices, books) as a local JSON file",
+        "Build the main dashboard page that fetches and displays this data using your StatCard and DataTable components",
+        "Add a detail page for a single item (e.g. one habit, one invoice) using a dynamic route",
+        "Add loading and empty states to the dashboard page",
+        "Make sure navigation between landing page, dashboard, and detail pages all works smoothly"
+      ],
+      "exercises": [
+        "Add a simple filter or sort control to the DataTable on the dashboard"
+      ],
+      "assignmentTitle": "Capstone Dashboard",
+      "assignmentDescription": "Build the main dashboard and a detail page for your SaaS idea, fetching real local data and reusing your component library, with loading and empty states.",
+      "deliverable": "A working dashboard and detail page flow for your capstone project.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 108: Capstone landing page", "Day 95: Data fetching"],
+      "resources": [],
+      "completionCriteria": [
+        "The dashboard correctly displays data using reusable components",
+        "The detail page correctly shows information for the selected item",
+        "Loading and empty states are both handled"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my dashboard actually feel useful for the product idea I picked?",
+        "What data shape decision would I reconsider if starting over?"
+      ]
+    },
+    {
+      "dayNumber": 110,
+      "dayType": "project",
+      "topic": "Capstone: Forms with Validation in the SaaS App",
+      "subtopic": "Letting users create and edit data",
+      "objectives": [
+        "Build a validated form to create new data in your app",
+        "Build a validated form to edit existing data"
+      ],
+      "concepts": [
+        "Create vs edit forms: similar UI, different Server Action behavior"
+      ],
+      "tasks": [
+        "Build a 'create new item' form (e.g. new habit, new invoice) using a Server Action with validation",
+        "Build an 'edit item' form pre-filled with existing data, also using a validated Server Action",
+        "Add a delete action with a simple confirmation step",
+        "Make sure the dashboard list updates correctly after create, edit, and delete",
+        "Test all three flows (create, edit, delete) end to end"
+      ],
+      "exercises": [
+        "Add a success message or toast-style notification after each action"
+      ],
+      "assignmentTitle": "Capstone CRUD Forms",
+      "assignmentDescription": "Build create, edit, and delete flows for your app's core data, each validated, with the dashboard list correctly updating after each action.",
+      "deliverable": "Working create, edit, and delete flows integrated into your capstone project.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 109: Capstone dashboard", "Day 101: Form validation patterns"],
+      "resources": [],
+      "completionCriteria": [
+        "Creating a new item works and validates correctly",
+        "Editing an existing item correctly pre-fills and updates data",
+        "Deleting an item asks for confirmation and correctly removes it"
+      ],
+      "selfAssessmentQuestions": [
+        "Did building create and edit forms together save time by reusing logic?",
+        "Is my delete confirmation safe enough to avoid accidental data loss?"
+      ]
+    },
+    {
+      "dayNumber": 111,
+      "dayType": "review",
+      "topic": "Capstone Mid-Point Review + Refactor",
+      "subtopic": "Stepping back to clean up before continuing",
+      "objectives": [
+        "Review the capstone project so far with fresh eyes",
+        "Refactor duplicated code and inconsistent patterns before adding more features"
+      ],
+      "concepts": [
+        "Why a mid-project refactor pass prevents bigger problems later"
+      ],
+      "tasks": [
+        "Reread every file in your capstone project and note anything confusing or duplicated",
+        "Extract any duplicated validation or data-access logic into shared helper functions",
+        "Make sure component and file naming is consistent across the project",
+        "Push your progress to GitHub with a clear commit message summarizing the capstone so far",
+        "Write a short mid-point reflection: what's working well, what's been the hardest part"
+      ],
+      "exercises": [
+        "Pick the messiest file in your project and rewrite just that one file more cleanly"
+      ],
+      "assignmentTitle": "Capstone Mid-Point Refactor",
+      "assignmentDescription": "Refactor duplicated logic and inconsistent naming across your capstone project, push the cleaned-up version, and write a mid-point reflection.",
+      "deliverable": "A refactored, pushed capstone project plus a written mid-point reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 110: Capstone CRUD forms"],
+      "resources": [],
+      "completionCriteria": [
+        "At least one piece of duplicated logic has been extracted into a shared helper",
+        "Naming is consistent across the reviewed files",
+        "The mid-point reflection is genuine and specific"
+      ],
+      "selfAssessmentQuestions": [
+        "Did taking time to refactor feel like a setback or genuinely useful?",
+        "What's the single biggest risk to finishing this capstone on time?"
+      ]
+    },
+    {
+      "dayNumber": 112,
+      "dayType": "project",
+      "topic": "Capstone: Authentication UI Flow",
+      "subtopic": "Wiring your Day 105 auth UI into the real app",
+      "objectives": [
+        "Integrate sign-in, sign-up, and signed-out placeholder UI into your capstone app",
+        "Simulate a signed-in/signed-out state to gate dashboard access"
+      ],
+      "concepts": [
+        "Gating a route's content based on a (currently simulated) auth state"
+      ],
+      "tasks": [
+        "Reuse your Day 105 sign-in and sign-up forms inside your capstone app's routes",
+        "Add a simple simulated auth state (e.g. stored in a cookie or local state) to represent signed-in vs signed-out",
+        "Show your signed-out placeholder component on the dashboard when the simulated state is signed-out",
+        "Add a sign-out action that resets the simulated state",
+        "Clearly comment that this is a simulated flow, to be replaced by real Supabase Auth later in the program"
+      ],
+      "exercises": [
+        "Add a simple 'Welcome back' message on the dashboard using the simulated signed-in state"
+      ],
+      "assignmentTitle": "Capstone Auth Flow",
+      "assignmentDescription": "Wire sign-in, sign-up, sign-out, and a signed-out placeholder into your capstone app using a simulated auth state, clearly marked as temporary.",
+      "deliverable": "A working (simulated) authentication flow integrated into your capstone app.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 105: Authentication UI patterns", "Day 109: Capstone dashboard"],
+      "resources": [],
+      "completionCriteria": [
+        "Signing in and out correctly toggles the simulated auth state",
+        "The dashboard correctly shows the signed-out placeholder when appropriate",
+        "The simulated nature of this auth is clearly documented in code"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand clearly which parts of this will change once real authentication is added?",
+        "Does gating the dashboard feel like a realistic preview of a real product?"
+      ]
+    },
+    {
+      "dayNumber": 113,
+      "dayType": "learning",
+      "topic": "UI State Management Patterns",
+      "subtopic": "Local state, lifting state up, and when you need more",
+      "objectives": [
+        "Decide when state belongs in a single component versus a shared parent",
+        "Practice lifting state up to coordinate sibling components",
+        "Recognize early signs that prop-drilling is becoming a problem"
+      ],
+      "concepts": [
+        "Lifting state up to the nearest common parent",
+        "Prop drilling and when it becomes painful",
+        "React Context as a lightweight solution for widely-shared state (introduced briefly, not deeply)"
+      ],
+      "tasks": [
+        "Find a place in your capstone where two sibling components need to share state, and lift that state to their parent",
+        "Deliberately create a short prop-drilling chain (passing a prop through 2-3 levels) and feel why it's awkward",
+        "Refactor that prop-drilling chain using a simple React Context instead",
+        "Write a short note on how you'd decide between lifting state up and using Context in the future",
+        "Review your capstone for any other obvious state management improvements"
+      ],
+      "exercises": [
+        "Build a small theme toggle (light/dark label only, not full theming) using Context to prove the pattern works"
+      ],
+      "assignmentTitle": "State Management Refactor",
+      "assignmentDescription": "Identify one real state-sharing problem in your capstone, lift state up to solve it, then refactor a prop-drilling example to use Context instead, with a written note on your decision process.",
+      "deliverable": "A capstone update showing both a lifted-state fix and a Context-based fix, with a written explanation.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 112: Capstone auth flow"],
+      "resources": [{ "title": "React Docs: Passing Data Deeply with Context", "type": "docs", "url": "https://react.dev/learn/passing-data-deeply-with-context" }],
+      "completionCriteria": [
+        "The lifted-state fix correctly coordinates the sibling components",
+        "The Context refactor correctly removes the prop-drilling chain",
+        "The written note clearly explains the decision process"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I recognize prop-drilling the moment it starts happening now?",
+        "Do I have a clear rule of thumb for when Context is worth the extra complexity?"
+      ]
+    },
+    {
+      "dayNumber": 114,
+      "dayType": "project",
+      "topic": "Capstone: Apply State Management Across the App",
+      "subtopic": "Cleaning up state handling throughout the capstone",
+      "objectives": [
+        "Apply yesterday's state management lessons across the whole capstone project",
+        "Remove any remaining awkward state patterns"
+      ],
+      "concepts": [
+        "Consistency: applying one clear state strategy across a whole app"
+      ],
+      "tasks": [
+        "Review every component in your capstone for state that's declared in the wrong place",
+        "Move state up or down the component tree wherever it improves clarity",
+        "Apply Context (or confirm it's not needed) for any remaining shared state, like the simulated auth state from Day 112",
+        "Re-test every flow (create, edit, delete, sign in/out) to make sure nothing broke during the refactor",
+        "Push the updated project to GitHub with a clear commit message"
+      ],
+      "exercises": [
+        "Write a short internal 'state map' comment at the top of your main layout file describing where key pieces of state live"
+      ],
+      "assignmentTitle": "Capstone State Cleanup",
+      "assignmentDescription": "Apply consistent state management across your entire capstone project, re-test every flow, and push the result with a clear commit message.",
+      "deliverable": "A capstone project with cleaned-up, consistent state management, fully re-tested.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 113: State management patterns"],
+      "resources": [],
+      "completionCriteria": [
+        "State is declared at an appropriate level throughout the app",
+        "Every existing flow still works correctly after the refactor",
+        "The project is pushed to GitHub"
+      ],
+      "selfAssessmentQuestions": [
+        "Did this cleanup pass reveal any bugs I didn't know about?",
+        "Does the app feel more maintainable now than before today?"
+      ]
+    },
+    {
+      "dayNumber": 115,
+      "dayType": "learning",
+      "topic": "Accessibility for Production Frontends",
+      "subtopic": "Making your app usable for everyone",
+      "objectives": [
+        "Use semantic HTML and ARIA attributes correctly",
+        "Test keyboard navigation through an entire app flow",
+        "Check color contrast and screen-reader basics"
+      ],
+      "concepts": [
+        "Semantic HTML as the foundation of accessibility",
+        "ARIA attributes: use only when semantic HTML isn't enough",
+        "Keyboard navigation: tab order, focus states, and skip links",
+        "Color contrast basics"
+      ],
+      "tasks": [
+        "Audit your capstone's forms for proper <label> associations",
+        "Tab through your entire app using only the keyboard and note anything unreachable or confusing",
+        "Add visible focus states to any interactive element missing one",
+        "Check your color choices against a contrast checker for key text and buttons",
+        "Fix at least 3 real accessibility issues you found"
+      ],
+      "exercises": [
+        "Add an aria-live region to show form success/error messages to screen readers"
+      ],
+      "assignmentTitle": "Accessibility Audit",
+      "assignmentDescription": "Audit your capstone for keyboard navigation, label associations, focus states, and color contrast, then fix at least 3 real issues you find.",
+      "deliverable": "A written list of accessibility issues found, and the fixed capstone project.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 94: Multi-page practice site"],
+      "resources": [{ "title": "MDN: Accessibility", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility" }],
+      "completionCriteria": [
+        "The entire app is reachable and usable via keyboard alone",
+        "All form fields have properly associated labels",
+        "At least 3 real accessibility issues were found and fixed"
+      ],
+      "selfAssessmentQuestions": [
+        "Was I surprised by how many issues keyboard-only navigation revealed?",
+        "What accessibility habit will I try to build into my coding from now on?"
+      ]
+    },
+    {
+      "dayNumber": 116,
+      "dayType": "project",
+      "topic": "Capstone: Accessibility Pass",
+      "subtopic": "Applying yesterday's accessibility lessons to the whole capstone",
+      "objectives": [
+        "Complete a full accessibility pass across the entire capstone project",
+        "Document remaining known limitations honestly"
+      ],
+      "concepts": [
+        "Accessibility as an ongoing practice, not a one-time checkbox"
+      ],
+      "tasks": [
+        "Repeat yesterday's keyboard, label, and contrast checks across every page of your capstone",
+        "Fix every issue you can reasonably address today",
+        "For anything you can't fully fix yet, write it down honestly as a known limitation",
+        "Re-test your CRUD flows and auth flow using only the keyboard",
+        "Push the accessibility-improved project to GitHub"
+      ],
+      "exercises": [
+        "Add a 'skip to main content' link at the top of your layout"
+      ],
+      "assignmentTitle": "Capstone Accessibility Pass",
+      "assignmentDescription": "Complete a full accessibility pass across your capstone project, fixing real issues and honestly documenting any that remain.",
+      "deliverable": "An accessibility-improved capstone project plus a short honest list of known remaining limitations.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 115: Accessibility fundamentals"],
+      "resources": [],
+      "completionCriteria": [
+        "Every page has been checked for keyboard navigation and labels",
+        "Real issues found have been fixed",
+        "Remaining limitations are honestly documented, not hidden"
+      ],
+      "selfAssessmentQuestions": [
+        "Does navigating my whole app by keyboard feel smooth now?",
+        "Am I being honest with myself about what's still not fully accessible?"
+      ]
+    },
+    {
+      "dayNumber": 117,
+      "dayType": "learning",
+      "topic": "Performance and SEO for Next.js Apps",
+      "subtopic": "Images, fonts, metadata, and Core Web Vitals basics",
+      "objectives": [
+        "Use Next.js's built-in Image component for optimized images",
+        "Add correct metadata for SEO on key pages",
+        "Understand Core Web Vitals at a beginner level"
+      ],
+      "concepts": [
+        "Why unoptimized images are a common performance problem",
+        "Next.js's Image component and automatic optimization",
+        "Core Web Vitals: Largest Contentful Paint, Cumulative Layout Shift, basics only",
+        "Metadata for SEO: titles, descriptions, and Open Graph basics"
+      ],
+      "tasks": [
+        "Replace any plain <img> tags in your capstone with Next.js's Image component",
+        "Add accurate page titles and descriptions to your key pages using the metadata API",
+        "Add basic Open Graph metadata to your landing page",
+        "Run a basic performance check (e.g. Lighthouse in Chrome DevTools) and note your scores",
+        "Fix at least one performance issue the report flagged"
+      ],
+      "exercises": [
+        "Add width and height to any image missing them to reduce layout shift"
+      ],
+      "assignmentTitle": "Performance and SEO Pass",
+      "assignmentDescription": "Optimize images with next/image, add correct metadata to key pages, run a Lighthouse check, and fix at least one flagged performance issue.",
+      "deliverable": "A capstone project with optimized images, correct metadata, and a documented before/after Lighthouse comparison.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 108: Capstone landing page"],
+      "resources": [{ "title": "Next.js Docs: Image Optimization", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/optimizing/images" }],
+      "completionCriteria": [
+        "All images use Next.js's Image component",
+        "Key pages have accurate titles and descriptions",
+        "At least one real performance issue was identified and fixed, with before/after evidence"
+      ],
+      "selfAssessmentQuestions": [
+        "Did optimizing images make a noticeable difference in my Lighthouse score?",
+        "Can I explain Core Web Vitals in simple terms to a non-technical friend?"
+      ]
+    },
+    {
+      "dayNumber": 118,
+      "dayType": "project",
+      "topic": "Capstone: Performance + SEO Pass",
+      "subtopic": "Applying yesterday's lessons across the whole capstone",
+      "objectives": [
+        "Complete a full performance and SEO pass across the entire capstone",
+        "Document a clear before/after comparison"
+      ],
+      "concepts": [
+        "Treating performance as a measurable, trackable improvement, not a vague goal"
+      ],
+      "tasks": [
+        "Run Lighthouse across every major page of your capstone and record the scores",
+        "Apply image optimization and metadata fixes anywhere still missing them",
+        "Fix the single biggest remaining performance issue you can find",
+        "Re-run Lighthouse and compare your before/after scores",
+        "Push the optimized project to GitHub with your results noted in the commit message or README"
+      ],
+      "exercises": [
+        "Add a sitemap.xml or robots.txt file using Next.js's built-in support, if time allows"
+      ],
+      "assignmentTitle": "Capstone Performance Report",
+      "assignmentDescription": "Run a full before/after Lighthouse comparison across your capstone, fix the biggest remaining performance issue, and document your results.",
+      "deliverable": "A capstone project with measurable performance improvements and a written before/after report.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 117: Performance and SEO fundamentals"],
+      "resources": [],
+      "completionCriteria": [
+        "Lighthouse scores were recorded both before and after changes",
+        "At least one measurable improvement was made",
+        "The before/after comparison is documented clearly"
+      ],
+      "selfAssessmentQuestions": [
+        "Which single change made the biggest performance difference?",
+        "Do I now have a repeatable checklist I'd run on any future project?"
+      ]
+    },
+    {
+      "dayNumber": 119,
+      "dayType": "project",
+      "topic": "Capstone: UI Testing and Final Polish",
+      "subtopic": "Final pass before the Phase 4 assessment",
+      "objectives": [
+        "Write a few basic UI tests for critical capstone flows",
+        "Do a final visual and functional polish pass"
+      ],
+      "concepts": [
+        "UI testing basics: testing that critical user flows work, not every pixel",
+        "Deep testing frameworks arrive properly in Phase 7 — today is a lightweight introduction"
+      ],
+      "tasks": [
+        "Write 2-3 simple tests (using whichever lightweight approach you're comfortable with, even manual documented test steps if a testing framework isn't set up yet) covering your most critical flows (e.g. sign-in, create item, submit form)",
+        "Do a full visual review of every page at mobile and desktop widths",
+        "Fix any remaining visual inconsistencies (spacing, alignment, color usage)",
+        "Write a short README for the capstone explaining what it does and how to run it",
+        "Push the fully polished capstone to GitHub"
+      ],
+      "exercises": [
+        "Ask yourself: if a stranger opened this app cold, would they understand what to do? Fix anything that says no"
+      ],
+      "assignmentTitle": "Capstone Final Polish",
+      "assignmentDescription": "Document and verify your capstone's critical flows, complete a final visual polish pass, write a README, and push the finished project.",
+      "deliverable": "A fully polished, documented, pushed capstone SaaS frontend application.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 118: Capstone performance report"],
+      "resources": [],
+      "completionCriteria": [
+        "Critical flows are verified working, with test steps documented",
+        "The app looks and works consistently at mobile and desktop widths",
+        "A clear README explains the project and how to run it"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I proud enough of this project to link it on LinkedIn?",
+        "What would be the very next feature I'd build if this were a real product?"
+      ]
+    },
+    {
+      "dayNumber": 120,
+      "dayType": "assessment",
+      "topic": "Phase 4 Assessment and Reflection",
+      "subtopic": "Proving what you've learned and getting ready for Phase 5",
+      "objectives": [
+        "Demonstrate overall Phase 4 competence through a mixed assessment",
+        "Reflect honestly on this phase's capstone project",
+        "Prepare your portfolio and LinkedIn update for Phase 4"
+      ],
+      "concepts": [
+        "Phase-gate assessment: proving readiness before moving to backend engineering"
+      ],
+      "tasks": [
+        "Complete a mixed Phase 4 assessment: build one new small page from scratch covering routing, a Server Action form, and a loading state, without referring to old code",
+        "Grade your own assessment honestly against the grading bands, noting any topic needing revision before Phase 5",
+        "Review your capstone SaaS project on GitHub: confirm the README is clear and the project runs correctly",
+        "Draft a LinkedIn post (see LinkedIn Studio) celebrating your Phase 4 capstone, based only on what you actually built",
+        "Write a full Phase 4 reflection: what you learned, what was hardest, and what you're looking forward to in Phase 5 (backend engineering)"
+      ],
+      "exercises": [
+        "Re-explain the Server Component vs Client Component decision process from memory as a quick confidence check"
+      ],
+      "assignmentTitle": "Phase 4 Final Assessment and Reflection",
+      "assignmentDescription": "Complete the mixed assessment, self-grade honestly, confirm your capstone is polished on GitHub, and write a full Phase 4 reflection covering what you learned and what's next.",
+      "deliverable": "A solved assessment page, a self-graded score, a polished capstone on GitHub, and a written Phase 4 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 119: Capstone final polish"],
+      "resources": [],
+      "completionCriteria": [
+        "The mixed assessment page is attempted honestly and works correctly",
+        "A self-graded score is given with genuine justification",
+        "The capstone project is polished and well-documented on GitHub",
+        "A complete, honest Phase 4 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I genuinely ready for backend engineering, or are there frontend gaps I should close first?",
+        "What part of this capstone am I most proud of, and why?",
+        "Did I keep a sustainable pace through this phase, or do I need to adjust going into Phase 5?"
+      ]
+    }
+  ]
+}

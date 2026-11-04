@@ -1,0 +1,1348 @@
+{
+  "phaseNumber": 2,
+  "title": "Advanced JavaScript & Web Foundations",
+  "focus": "HTML, CSS, DOM, async JavaScript, Git",
+  "startDay": 31,
+  "endDay": 60,
+  "days": [
+    {
+      "dayNumber": 31,
+      "dayType": "learning",
+      "topic": "HTML Structure and Semantic HTML",
+      "subtopic": "Building the skeleton of a web page the right way",
+      "objectives": [
+        "Write a complete, valid HTML document from scratch",
+        "Use semantic HTML elements instead of generic divs where appropriate",
+        "Understand how browsers read and render an HTML document"
+      ],
+      "concepts": [
+        "HTML document structure: doctype, html, head, body",
+        "Semantic elements: header, nav, main, section, article, footer",
+        "Why semantic HTML matters for accessibility and SEO",
+        "Block-level vs inline elements"
+      ],
+      "tasks": [
+        "Write a complete HTML page from scratch with doctype, head (title, meta charset), and a structured body",
+        "Replace generic divs in a sample layout with semantic elements (header, nav, main, section, footer)",
+        "Add a heading hierarchy (h1-h3) that makes logical sense, not just visual sense",
+        "Add an image with meaningful alt text and a list (ul/ol) of at least 3 items",
+        "Open the page in a browser and confirm it renders as expected"
+      ],
+      "exercises": [
+        "Build a simple recipe page using semantic HTML: header with a title, main with ingredients (ul) and steps (ol), and a footer",
+        "Rewrite a non-semantic layout (all divs) into a semantic one, explaining each change in a comment"
+      ],
+      "assignmentTitle": "Semantic Homepage Skeleton",
+      "assignmentDescription": "Build day31.html: a complete, valid HTML document using semantic elements (header, nav, main, section, footer) for a simple personal homepage, with a logical heading hierarchy and at least one image with alt text.",
+      "deliverable": "A day31.html file that opens correctly in a browser and uses semantic HTML throughout.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 30: Phase 1 Assessment and Reflection"],
+      "resources": [
+        { "title": "MDN: HTML basics", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+        { "title": "MDN: Document and website structure", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Document_and_website_structure" }
+      ],
+      "completionCriteria": [
+        "The page uses a correct HTML document structure (doctype, head, body)",
+        "At least 4 different semantic elements are used correctly",
+        "The heading hierarchy is logical (no skipped levels)"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why section is better than div in some cases?",
+        "Do I know what alt text is for and why it matters?",
+        "Could I sketch the skeleton of a web page from memory now?"
+      ]
+    },
+    {
+      "dayNumber": 32,
+      "dayType": "learning",
+      "topic": "CSS Fundamentals: Selectors, the Box Model, and Styling Text",
+      "subtopic": "Making HTML look like something",
+      "objectives": [
+        "Link a CSS file to an HTML page and apply styles",
+        "Use class and id selectors correctly",
+        "Understand and apply the CSS box model (margin, border, padding, content)"
+      ],
+      "concepts": [
+        "Linking CSS: external stylesheet vs inline vs internal",
+        "Selectors: element, class, id, and basic combinators",
+        "The box model: content, padding, border, margin",
+        "CSS specificity, introduced simply",
+        "Basic text styling: font-family, font-size, color, text-align"
+      ],
+      "tasks": [
+        "Link an external CSS file to your Day 31 HTML page",
+        "Style at least 3 elements using element selectors, class selectors, and an id selector",
+        "Use the browser DevTools to inspect the box model of an element you styled",
+        "Deliberately create a specificity conflict (two rules targeting the same element) and predict which one wins before checking",
+        "Style the text on your homepage: fonts, sizes, colors, and alignment"
+      ],
+      "exercises": [
+        "Build a card component styled with padding, border, margin, and a background color, and explain each box model property's effect in a comment",
+        "Recreate a simple visual design (e.g. a styled button) using only CSS, no images"
+      ],
+      "assignmentTitle": "Styled Homepage",
+      "assignmentDescription": "Add a styles.css file to your Day 31 homepage: style the page using class and id selectors, apply the box model intentionally to at least one component, and style all text for readability.",
+      "deliverable": "A day32.html + styles.css pair showing a clearly styled homepage.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 31: HTML structure"],
+      "resources": [
+        { "title": "MDN: CSS first steps", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+        { "title": "MDN: The box model", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model" }
+      ],
+      "completionCriteria": [
+        "CSS is correctly linked and applied to the HTML page",
+        "Class and id selectors are both used correctly",
+        "The box model is used intentionally on at least one element (not just default spacing)"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the box model in my own words, content outward?",
+        "Do I know when to use a class versus an id?",
+        "Could I predict which CSS rule wins in a simple specificity conflict?"
+      ]
+    },
+    {
+      "dayNumber": 33,
+      "dayType": "learning",
+      "topic": "CSS Layout with Flexbox",
+      "subtopic": "Arranging elements in a row or column with flexbox",
+      "objectives": [
+        "Use display: flex to create flexible row and column layouts",
+        "Control alignment and spacing with justify-content and align-items",
+        "Build a simple responsive navigation bar using flexbox"
+      ],
+      "concepts": [
+        "Flex container vs flex items",
+        "flex-direction, justify-content, align-items",
+        "flex-wrap and why it matters for smaller screens",
+        "gap for spacing flex items"
+      ],
+      "tasks": [
+        "Turn a row of boxes into a flex container and experiment with flex-direction",
+        "Use justify-content and align-items to center content both horizontally and vertically",
+        "Build a simple navigation bar using flexbox with a logo on the left and links on the right",
+        "Use flex-wrap to make a row of cards wrap onto a new line when the screen is narrow",
+        "Use gap instead of margins to space flex items evenly"
+      ],
+      "exercises": [
+        "Build a 3-column layout using flexbox that wraps onto fewer columns when flex-wrap is applied with narrower items",
+        "Center a single div perfectly in the middle of the page using flexbox"
+      ],
+      "assignmentTitle": "Flexbox Navigation and Card Row",
+      "assignmentDescription": "Build day33.html with a flexbox-based navigation bar and a row of at least 3 cards that wrap nicely, using justify-content, align-items, and gap correctly.",
+      "deliverable": "A day33.html + CSS file showing a working flexbox navigation bar and card row.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 32: CSS fundamentals"],
+      "resources": [
+        { "title": "MDN: Flexbox", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout" }
+      ],
+      "completionCriteria": [
+        "The navigation bar correctly uses flexbox for layout",
+        "justify-content and align-items are both used correctly at least once",
+        "The card row wraps correctly on a narrow viewport"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I center something both horizontally and vertically with flexbox without looking it up?",
+        "Do I understand the difference between the flex container and its items?",
+        "Where else on a real website have I seen a layout that was probably built with flexbox?"
+      ]
+    },
+    {
+      "dayNumber": 34,
+      "dayType": "learning",
+      "topic": "CSS Layout with Grid",
+      "subtopic": "Building two-dimensional layouts with CSS Grid",
+      "objectives": [
+        "Use display: grid to create two-dimensional layouts",
+        "Define columns and rows using grid-template-columns and grid-template-rows",
+        "Place items precisely within a grid"
+      ],
+      "concepts": [
+        "Grid container vs grid items",
+        "grid-template-columns/rows and the fr unit",
+        "gap in a grid context",
+        "When to choose Grid over Flexbox (two-dimensional vs one-dimensional layout)"
+      ],
+      "tasks": [
+        "Build a simple page layout (header, sidebar, main content, footer) using CSS Grid",
+        "Experiment with the fr unit to create flexible column widths",
+        "Use grid-column and grid-row to make one item span multiple columns or rows",
+        "Compare the same layout built with Grid versus Flexbox and note the tradeoffs",
+        "Add gap to space out your grid items evenly"
+      ],
+      "exercises": [
+        "Build a photo gallery layout using CSS Grid with a mix of regular and larger (spanning) grid items",
+        "Recreate your Day 33 card row using Grid instead of Flexbox and compare the code"
+      ],
+      "assignmentTitle": "Grid Page Layout",
+      "assignmentDescription": "Build day34.html using CSS Grid for a full page layout with header, sidebar, main content, and footer areas, with at least one item spanning multiple grid cells.",
+      "deliverable": "A day34.html + CSS file showing a working CSS Grid page layout.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 33: Flexbox"],
+      "resources": [
+        { "title": "MDN: CSS Grid Layout", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" }
+      ],
+      "completionCriteria": [
+        "The page layout correctly uses CSS Grid with defined columns and rows",
+        "At least one item spans multiple columns or rows intentionally",
+        "The written Grid vs Flexbox comparison note is included"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain when I'd reach for Grid instead of Flexbox?",
+        "Do I understand what the fr unit means?",
+        "Which layout (Day 33's flexbox nav or today's grid page) felt more natural to build?"
+      ]
+    },
+    {
+      "dayNumber": 35,
+      "dayType": "practice",
+      "topic": "Responsive Design: Media Queries and Mobile-First Layout",
+      "subtopic": "Making your pages work on every screen size",
+      "objectives": [
+        "Write CSS media queries that adapt a layout to different screen widths",
+        "Apply a mobile-first approach to building layouts",
+        "Test a page's responsiveness using browser DevTools' device toolbar"
+      ],
+      "concepts": [
+        "Media queries: @media and common breakpoints",
+        "Mobile-first vs desktop-first CSS",
+        "The viewport meta tag and why it's required",
+        "Relative units (%, rem, em) vs fixed units (px) for responsive sizing"
+      ],
+      "tasks": [
+        "Add the viewport meta tag to your homepage if it's missing",
+        "Write a mobile-first stylesheet for a simple layout, then add a media query to enhance it for wider screens",
+        "Use the browser DevTools device toolbar to test your Day 33/34 layouts at phone, tablet, and desktop widths",
+        "Fix at least one real responsiveness bug you find (e.g. text overflowing, images too large)",
+        "Convert at least 3 fixed pixel measurements to relative units (rem or %) and verify nothing breaks"
+      ],
+      "exercises": [
+        "Make your Day 33 flexbox navigation bar collapse into a stacked layout on narrow screens using a media query",
+        "Make your Day 34 grid layout drop the sidebar below the main content on narrow screens"
+      ],
+      "assignmentTitle": "Responsive Layout Fixes",
+      "assignmentDescription": "Write day35.css applying mobile-first media queries to make your Day 33 and Day 34 layouts fully responsive, tested at 3 different widths using DevTools, with a short written note on what you changed and why.",
+      "deliverable": "Updated CSS files for your nav and grid layout, responsive across phone/tablet/desktop, plus a short change log.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 34: CSS Grid"],
+      "resources": [
+        { "title": "MDN: Media queries", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries" }
+      ],
+      "completionCriteria": [
+        "The viewport meta tag is present",
+        "At least 2 media query breakpoints are used correctly",
+        "Both the nav and grid layouts are verified responsive using DevTools at 3 widths"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain mobile-first in my own words?",
+        "Do I understand why the viewport meta tag is necessary?",
+        "What's the most common responsiveness mistake I made before fixing it today?"
+      ]
+    },
+    {
+      "dayNumber": 36,
+      "dayType": "project",
+      "topic": "Project: Responsive Personal Portfolio (Part 1)",
+      "subtopic": "Planning and building your portfolio's structure and layout",
+      "objectives": [
+        "Plan and build the structure and layout of a personal portfolio website",
+        "Apply semantic HTML, CSS layout (Flexbox/Grid), and responsive design together"
+      ],
+      "concepts": [
+        "Planning a multi-section page before writing code",
+        "Combining layout tools (Flexbox for components, Grid for page structure) in one project"
+      ],
+      "tasks": [
+        "Plan your portfolio's sections: header/nav, about, projects, skills, contact",
+        "Build the semantic HTML structure for all sections",
+        "Lay out the overall page using CSS Grid, and lay out individual components (nav, project cards) using Flexbox",
+        "Add real content: a short bio, your Phase 1 projects (with GitHub links), and a skills list",
+        "Make the navigation bar sticky or at least clearly usable while scrolling"
+      ],
+      "exercises": [
+        "Add a simple hover effect (color or shadow change) to your project cards for polish"
+      ],
+      "assignmentTitle": "Responsive Personal Portfolio (Part 1)",
+      "assignmentDescription": "Build the first working version of your portfolio site: semantic HTML structure, Grid-based page layout, Flexbox-based components, and real content about yourself and your Phase 1 projects.",
+      "deliverable": "A working portfolio.html + styles.css showing all planned sections with real content.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 35: Responsive design"],
+      "resources": [],
+      "completionCriteria": [
+        "All planned sections exist with real content (not placeholder lorem ipsum)",
+        "The page layout uses CSS Grid and at least one component uses Flexbox",
+        "The navigation is clear and usable"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my portfolio honestly represent what I've built so far?",
+        "Which layout decision took the longest to get right?",
+        "What's missing that I'll add in Part 2?"
+      ]
+    },
+    {
+      "dayNumber": 37,
+      "dayType": "review",
+      "topic": "Project: Responsive Personal Portfolio (Part 2) + Week Review",
+      "subtopic": "Making your portfolio responsive and reviewing HTML/CSS fundamentals",
+      "objectives": [
+        "Make the portfolio fully responsive across phone, tablet, and desktop",
+        "Review HTML structure, CSS fundamentals, Flexbox, and Grid from this week"
+      ],
+      "concepts": [
+        "Final responsive polish and real-device-style testing"
+      ],
+      "tasks": [
+        "Add media queries to make your portfolio layout adapt cleanly at 3 widths",
+        "Test every section using the DevTools device toolbar and fix any overflow or readability issues",
+        "Add alt text to every image and check your heading hierarchy one more time",
+        "Push the portfolio to GitHub (optionally enable GitHub Pages so it's viewable online)",
+        "Write a short Week reflection: what was hardest about CSS layout, what clicked"
+      ],
+      "exercises": [
+        "Re-build one small layout challenge from this week (e.g. perfectly centering a div) completely from memory"
+      ],
+      "assignmentTitle": "Portfolio Launch and Week Review",
+      "assignmentDescription": "Finish making your portfolio fully responsive, push it to GitHub, and write a short reflection on this week's HTML/CSS/layout topics.",
+      "deliverable": "A finished, responsive portfolio pushed to GitHub, plus a written weekly reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 36: Portfolio (Part 1)"],
+      "resources": [
+        { "title": "GitHub Docs: GitHub Pages", "type": "docs", "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" }
+      ],
+      "completionCriteria": [
+        "The portfolio is responsive and bug-free at phone, tablet, and desktop widths",
+        "Every image has meaningful alt text",
+        "The project is pushed to GitHub",
+        "A genuine reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I be comfortable sharing this portfolio's link with someone right now?",
+        "Which CSS layout tool (Flexbox or Grid) do I reach for more naturally now?",
+        "What's one HTML/CSS topic from this week I want to revisit?"
+      ]
+    },
+    {
+      "dayNumber": 38,
+      "dayType": "learning",
+      "topic": "The DOM: Selecting and Reading Elements",
+      "subtopic": "Connecting JavaScript to the page",
+      "objectives": [
+        "Explain what the DOM is and how it relates to HTML",
+        "Select elements using querySelector and querySelectorAll",
+        "Read element content and attributes with JavaScript"
+      ],
+      "concepts": [
+        "The DOM as a live tree representation of the page",
+        "document.querySelector vs querySelectorAll vs getElementById",
+        "Reading textContent, innerHTML, and attributes",
+        "NodeList vs Array (and when you need to convert)"
+      ],
+      "tasks": [
+        "Open any webpage's DevTools console and select elements using querySelector and querySelectorAll",
+        "Write a script linked to your portfolio page that selects and logs every heading on the page",
+        "Compare textContent vs innerHTML on an element and note the difference",
+        "Select all elements with a given class and loop through them, logging each one's text",
+        "Read an element's attribute (e.g. an image's src or an anchor's href) using getAttribute"
+      ],
+      "exercises": [
+        "Write a script that counts how many p elements exist on a page and logs the count",
+        "Write a script that finds the first link on a page and logs its href"
+      ],
+      "assignmentTitle": "DOM Selection Practice",
+      "assignmentDescription": "Write day38.js (linked to an HTML page) that selects elements using querySelector and querySelectorAll in at least 4 different ways, logging useful information about each to the console.",
+      "deliverable": "A day38.html + day38.js pair demonstrating correct DOM selection and reading.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 37: Portfolio launch"],
+      "resources": [
+        { "title": "MDN: Introduction to the DOM", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction" }
+      ],
+      "completionCriteria": [
+        "querySelector and querySelectorAll are both used correctly",
+        "Element content is read correctly using textContent",
+        "At least one attribute is read using getAttribute"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the DOM to someone who only knows HTML?",
+        "Do I know when querySelectorAll returns something I need to loop through differently than an array?",
+        "Could I find any element on a page using the console now?"
+      ]
+    },
+    {
+      "dayNumber": 39,
+      "dayType": "learning",
+      "topic": "DOM Manipulation: Creating, Changing, and Removing Elements",
+      "subtopic": "Making JavaScript change what's on the page",
+      "objectives": [
+        "Create new elements with document.createElement",
+        "Change element content, attributes, and styles with JavaScript",
+        "Add and remove elements from the page"
+      ],
+      "concepts": [
+        "createElement, append/appendChild, remove",
+        "Changing textContent, classList, and style from JavaScript",
+        "classList.add/remove/toggle for styling via CSS classes rather than inline styles"
+      ],
+      "tasks": [
+        "Create a new element with createElement, set its text, and append it to the page",
+        "Change the text and background color of an existing element using JavaScript",
+        "Use classList.toggle to show/hide an element without writing it twice",
+        "Build a list in JavaScript (not HTML): create 5 list item elements from an array and append them to a ul",
+        "Remove an element from the page using JavaScript after a condition is met"
+      ],
+      "exercises": [
+        "Write a function addListItem(text) that creates and appends a new list item every time it's called",
+        "Write a function clearList() that removes every item from a list"
+      ],
+      "assignmentTitle": "Dynamic List Builder",
+      "assignmentDescription": "Write day39.js that builds a complete list on the page purely from JavaScript (from an array of data), with functions to add and remove items, using createElement, classList, and element removal correctly.",
+      "deliverable": "A day39.html + day39.js pair showing a fully JavaScript-built, editable list.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 38: DOM selection"],
+      "resources": [
+        { "title": "MDN: Document.createElement()", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement" }
+      ],
+      "completionCriteria": [
+        "New elements are correctly created and appended using createElement",
+        "classList is used to toggle styling instead of inline style strings where appropriate",
+        "Elements can be removed from the page correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I build a list entirely in JavaScript without writing any list items in HTML?",
+        "Do I understand why classList is often cleaner than setting element.style directly?",
+        "What would happen if I tried to append the same element twice?"
+      ]
+    },
+    {
+      "dayNumber": 40,
+      "dayType": "learning",
+      "topic": "Handling Events: Clicks, Input, and Keyboard",
+      "subtopic": "Making pages respond to the user",
+      "objectives": [
+        "Attach event listeners to elements using addEventListener",
+        "Handle click, input, and keyboard events",
+        "Use the event object to read useful information about what happened"
+      ],
+      "concepts": [
+        "addEventListener syntax and removing listeners",
+        "The event object: target, type, key, preventDefault",
+        "Common event types: click, input, change, keydown/keyup, submit"
+      ],
+      "tasks": [
+        "Attach a click event listener to a button that changes the page in some way",
+        "Attach an input event listener to a text field that updates other text on the page live as you type",
+        "Attach a keydown listener that logs which key was pressed",
+        "Use event.preventDefault() on a form submission to stop the page from reloading",
+        "Use event.target inside a listener to identify which element triggered the event"
+      ],
+      "exercises": [
+        "Build a live character counter: as the user types in a textarea, show how many characters they've typed",
+        "Build a simple press-Enter-to-submit input field using a keydown listener that checks for the Enter key"
+      ],
+      "assignmentTitle": "Interactive Input Practice",
+      "assignmentDescription": "Write day40.js with a live character counter and an Enter-to-submit input field, both using addEventListener correctly and reading the event object.",
+      "deliverable": "A day40.html + day40.js pair with two working interactive input features.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 39: DOM manipulation"],
+      "resources": [
+        { "title": "MDN: EventTarget.addEventListener()", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener" }
+      ],
+      "completionCriteria": [
+        "Click, input, and keydown events are each demonstrated correctly",
+        "event.target or event.key is read correctly in at least one listener",
+        "preventDefault is used correctly where needed"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain what the event object gives me access to?",
+        "Do I understand why preventDefault is sometimes necessary on forms?",
+        "Which event type do I think I'll use most often in real projects?"
+      ]
+    },
+    {
+      "dayNumber": 41,
+      "dayType": "practice",
+      "topic": "Event Delegation and DOM Practice",
+      "subtopic": "Handling events efficiently on lists of elements",
+      "objectives": [
+        "Understand and apply event delegation",
+        "Solve mixed DOM and event problems using everything from this week"
+      ],
+      "concepts": [
+        "Event bubbling, introduced simply",
+        "Event delegation: attaching one listener to a parent instead of many to children",
+        "Why delegation matters for elements added dynamically after page load"
+      ],
+      "tasks": [
+        "Build a list where clicking any item logs its text, using one event listener on the parent (delegation) instead of one per item",
+        "Add a delete button to each dynamically created list item (from Day 39) using event delegation, since those buttons didn't exist when the page first loaded",
+        "Solve 3 mixed practice problems combining DOM selection, manipulation, and events",
+        "Review your Day 39-40 code and refactor at least one spot to use delegation where it makes sense"
+      ],
+      "exercises": [
+        "Build a simple to-do-style list: typing in an input and pressing a button adds an item; clicking an item (via delegation) marks it as done by toggling a class"
+      ],
+      "assignmentTitle": "Event Delegation Practice",
+      "assignmentDescription": "Write day41.js implementing a to-do-style list where new items are added dynamically and a single delegated event listener handles both marking items done and deleting them.",
+      "deliverable": "A day41.html + day41.js pair demonstrating correct, working event delegation.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 40: Events"],
+      "resources": [
+        { "title": "MDN: Event bubbling and capture", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events" }
+      ],
+      "completionCriteria": [
+        "Event delegation is used correctly for at least one dynamic list",
+        "Dynamically added items (added after page load) still respond correctly to events",
+        "All 3 mixed practice problems are solved correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why event delegation works even for elements that don't exist yet?",
+        "Did today's practice feel easier than Day 38's first DOM lesson?",
+        "Where in a real app would delegation save me from attaching hundreds of listeners?"
+      ]
+    },
+    {
+      "dayNumber": 42,
+      "dayType": "learning",
+      "topic": "Forms and Form Validation",
+      "subtopic": "Collecting and checking user input properly",
+      "objectives": [
+        "Build HTML forms with appropriate input types",
+        "Read form values with JavaScript",
+        "Validate form input both with HTML attributes and JavaScript"
+      ],
+      "concepts": [
+        "Form elements: input types (text, email, number, checkbox, radio), label, select",
+        "HTML built-in validation: required, pattern, min/max",
+        "JavaScript validation: checking values before using them",
+        "Giving the user clear, specific error feedback"
+      ],
+      "tasks": [
+        "Build a form with at least 4 different input types and properly associated labels",
+        "Add HTML validation attributes (required, type=email, min/max) and test what happens when you submit invalid data",
+        "Write a JavaScript submit handler that checks the form values again and shows a custom error message for at least one field",
+        "Prevent the default form submission and instead log the validated data to the console",
+        "Style validation error messages so they are clearly visible to the user"
+      ],
+      "exercises": [
+        "Add a password field with a JavaScript check that it's at least 8 characters, showing a live message as the user types",
+        "Add a confirm-password field that checks it matches the password field on submit"
+      ],
+      "assignmentTitle": "Validated Sign-Up Form",
+      "assignmentDescription": "Build day42.html/js: a sign-up form with at least 4 input types, HTML validation attributes, and JavaScript validation with clear custom error messages, preventing default submission.",
+      "deliverable": "A day42.html + day42.js pair with a fully validated form.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 40: Events"],
+      "resources": [
+        { "title": "MDN: Forms (Learn web development)", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Learn/Forms" }
+      ],
+      "completionCriteria": [
+        "The form uses at least 4 appropriate input types with labels",
+        "Both HTML and JavaScript validation are demonstrated",
+        "Clear, specific error messages are shown for invalid input"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why we validate both in HTML and in JavaScript?",
+        "Do I know how to stop a form from reloading the page on submit?",
+        "Is my error messaging something a real user would find helpful, not just technically correct?"
+      ]
+    },
+    {
+      "dayNumber": 43,
+      "dayType": "learning",
+      "topic": "Local Storage and Session Storage: Saving Data in the Browser",
+      "subtopic": "Making data survive a page refresh",
+      "objectives": [
+        "Save, read, and remove data using localStorage",
+        "Understand the difference between localStorage and sessionStorage",
+        "Store structured data (objects/arrays) in storage using JSON"
+      ],
+      "concepts": [
+        "localStorage.setItem/getItem/removeItem",
+        "sessionStorage and how its lifetime differs from localStorage",
+        "Storage only holds strings, so objects/arrays must be JSON.stringify'd and JSON.parse'd",
+        "Storage limitations (size, same-origin only)"
+      ],
+      "tasks": [
+        "Save a simple string value to localStorage and read it back after refreshing the page",
+        "Save an array of objects to localStorage using JSON.stringify, then read and parse it back",
+        "Build a tiny remember-me text input: whatever the user types is saved and automatically filled back in on reload",
+        "Try the same experiment with sessionStorage and close/reopen the tab to observe the difference",
+        "Write a function clearSavedData() that removes your app's data from storage"
+      ],
+      "exercises": [
+        "Save a theme preference (e.g. light/dark) to localStorage and apply it automatically when the page loads"
+      ],
+      "assignmentTitle": "Persistent Notes Field",
+      "assignmentDescription": "Write day43.js: a simple notes textarea that automatically saves its content to localStorage as the user types and restores it when the page reloads, using JSON where appropriate.",
+      "deliverable": "A day43.html + day43.js pair with working, persistent local storage.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 42: Forms"],
+      "resources": [
+        { "title": "MDN: Window.localStorage", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" }
+      ],
+      "completionCriteria": [
+        "Data is correctly saved to and read from localStorage",
+        "JSON.stringify/parse is used correctly for structured data",
+        "The notes field correctly restores its content after a page reload"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between localStorage and sessionStorage?",
+        "Do I understand why I can't store an array or object directly without JSON?",
+        "Where might I use this in next week's Task Manager project?"
+      ]
+    },
+    {
+      "dayNumber": 44,
+      "dayType": "project",
+      "topic": "Project: Task Manager (Part 1)",
+      "subtopic": "Combining DOM, events, forms, and storage into one real app",
+      "objectives": [
+        "Plan and build a task manager (to-do list) web app",
+        "Apply DOM manipulation, events, forms, and localStorage together"
+      ],
+      "concepts": [
+        "Structuring a small app's data (an array of task objects) and keeping the DOM in sync with it"
+      ],
+      "tasks": [
+        "Plan the Task Manager: add a task, mark it complete, delete a task, and persist tasks across reloads",
+        "Build the HTML structure: an input and button to add tasks, and a list to display them",
+        "Write JavaScript to add a new task object to an array and re-render the list when the array changes",
+        "Use event delegation to handle marking tasks complete (toggle a class) and deleting tasks",
+        "Save the task array to localStorage every time it changes, and load it back when the page starts"
+      ],
+      "exercises": [
+        "Add a task counter showing how many tasks are remaining (not completed)"
+      ],
+      "assignmentTitle": "Task Manager (Part 1)",
+      "assignmentDescription": "Build project06.html/js: a working task manager where tasks can be added, marked complete, and deleted, with all tasks persisted in localStorage across page reloads.",
+      "deliverable": "A working task manager where tasks survive a page refresh.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 43: Local storage", "Day 41: Event delegation"],
+      "resources": [],
+      "completionCriteria": [
+        "Tasks can be added, completed, and deleted correctly",
+        "The task list re-renders correctly from the underlying array every time it changes",
+        "Tasks persist correctly after a page refresh"
+      ],
+      "selfAssessmentQuestions": [
+        "Did keeping an array as the 'source of truth' make the DOM updates easier to reason about?",
+        "What bug took the longest to track down today?",
+        "What's missing that I'll add in Part 2?"
+      ]
+    },
+    {
+      "dayNumber": 45,
+      "dayType": "assessment",
+      "topic": "Project: Task Manager (Part 2) + Week Assessment",
+      "subtopic": "Polishing the task manager and assessing DOM/events/storage skills",
+      "objectives": [
+        "Finish and polish the Task Manager",
+        "Demonstrate DOM, events, forms, and storage skills in a self-assessment"
+      ],
+      "concepts": [
+        "Final polish: edge cases like an empty task list or duplicate tasks"
+      ],
+      "tasks": [
+        "Handle the empty task list case with a friendly message instead of a blank area",
+        "Add simple form validation so an empty task can't be added",
+        "Push the Task Manager to GitHub with a clear commit message and a short README",
+        "Complete a self-assessment: solve one new DOM problem, one events problem, and one storage problem without referring to past answers",
+        "Grade yourself honestly using the grading bands and note anything to revisit"
+      ],
+      "exercises": [
+        "Add an edit-task feature: clicking a task's text lets you change it in place (bonus challenge, not required)"
+      ],
+      "assignmentTitle": "Week Assessment: Task Manager + Skills Check",
+      "assignmentDescription": "Submit the finished, pushed Task Manager with a README, plus 3 new self-assessment solutions and an honest self-graded score with justification.",
+      "deliverable": "A finished Task Manager on GitHub with documentation, 3 self-assessment solutions, and a self-graded score.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 44: Task Manager (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "The empty-list case and basic input validation are both handled",
+        "The project is pushed to GitHub with a README",
+        "All 3 self-assessment problems are attempted honestly"
+      ],
+      "selfAssessmentQuestions": [
+        "Which skill (DOM, events, or storage) do I feel most confident in now?",
+        "Could I build a similar small app from scratch without following steps?",
+        "What would I score myself this week, and why?"
+      ]
+    },
+    {
+      "dayNumber": 46,
+      "dayType": "learning",
+      "topic": "JavaScript Modules: import and export",
+      "subtopic": "Splitting code across multiple files properly",
+      "objectives": [
+        "Split JavaScript code across multiple files using ES modules",
+        "Use export and import correctly (named and default exports)",
+        "Understand why modules help organize larger projects"
+      ],
+      "concepts": [
+        "type=\"module\" in a script tag",
+        "Named exports vs default exports",
+        "Why global-scope scripts don't scale, and how modules solve that",
+        "File paths in import statements"
+      ],
+      "tasks": [
+        "Split one of your earlier multi-function scripts into two files: a module with exported functions and a main file that imports them",
+        "Practice both named exports and a default export in two different files",
+        "Set up a simple HTML page that loads a module with type=\"module\" and verify it works",
+        "Deliberately misspell an import and read the resulting error message carefully",
+        "Organize your Task Manager project into at least 2 modules (e.g. a storage module and a ui module) as a refactor"
+      ],
+      "exercises": [
+        "Build a small math-utils module exporting 3 functions, then import and use all 3 in a separate file"
+      ],
+      "assignmentTitle": "Modular Refactor",
+      "assignmentDescription": "Write day46.js as a set of at least 2 module files (using both named and default exports) imported into a main file, plus a short note on how splitting into modules changed your Task Manager's organization.",
+      "deliverable": "A working set of module files demonstrating named and default exports/imports, plus a refactor note.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 45: Task Manager assessment"],
+      "resources": [
+        { "title": "MDN: JavaScript modules", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" }
+      ],
+      "completionCriteria": [
+        "At least one named export and one default export are used correctly",
+        "The module-based page runs correctly with type=\"module\"",
+        "The Task Manager refactor note is genuine and specific"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between a named and a default export?",
+        "Do I understand why splitting code into modules helps as a project grows?",
+        "What import error message did I see today, and what did it teach me?"
+      ]
+    },
+    {
+      "dayNumber": 47,
+      "dayType": "learning",
+      "topic": "HTTP Basics: Requests, Responses, and Status Codes",
+      "subtopic": "How the web actually talks",
+      "objectives": [
+        "Explain what happens when a browser requests a web page",
+        "Identify common HTTP methods and what they're used for",
+        "Recognize common HTTP status codes and what they mean"
+      ],
+      "concepts": [
+        "Client-server model: request and response",
+        "HTTP methods: GET, POST, PUT, DELETE (used properly starting Phase 5 backend)",
+        "Status code families: 2xx success, 3xx redirect, 4xx client error, 5xx server error",
+        "Headers, introduced simply (e.g. Content-Type)"
+      ],
+      "tasks": [
+        "Open DevTools' Network tab and reload a real website, inspecting at least 5 requests and their status codes",
+        "Find an example of a 200 and a 404 in real browsing, and write down what each means",
+        "Read about the difference between GET and POST and write 2 real-world examples of each",
+        "Inspect a request's headers in DevTools and note the Content-Type of the response",
+        "Write a short explanation in your own words of what happens between typing a URL and seeing a page"
+      ],
+      "exercises": [
+        "Deliberately visit a URL you know doesn't exist on a real site and confirm you see a 404 response in the Network tab"
+      ],
+      "assignmentTitle": "HTTP Explorer",
+      "assignmentDescription": "Write day47.md, a short written report documenting 5 real requests you inspected in DevTools' Network tab, their methods and status codes, and a plain-English explanation of the request/response cycle.",
+      "deliverable": "A short written report of 5 inspected real HTTP requests and a request/response explanation.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 46: Modules"],
+      "resources": [
+        { "title": "MDN: An overview of HTTP", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" },
+        { "title": "MDN: HTTP response status codes", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" }
+      ],
+      "completionCriteria": [
+        "5 real requests are documented with method and status code",
+        "At least 3 different status code meanings are correctly explained",
+        "The request/response explanation is accurate and in simple English"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between GET and POST without looking it up?",
+        "Do I know what a 404 versus a 500 error means, and who is usually at fault for each?",
+        "Has reading real network requests changed how I think about loading a web page?"
+      ]
+    },
+    {
+      "dayNumber": 48,
+      "dayType": "learning",
+      "topic": "Promises: Handling Asynchronous Code",
+      "subtopic": "Dealing with things that take time",
+      "objectives": [
+        "Explain what asynchronous code is and why JavaScript needs it",
+        "Create and consume Promises using .then() and .catch()",
+        "Understand the three states of a Promise"
+      ],
+      "concepts": [
+        "Synchronous vs asynchronous execution",
+        "Promise states: pending, fulfilled, rejected",
+        ".then() for success, .catch() for errors, .finally() for cleanup",
+        "setTimeout as a simple way to simulate asynchronous delay"
+      ],
+      "tasks": [
+        "Write a Promise that resolves after a setTimeout delay and log the result with .then()",
+        "Write a Promise that sometimes rejects (e.g. based on a random condition) and handle the rejection with .catch()",
+        "Chain multiple .then() calls together and predict the order of execution before running",
+        "Write a function that wraps a risky operation in a Promise, resolving or rejecting based on the outcome",
+        "Explain in your own words why Promises are better than deeply nested callbacks"
+      ],
+      "exercises": [
+        "Build a simulated loading-data function that returns a Promise resolving after 2 seconds with a fake data object",
+        "Chain 3 .then() calls that each transform the data a little further before logging the final result"
+      ],
+      "assignmentTitle": "Promise Practice Set",
+      "assignmentDescription": "Write day48.js with at least 3 Promise examples: one simple resolve, one that can reject with .catch() handling, and one chained sequence of .then() calls, each commented to explain the flow.",
+      "deliverable": "A day48.js file with 3 working, well-commented Promise examples.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 18: Functions as values and callbacks"],
+      "resources": [
+        { "title": "MDN: Using promises", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises" },
+        { "title": "MDN: Promise", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" }
+      ],
+      "completionCriteria": [
+        "A Promise correctly resolves and is handled with .then()",
+        "A Promise correctly rejects and is handled with .catch()",
+        "A chain of at least 3 .then() calls executes in the correct, predicted order"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I name the three states of a Promise from memory?",
+        "Do I understand why asynchronous code doesn't just pause the whole program?",
+        "Did predicting the .then() chain order correctly, or did it surprise me?"
+      ]
+    },
+    {
+      "dayNumber": 49,
+      "dayType": "learning",
+      "topic": "Async/Await: Writing Asynchronous Code That Reads Like Sync Code",
+      "subtopic": "A cleaner way to work with Promises",
+      "objectives": [
+        "Write async functions using the async keyword",
+        "Use await to pause for a Promise's result without blocking the page",
+        "Handle errors in async/await code with try/catch"
+      ],
+      "concepts": [
+        "async functions always return a Promise",
+        "await can only be used inside an async function",
+        "try/catch as the error-handling pattern for async/await",
+        "async/await is syntactic sugar over Promises, not a different thing entirely"
+      ],
+      "tasks": [
+        "Rewrite 2 of your Day 48 Promise-chain examples using async/await instead",
+        "Write an async function that awaits your simulated loading-data function and logs the result",
+        "Add a try/catch block around an await call that can fail, and confirm the catch block runs on failure",
+        "Compare the .then() chain version and the async/await version of the same logic side by side in comments",
+        "Write a short explanation of why async/await is often easier to read than chained .then() calls"
+      ],
+      "exercises": [
+        "Write an async function that awaits two different simulated loading functions one after another and logs both results"
+      ],
+      "assignmentTitle": "Async/Await Refactor",
+      "assignmentDescription": "Write day49.js rewriting your Day 48 Promise examples using async/await and try/catch, with a side-by-side comment comparison of both styles.",
+      "deliverable": "A day49.js file with correct async/await versions of 2+ earlier Promise examples.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 48: Promises"],
+      "resources": [
+        { "title": "MDN: async function", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function" }
+      ],
+      "completionCriteria": [
+        "At least 2 async functions correctly use await",
+        "try/catch correctly handles a failing awaited call",
+        "The side-by-side comparison comment is accurate and clear"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why an async function always returns a Promise?",
+        "Do I now prefer async/await over .then() chains, or do I see cases for both?",
+        "Could I debug an async/await bug using what I learned about errors in Phase 1?"
+      ]
+    },
+    {
+      "dayNumber": 50,
+      "dayType": "practice",
+      "topic": "Fetch API and API Integration Practice",
+      "subtopic": "Getting real data from the internet",
+      "objectives": [
+        "Use the Fetch API to request data from a real public API",
+        "Parse a JSON response and use the data in your page",
+        "Handle fetch errors gracefully"
+      ],
+      "concepts": [
+        "fetch() returns a Promise that resolves to a Response object",
+        "response.json() to parse the body, and why it's also asynchronous",
+        "Checking response.ok before trusting the data",
+        "CORS, introduced simply"
+      ],
+      "tasks": [
+        "Use fetch with async/await to request data from a free public API that needs no API key",
+        "Check response.ok and throw a clear error if the request failed",
+        "Parse the JSON response and display at least 3 pieces of real data on the page",
+        "Add a loading state (e.g. 'Loading...' text) while the fetch is in progress",
+        "Add a try/catch around the whole fetch flow and display a friendly error message if it fails (test this by briefly breaking the URL on purpose)"
+      ],
+      "exercises": [
+        "Fetch a list of items from a public API and render them as a list on the page using DOM manipulation"
+      ],
+      "assignmentTitle": "Live Data Fetcher",
+      "assignmentDescription": "Write day50.js that fetches real data from a free public API, handles loading and error states, and displays at least 3 real values on the page using DOM manipulation.",
+      "deliverable": "A day50.html + day50.js pair that successfully fetches and displays live data, with working loading and error states.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 49: Async/await"],
+      "resources": [
+        { "title": "MDN: Fetch API", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" }
+      ],
+      "completionCriteria": [
+        "fetch correctly retrieves and parses real JSON data",
+        "A loading state is shown while waiting for the response",
+        "A failed request shows a friendly error message instead of crashing"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why response.json() needs to be awaited too?",
+        "Did I remember to check response.ok before using the data?",
+        "What happened when I deliberately broke the URL, and did my error handling catch it?"
+      ]
+    },
+    {
+      "dayNumber": 51,
+      "dayType": "project",
+      "topic": "Project: Weather App (Part 1)",
+      "subtopic": "Building a real app powered by a live API",
+      "objectives": [
+        "Plan and build a weather app that fetches real, live weather data",
+        "Apply fetch, async/await, DOM manipulation, and forms together"
+      ],
+      "concepts": [
+        "Designing a small app around a single clear API call"
+      ],
+      "tasks": [
+        "Plan the Weather App: a location input, a Get Weather button, and a display area for temperature and conditions",
+        "Build the HTML structure and style it with what you learned this phase",
+        "Write an async function that fetches weather data for a given location from a free public API (such as Open-Meteo, which needs no API key)",
+        "Display the fetched temperature and conditions clearly on the page",
+        "Add a loading state and an error state (e.g. invalid location) using what you learned on Day 50"
+      ],
+      "exercises": [
+        "Add a use-my-current-location option using the browser's Geolocation API, if time allows (optional stretch goal)"
+      ],
+      "assignmentTitle": "Weather App (Part 1)",
+      "assignmentDescription": "Build project07.html/js: a working weather app that fetches and displays real live weather data for a user-entered location, with loading and error states.",
+      "deliverable": "A working weather app showing real, current weather data for at least 2 different locations you test.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 50: Fetch API"],
+      "resources": [
+        { "title": "Open-Meteo (free weather API, no key required)", "type": "docs", "url": "https://open-meteo.com/" }
+      ],
+      "completionCriteria": [
+        "The app successfully fetches and displays real weather data",
+        "Loading and error states both work correctly",
+        "The UI is clear and readable"
+      ],
+      "selfAssessmentQuestions": [
+        "Did working with a real, external API feel different from the practice API on Day 50?",
+        "What happened when you entered an invalid location, and did your error handling hold up?",
+        "What's missing that I'll add in Part 2?"
+      ]
+    },
+    {
+      "dayNumber": 52,
+      "dayType": "assessment",
+      "topic": "Project: Weather App (Part 2) + Week Assessment",
+      "subtopic": "Polishing the weather app and assessing async/API skills",
+      "objectives": [
+        "Finish and polish the Weather App",
+        "Demonstrate Promises, async/await, and Fetch API skills in a self-assessment"
+      ],
+      "concepts": [
+        "Final polish: handling slow networks and unexpected API responses gracefully"
+      ],
+      "tasks": [
+        "Add a recent-searches feature using localStorage (combining this week's storage knowledge with the new project)",
+        "Make sure the app doesn't break if the API response is missing an expected field",
+        "Push the Weather App to GitHub with a clear commit message and a short README explaining which API it uses",
+        "Complete a self-assessment: write one new Promise example, one async/await example, and one fetch example, all new, without referring to past answers",
+        "Grade yourself honestly using the grading bands and note anything to revisit before Phase 3"
+      ],
+      "exercises": [
+        "Add simple unit conversion (Celsius/Fahrenheit) as a bonus feature"
+      ],
+      "assignmentTitle": "Week Assessment: Weather App + Async Skills Check",
+      "assignmentDescription": "Submit the finished, pushed Weather App with a README and a recent-searches feature, plus 3 new self-assessment solutions and an honest self-graded score.",
+      "deliverable": "A finished Weather App on GitHub with documentation, 3 self-assessment solutions, and a self-graded score.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 51: Weather App (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "The recent-searches feature works correctly using localStorage",
+        "The app handles unexpected or missing API data without crashing",
+        "The project is pushed to GitHub with a README"
+      ],
+      "selfAssessmentQuestions": [
+        "Which async concept (Promises, async/await, or fetch) do I feel most confident in now?",
+        "Could I connect to a different public API on my own at this point?",
+        "What would I score myself this week, and why?"
+      ]
+    },
+    {
+      "dayNumber": 53,
+      "dayType": "learning",
+      "topic": "Browser DevTools and Web Debugging",
+      "subtopic": "Using the Elements, Console, and Network panels like a professional",
+      "objectives": [
+        "Navigate the Elements, Console, and Network panels confidently",
+        "Debug a layout issue using the Elements panel",
+        "Debug a broken fetch request using the Network panel"
+      ],
+      "concepts": [
+        "The Elements panel: live-editing HTML/CSS to test fixes before committing them to code",
+        "The Console panel: logging, errors, and running JavaScript live",
+        "The Network panel: inspecting requests, timing, and payloads",
+        "Setting breakpoints directly in the Sources panel"
+      ],
+      "tasks": [
+        "Use the Elements panel to live-edit a CSS property on your Weather App and see the effect instantly, then apply the fix in your actual CSS file",
+        "Use the Console panel to run a few DOM queries directly against your running page",
+        "Use the Network panel to inspect your Weather App's real API request and response payload",
+        "Set a breakpoint in the Sources panel inside one of your async functions and step through it",
+        "Write a short DevTools cheat sheet of the 5 things you now do most often"
+      ],
+      "exercises": [
+        "Intentionally break your Weather App's fetch URL, then use the Network panel alone (not console.log) to diagnose the failure"
+      ],
+      "assignmentTitle": "DevTools Debugging Session",
+      "assignmentDescription": "Write day53.md documenting a real debugging session: a problem you found and fixed using the Elements, Console, or Network panel, plus your personal 5-item DevTools cheat sheet.",
+      "deliverable": "A written debugging session report and a personal DevTools cheat sheet.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 52: Weather App assessment"],
+      "resources": [
+        { "title": "Chrome DevTools documentation", "type": "docs", "url": "https://developer.chrome.com/docs/devtools" }
+      ],
+      "completionCriteria": [
+        "A real bug was found and fixed using DevTools, not just console.log",
+        "The Network panel was used to inspect a real request/response",
+        "The personal cheat sheet lists 5 genuinely useful DevTools actions"
+      ],
+      "selfAssessmentQuestions": [
+        "Which DevTools panel do I now feel most comfortable in?",
+        "Did using the Network panel change how I think about debugging API calls?",
+        "What's one DevTools trick I learned today that would have saved me time in Phase 1?"
+      ]
+    },
+    {
+      "dayNumber": 54,
+      "dayType": "learning",
+      "topic": "Web Accessibility Basics",
+      "subtopic": "Building pages that work for everyone",
+      "objectives": [
+        "Explain why web accessibility matters",
+        "Apply basic accessibility practices to HTML and CSS",
+        "Test a page's accessibility using keyboard navigation and browser tools"
+      ],
+      "concepts": [
+        "Why semantic HTML (from Day 31) is the foundation of accessibility",
+        "Keyboard navigation: tab order, focus states, skip links",
+        "ARIA attributes, used sparingly and only when HTML semantics aren't enough",
+        "Color contrast and readable text sizing"
+      ],
+      "tasks": [
+        "Navigate your portfolio and weather app using only the keyboard (Tab, Enter, Space) and note anything that doesn't work well",
+        "Check that every interactive element has a visible focus state, adding CSS if needed",
+        "Run your portfolio page through a browser accessibility checker (e.g. the Lighthouse panel in DevTools) and read the report",
+        "Fix at least 2 real issues the accessibility check found",
+        "Check text and background color combinations on your pages for sufficient contrast"
+      ],
+      "exercises": [
+        "Add a skip-to-main-content link to your portfolio for keyboard users"
+      ],
+      "assignmentTitle": "Accessibility Audit and Fixes",
+      "assignmentDescription": "Write day54.md documenting a Lighthouse (or similar) accessibility audit of your portfolio, listing at least 3 issues found and the fixes you applied, plus the re-run score.",
+      "deliverable": "A before/after accessibility audit report with real fixes applied to your portfolio.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 37: Portfolio launch"],
+      "resources": [
+        { "title": "MDN: Accessibility", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility" }
+      ],
+      "completionCriteria": [
+        "At least 3 real accessibility issues were identified and genuinely fixed",
+        "Keyboard navigation works correctly across the tested pages",
+        "The audit report shows a real before/after comparison"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I navigate my own site comfortably using only a keyboard before today?",
+        "What accessibility issue surprised me the most?",
+        "What will I now do differently by default when building new pages?"
+      ]
+    },
+    {
+      "dayNumber": 55,
+      "dayType": "learning",
+      "topic": "Git Fundamentals: Tracking Changes with Version Control",
+      "subtopic": "Going beyond git init and git commit",
+      "objectives": [
+        "Explain what version control is and why it matters",
+        "Use core Git commands confidently: status, add, commit, log, diff",
+        "Undo mistakes safely using Git"
+      ],
+      "concepts": [
+        "The staging area: why git add exists as a separate step from commit",
+        "Reading git log and git diff to understand history",
+        "Safe ways to undo: git restore, git revert",
+        "Writing clear, useful commit messages"
+      ],
+      "tasks": [
+        "Review your Git history so far (git log) across one of your earlier projects and read your own old commit messages honestly",
+        "Make a change, use git diff to see exactly what changed before staging it",
+        "Practice git status and git add deliberately, staging only some files at a time",
+        "Make a mistake on purpose (break something), then use git restore to undo it before committing",
+        "Rewrite 3 of your past commit messages' equivalents as clearer messages, as a written exercise (not actually rewriting history)"
+      ],
+      "exercises": [
+        "Create a new local repository from scratch for a tiny test project and practice the full status, diff, add, commit cycle 3 times"
+      ],
+      "assignmentTitle": "Git Workflow Practice",
+      "assignmentDescription": "Write day55.md documenting a deliberate practice session: 3 full status/diff/add/commit cycles on a test repository, one intentional mistake undone with git restore, and 3 rewritten example commit messages.",
+      "deliverable": "A written Git practice log showing deliberate, correct use of the core Git workflow.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 7: First git commit"],
+      "resources": [
+        { "title": "Git documentation", "type": "docs", "url": "https://git-scm.com/doc" }
+      ],
+      "completionCriteria": [
+        "The full status/diff/add/commit cycle is demonstrated correctly 3 times",
+        "A mistake was genuinely made and correctly undone with git restore",
+        "Commit message rewrites are clear and specific, not generic"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand why Git has a separate staging area instead of just committing everything?",
+        "Could I confidently undo an uncommitted mistake right now without panicking?",
+        "Are my commit messages actually useful to someone (including future me) six months from now?"
+      ]
+    },
+    {
+      "dayNumber": 56,
+      "dayType": "learning",
+      "topic": "GitHub: Branches, Pull Requests, and Collaboration Basics",
+      "subtopic": "Working the way real teams work",
+      "objectives": [
+        "Create and switch between Git branches",
+        "Open a pull request on GitHub",
+        "Understand the basic flow of proposing and merging a change"
+      ],
+      "concepts": [
+        "Branches as isolated lines of work",
+        "git branch, git checkout/switch, git merge (conceptually)",
+        "Pull requests: proposing a change for review before it joins the main branch",
+        "Merge conflicts, introduced simply"
+      ],
+      "tasks": [
+        "Create a new branch on one of your existing projects and make a small change on it",
+        "Push the branch to GitHub and open a pull request comparing it to your main branch",
+        "Write a clear pull request description explaining what changed and why",
+        "Merge the pull request on GitHub and pull the updated main branch back to your computer",
+        "Read about merge conflicts and write a short explanation of why they happen"
+      ],
+      "exercises": [
+        "Practice the full branch-to-merge cycle on a second, small change"
+      ],
+      "assignmentTitle": "Branch and Pull Request Practice",
+      "assignmentDescription": "Write day56.md documenting two full branch-to-merge cycles you performed on GitHub, including links to the pull requests and your written explanation of merge conflicts.",
+      "deliverable": "Two real, merged pull requests on GitHub, plus a written explanation of merge conflicts.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 55: Git fundamentals"],
+      "resources": [
+        { "title": "GitHub Docs: About pull requests", "type": "docs", "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" }
+      ],
+      "completionCriteria": [
+        "At least 2 branches were created, pushed, and merged via real pull requests",
+        "Pull request descriptions clearly explain the change",
+        "The merge conflict explanation is accurate"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand why teams use branches instead of everyone committing straight to main?",
+        "Could I explain what a pull request is to someone who has never used GitHub?",
+        "What would I do differently if I hit a real merge conflict next time?"
+      ]
+    },
+    {
+      "dayNumber": 57,
+      "dayType": "practice",
+      "topic": "Mixed Review: HTML/CSS/DOM/Async Practice Problems",
+      "subtopic": "Pulling the whole phase together before the capstone",
+      "objectives": [
+        "Review HTML, CSS layout, DOM, events, and async JavaScript together",
+        "Identify any Phase 2 gaps before starting the capstone project"
+      ],
+      "concepts": [
+        "Self-directed review as preparation for a larger project"
+      ],
+      "tasks": [
+        "Solve a new small layout challenge combining Flexbox and Grid without referring to past code",
+        "Solve a new small DOM/events challenge (e.g. a simple counter with increment/decrement buttons) from scratch",
+        "Solve a new small async challenge: fetch data from a public API and display it, timed without referring to Day 50-52's code",
+        "Review your weakest area honestly and spend extra time revisiting it",
+        "Sketch (in writing) the plan for your upcoming capstone project before Day 58"
+      ],
+      "exercises": [
+        "Re-attempt one specific task from this phase that felt hardest the first time, completely from memory"
+      ],
+      "assignmentTitle": "Phase 2 Review Set",
+      "assignmentDescription": "Write day57.js/html solving 3 new mixed-review challenges (layout, DOM/events, async/fetch), plus a written capstone plan for your Interactive Productivity App.",
+      "deliverable": "3 solved review challenges and a written capstone project plan.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 56: GitHub collaboration"],
+      "resources": [],
+      "completionCriteria": [
+        "All 3 review challenges are solved correctly without copying past code directly",
+        "The capstone plan clearly defines what the app will do and which Phase 2 skills it will use",
+        "A genuine weak area has been identified and revisited"
+      ],
+      "selfAssessmentQuestions": [
+        "Which Phase 2 skill came back to me fastest during review?",
+        "Which one took the longest to re-remember, and why?",
+        "Is my capstone plan realistic for 3 days of work?"
+      ]
+    },
+    {
+      "dayNumber": 58,
+      "dayType": "project",
+      "topic": "Project: Interactive Productivity App (Capstone, Part 1)",
+      "subtopic": "Planning and building the structure of your final Phase 2 project",
+      "objectives": [
+        "Build a capstone project combining HTML/CSS, DOM, events, forms, storage, and fetch",
+        "Practice working from your own plan with less step-by-step guidance"
+      ],
+      "concepts": [
+        "Combining a full phase's worth of separate skills into one cohesive, real application"
+      ],
+      "tasks": [
+        "Follow your Day 57 plan to build the core structure of an Interactive Productivity App (e.g. combined notes, tasks, and a small live data widget such as weather or a quote of the day)",
+        "Build the semantic, responsive HTML/CSS layout for all planned sections",
+        "Implement the core interactive feature (DOM manipulation and events) for at least one section",
+        "Wire up localStorage so at least one section's data persists across reloads",
+        "Commit your progress with clear, incremental commit messages, practicing Day 55's lesson"
+      ],
+      "exercises": [
+        "Add a simple settings area (e.g. toggle between light/dark theme) using classList and localStorage"
+      ],
+      "assignmentTitle": "Interactive Productivity App (Capstone, Part 1)",
+      "assignmentDescription": "Build the first working version of your capstone app: full layout, at least one fully interactive section with persistence, following your own Day 57 plan.",
+      "deliverable": "A working capstone app with at least one complete, persistent, interactive section.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 57: Phase 2 review"],
+      "resources": [],
+      "completionCriteria": [
+        "The app's layout matches the planned structure and is responsive",
+        "At least one section is fully interactive and persists data correctly",
+        "Commits are incremental and clearly messaged"
+      ],
+      "selfAssessmentQuestions": [
+        "How closely did I follow my own plan, and was that a good or bad thing?",
+        "What Phase 2 skill did I lean on most heavily today?",
+        "What's left to finish tomorrow?"
+      ]
+    },
+    {
+      "dayNumber": 59,
+      "dayType": "project",
+      "topic": "Project: Interactive Productivity App (Capstone, Part 2)",
+      "subtopic": "Adding live data and finishing the capstone",
+      "objectives": [
+        "Integrate a live fetch-based feature into the capstone app",
+        "Finish, polish, and fully test the capstone project"
+      ],
+      "concepts": [
+        "Bringing together layout, interactivity, storage, and live data in one finished product"
+      ],
+      "tasks": [
+        "Add a fetch-based feature to your capstone (e.g. a live weather widget or a quote-of-the-day from a public API), with loading and error states",
+        "Finish any incomplete sections from Day 58",
+        "Test the entire app end to end: reload the page, use every feature, and fix anything broken",
+        "Make sure the app is responsive and accessible (keyboard navigable, visible focus states)",
+        "Write a README explaining what the app does and which Phase 2 skills it demonstrates"
+      ],
+      "exercises": [
+        "For each Phase 2 topic (HTML/CSS, DOM, events, forms, storage, async/fetch, Git), check whether this project used it, and fill any small gap you can in the time remaining"
+      ],
+      "assignmentTitle": "Interactive Productivity App (Capstone, Part 2)",
+      "assignmentDescription": "Finish the capstone app with a working fetch-based live data feature, full responsiveness, basic accessibility, and a complete README, pushed to GitHub.",
+      "deliverable": "A finished, pushed capstone app using HTML/CSS, DOM, events, forms, storage, and fetch together.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 58: Capstone (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "A live fetch-based feature works correctly with loading and error states",
+        "The full app works end to end after a fresh page reload",
+        "The project is pushed to GitHub with a complete README"
+      ],
+      "selfAssessmentQuestions": [
+        "Does this project genuinely show everything I learned this phase?",
+        "What bug took the longest to fix during final testing?",
+        "Am I proud enough of this to link it in my LinkedIn Phase 2 post?"
+      ]
+    },
+    {
+      "dayNumber": 60,
+      "dayType": "assessment",
+      "topic": "Phase 2 Assessment and Reflection",
+      "subtopic": "Proving what you've learned and getting ready for Phase 3",
+      "objectives": [
+        "Demonstrate overall Phase 2 competence through a mixed assessment",
+        "Reflect honestly on this phase's learning",
+        "Prepare your portfolio and LinkedIn update for Phase 2"
+      ],
+      "concepts": [
+        "Phase-gate assessment: proving readiness before moving to TypeScript and React in Phase 3"
+      ],
+      "tasks": [
+        "Complete a mixed Phase 2 assessment: solve 5 new problems covering HTML/CSS layout, DOM/events, forms, storage, and async/fetch, without referring to old solutions",
+        "Grade your own assessment honestly against the grading bands, and note any topic that needs revision before Phase 3",
+        "Review all 4 Phase 2 projects on GitHub: make sure each has a clear README and runs correctly",
+        "Update your portfolio's projects section to include all 4 Phase 2 projects with live links where possible",
+        "Draft your Phase 2 LinkedIn post celebrating what you built, based only on what you actually shipped this month",
+        "Write a full Phase 2 reflection: what you learned, what was hardest, what surprised you, and what you're looking forward to in Phase 3 (TypeScript and React)"
+      ],
+      "exercises": [
+        "Re-solve the Day 50 basic fetch exercise completely from memory as a quick confidence check"
+      ],
+      "assignmentTitle": "Phase 2 Final Assessment and Reflection",
+      "assignmentDescription": "Complete the 5-problem mixed assessment, self-grade honestly, update your portfolio and GitHub, and write a full Phase 2 reflection covering what you learned and what's next.",
+      "deliverable": "5 solved assessment problems, a self-graded score, an updated portfolio, and a written Phase 2 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 59: Capstone (Part 2)"],
+      "resources": [],
+      "completionCriteria": [
+        "All 5 mixed assessment problems are attempted honestly",
+        "A self-graded score is given with genuine justification",
+        "All 4 Phase 2 projects are organized, working, and linked from the portfolio",
+        "A complete, honest Phase 2 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I genuinely ready for Phase 3 (TypeScript and React), or are there Phase 2 gaps I should close first?",
+        "What is the single project from this phase I'm most proud of, and why?",
+        "Did I keep up a sustainable pace this month?"
+      ]
+    }
+  ]
+}

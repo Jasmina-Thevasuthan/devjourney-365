@@ -1,0 +1,1299 @@
+{
+  "phaseNumber": 3,
+  "title": "TypeScript & React",
+  "focus": "Typed code and component-based UI",
+  "startDay": 61,
+  "endDay": 90,
+  "days": [
+    {
+      "dayNumber": 61,
+      "dayType": "learning",
+      "topic": "Getting Started with TypeScript",
+      "subtopic": "Setting up TypeScript and basic type annotations",
+      "objectives": [
+        "Install TypeScript and compile a .ts file to JavaScript",
+        "Add basic type annotations to variables, function parameters, and return values",
+        "Understand why TypeScript catches bugs that JavaScript would only catch at runtime"
+      ],
+      "concepts": [
+        "What TypeScript is: JavaScript plus a type checker",
+        "Basic types: string, number, boolean, array, any",
+        "Type annotations with the colon syntax",
+        "The TypeScript compiler (tsc) and type checking errors"
+      ],
+      "tasks": [
+        "Install TypeScript in a new project folder (npm install typescript)",
+        "Create a file day61.ts and compile it with npx tsc day61.ts",
+        "Add type annotations to 5 variables of different types",
+        "Write a function with typed parameters and a typed return value",
+        "Deliberately pass the wrong type to a typed function and read the compiler error"
+      ],
+      "exercises": [
+        "Write a typed function calculateArea(width: number, height: number): number",
+        "Create a typed array of strings and a typed array of numbers, and try (and fail) to mix them"
+      ],
+      "assignmentTitle": "First Typed Program",
+      "assignmentDescription": "Write day61.ts with at least 5 typed variables and 2 typed functions, including one function call that deliberately fails type checking (kept as a comment showing the error) and the corrected version below it.",
+      "deliverable": "A day61.ts file that compiles cleanly with npx tsc, plus a commented example of a type error you intentionally caused and fixed.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "resources": [
+        { "title": "TypeScript Handbook: The Basics", "type": "docs", "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html" }
+      ],
+      "completionCriteria": [
+        "day61.ts compiles with no errors using npx tsc",
+        "At least 5 variables and 2 functions have explicit type annotations",
+        "A real type error was intentionally caused and documented"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain what TypeScript adds on top of JavaScript?",
+        "Do I understand why a type error at compile time is better than a bug at runtime?",
+        "Could I add type annotations to one of my old Phase 1 functions now?"
+      ]
+    },
+    {
+      "dayNumber": 62,
+      "dayType": "learning",
+      "topic": "Describing Object Shapes with Interfaces and Type Aliases",
+      "subtopic": "interface vs type, and when to use each",
+      "objectives": [
+        "Define object shapes using interfaces",
+        "Define object shapes using type aliases",
+        "Know the practical differences between interface and type"
+      ],
+      "concepts": [
+        "interface syntax for describing object shapes",
+        "type aliases for objects, unions, and primitives",
+        "Optional properties with ?",
+        "readonly properties"
+      ],
+      "tasks": [
+        "Define an interface for a User (name, email, age) and create 2 objects matching it",
+        "Define the same shape using a type alias and compare the syntax",
+        "Add an optional property to your interface and create an object that omits it",
+        "Add a readonly property and try (and fail) to reassign it",
+        "Write a function that accepts a parameter typed with your interface"
+      ],
+      "exercises": [
+        "Define a Product interface (name, price, inStock) and write a function formatProduct(product: Product): string",
+        "Create a type alias for a union of three string literals (e.g. \"small\" | \"medium\" | \"large\") and use it as a function parameter type"
+      ],
+      "assignmentTitle": "Shape Definitions Practice",
+      "assignmentDescription": "Write day62.ts with at least 2 interfaces and 1 type alias, each used by at least one function, demonstrating optional and readonly properties.",
+      "deliverable": "A day62.ts file with 2 interfaces, 1 type alias, and functions that use them correctly.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 61: TypeScript basics"],
+      "resources": [
+        { "title": "TypeScript Handbook: Object Types", "type": "docs", "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html" }
+      ],
+      "completionCriteria": [
+        "Both an interface and a type alias correctly describe object shapes",
+        "Optional and readonly properties are demonstrated correctly",
+        "All functions using these types compile without errors"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain one real difference between interface and type?",
+        "Do I know when a property should be optional versus required?",
+        "Could I design an interface for a real-world object from my own life?"
+      ]
+    },
+    {
+      "dayNumber": 63,
+      "dayType": "learning",
+      "topic": "Union Types and Narrowing",
+      "subtopic": "Values that can be more than one type, and how to check which one",
+      "objectives": [
+        "Define union types for values that can be more than one type",
+        "Narrow a union type using typeof and other checks",
+        "Use literal type unions for a fixed set of allowed values"
+      ],
+      "concepts": [
+        "Union types with |",
+        "typeof narrowing inside if statements",
+        "Literal types (e.g. \"pending\" | \"active\" | \"done\")",
+        "Why narrowing matters: TypeScript only lets you use what's safe for the current branch"
+      ],
+      "tasks": [
+        "Write a function that accepts a string | number and uses typeof to handle each case differently",
+        "Define a literal union type for an order status and write a function that handles all 3 states",
+        "Deliberately try to use a string method on a possibly-number value before narrowing, and read the error",
+        "Narrow the same value correctly and observe the error disappear",
+        "Write a function that returns a union type and a caller that narrows the result"
+      ],
+      "exercises": [
+        "Write a describeValue(value: string | number | boolean) function that returns a different message per type using narrowing"
+      ],
+      "assignmentTitle": "Union Type Practice",
+      "assignmentDescription": "Write day63.ts with at least 2 functions using union types and correct narrowing, including one literal type union representing a fixed set of states.",
+      "deliverable": "A day63.ts file demonstrating correct union type narrowing with no compiler errors.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 62: Interfaces and type aliases"],
+      "resources": [
+        { "title": "TypeScript Handbook: Narrowing", "type": "docs", "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html" }
+      ],
+      "completionCriteria": [
+        "Union types are narrowed correctly before being used",
+        "A literal type union is used for a fixed set of states",
+        "The file compiles with no errors"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why TypeScript blocks me from using a method before narrowing?",
+        "Do I understand the difference between a union type and a literal type union?",
+        "Where might a literal union type be more useful than a plain string?"
+      ]
+    },
+    {
+      "dayNumber": 64,
+      "dayType": "learning",
+      "topic": "Writing Flexible Code with Generics",
+      "subtopic": "Generic functions and a first look at generic types",
+      "objectives": [
+        "Write a generic function that works with multiple types safely",
+        "Understand why generics are better than using any",
+        "Use a generic type parameter in a simple reusable function"
+      ],
+      "concepts": [
+        "The problem generics solve: reusable code without losing type safety",
+        "Generic function syntax <T>",
+        "Generic constraints, introduced simply"
+      ],
+      "tasks": [
+        "Write a generic identity(value: T): T function and call it with different types",
+        "Write a generic firstItem(list: T[]): T function and use it on arrays of different types",
+        "Compare a version of firstItem using any versus using a generic, and explain in a comment why the generic version is safer",
+        "Add a simple generic constraint (e.g. T extends { length: number }) to a function and test it"
+      ],
+      "exercises": [
+        "Write a generic wrapInArray(value: T): T[] function",
+        "Write a generic pair-maker function makePair(a: T, b: T): [T, T]"
+      ],
+      "assignmentTitle": "Generics Starter Kit",
+      "assignmentDescription": "Write day64.ts with at least 3 generic functions (including firstItem and makePair), each called with at least two different types to prove they stay type-safe.",
+      "deliverable": "A day64.ts file with 3 working generic functions and multiple typed calls to each.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 63: Union types and narrowing"],
+      "resources": [
+        { "title": "TypeScript Handbook: Generics", "type": "docs", "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html" }
+      ],
+      "completionCriteria": [
+        "All generic functions work correctly across at least two different types each",
+        "No function uses any where a generic would be correct",
+        "A comment explains why generics are safer than any in at least one place"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain in my own words what problem generics solve?",
+        "Do I understand what T represents when I write a generic function?",
+        "Could I turn one of my Phase 1 array functions into a generic version?"
+      ]
+    },
+    {
+      "dayNumber": 65,
+      "dayType": "practice",
+      "topic": "TypeScript Practice Day",
+      "subtopic": "Mixed practice with types, interfaces, unions, and generics",
+      "objectives": [
+        "Combine everything from this week (types, interfaces, unions, generics) in mixed problems",
+        "Build confidence reading and writing typed code without heavy guidance"
+      ],
+      "concepts": [
+        "Choosing the right typing tool for a given problem"
+      ],
+      "tasks": [
+        "Solve: define a Task interface (title, done, priority as a literal union) and write a typed function that filters tasks by priority",
+        "Solve: write a generic function groupBy(items: T[], keyFn: (item: T) => string) that groups items into an object by a computed key",
+        "Solve: write a function that takes a union of 3 shapes (using a discriminated union with a 'kind' field) and handles each case",
+        "Review your solutions and add type annotations anywhere you used implicit any"
+      ],
+      "exercises": [
+        "Add a 4th Task priority level and update your filter function's type without breaking anything"
+      ],
+      "assignmentTitle": "Week 1 Mixed TypeScript Practice",
+      "assignmentDescription": "Write day65.ts solving all 3 practice problems above as well-typed, reusable functions, with no implicit any types remaining.",
+      "deliverable": "A day65.ts file with 3 correct, fully-typed solutions.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 64: Generics introduction"],
+      "resources": [
+        { "title": "TypeScript Handbook: Everyday Types", "type": "docs", "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html" }
+      ],
+      "completionCriteria": [
+        "All 3 problems are solved with correct, specific types (no any)",
+        "The discriminated union problem correctly narrows on the 'kind' field",
+        "groupBy works correctly with at least two different object shapes"
+      ],
+      "selfAssessmentQuestions": [
+        "Which TypeScript topic from this week do I still find tricky?",
+        "Am I naturally reaching for types now, or does it still feel like extra work?",
+        "Could I explain a discriminated union to someone who only knows plain unions?"
+      ]
+    },
+    {
+      "dayNumber": 66,
+      "dayType": "project",
+      "topic": "Project: Typed Todo List (Part 1)",
+      "subtopic": "Applying TypeScript to a small real program",
+      "objectives": [
+        "Plan and build a command-line typed todo list manager",
+        "Apply interfaces, unions, and generics in one small project"
+      ],
+      "concepts": [
+        "Designing a data model (interface) before writing logic"
+      ],
+      "tasks": [
+        "Plan the Todo List: define a Todo interface (id, title, status as a literal union, createdAt)",
+        "Write typed functions: addTodo, completeTodo, and removeTodo, each returning a new array (don't mutate the original)",
+        "Write a typed filterByStatus(todos: Todo[], status: Todo[\"status\"]): Todo[] function",
+        "Build an initial array of at least 5 todos and test all your functions against it",
+        "Print a formatted, typed summary of todos grouped by status"
+      ],
+      "exercises": [
+        "Add a generic sortTodosBy(todos: Todo[], keyFn: (todo: Todo) => string | number): Todo[] function"
+      ],
+      "assignmentTitle": "Typed Todo List (Part 1)",
+      "assignmentDescription": "Build project06.ts: a typed todo list with add/complete/remove/filter functions, tested against a sample array of at least 5 todos.",
+      "deliverable": "A working project06.ts that compiles cleanly and manages todos correctly.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 65: Mixed TypeScript practice"],
+      "resources": [],
+      "completionCriteria": [
+        "The Todo interface correctly models the required fields",
+        "add/complete/remove/filter functions all work correctly without mutating the original array",
+        "The file compiles with no TypeScript errors"
+      ],
+      "selfAssessmentQuestions": [
+        "Did defining the interface first make the rest of the project easier to plan?",
+        "Where did TypeScript catch a mistake I would have missed in plain JavaScript?",
+        "What would I add to this project if I had more time?"
+      ]
+    },
+    {
+      "dayNumber": 67,
+      "dayType": "review",
+      "topic": "Project: Typed Todo List (Part 2) + Week 1 Review",
+      "subtopic": "Polishing the todo list and reviewing TypeScript fundamentals",
+      "objectives": [
+        "Finish and polish the Typed Todo List",
+        "Review TypeScript fundamentals from this week"
+      ],
+      "concepts": [
+        "Defensive typing: handling an empty todo list correctly"
+      ],
+      "tasks": [
+        "Handle the edge case of an empty todos array in your summary function",
+        "Add a generic sortTodosBy function if you didn't finish it on Day 66",
+        "Push the project to GitHub with a clear commit message",
+        "Re-solve one Day 63 or Day 64 problem from memory to check retention",
+        "Write a short reflection on your first week of TypeScript: what clicked, what's still fuzzy"
+      ],
+      "exercises": [
+        "Add input validation: a function that throws if a todo title is empty, typed to only accept valid todos afterward"
+      ],
+      "assignmentTitle": "TypeScript Week 1 Wrap-Up",
+      "assignmentDescription": "Finish and push project06.ts with edge-case handling, re-solve one earlier problem from memory, and write a short TypeScript reflection.",
+      "deliverable": "A finished, pushed Typed Todo List plus a written reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 66: Typed Todo List (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "The empty-list edge case is handled correctly",
+        "The project is pushed to GitHub",
+        "A genuine reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Which TypeScript concept from this week do I feel most confident in?",
+        "Am I ready to start React next, or do I want more TypeScript practice first?",
+        "Did typing this project feel slower or faster than writing it in plain JS would have?"
+      ]
+    },
+    {
+      "dayNumber": 68,
+      "dayType": "learning",
+      "topic": "React Fundamentals and JSX",
+      "subtopic": "Your first components and the JSX syntax",
+      "objectives": [
+        "Set up a React + TypeScript project using Vite",
+        "Write and render your first function component",
+        "Understand JSX syntax and how it differs from HTML"
+      ],
+      "concepts": [
+        "What React is and why it uses components",
+        "JSX: HTML-like syntax inside JavaScript/TypeScript",
+        "Function components as the modern standard",
+        "Embedding JavaScript expressions inside JSX with {}"
+      ],
+      "tasks": [
+        "Create a new React + TypeScript project using Vite (npm create vite@latest)",
+        "Run the dev server and confirm the starter app loads in the browser",
+        "Replace the starter content with your own simple component that renders a heading and a paragraph",
+        "Embed a JavaScript expression (e.g. a variable or a calculation) inside your JSX using curly braces",
+        "Create a second small component and render it inside your first one"
+      ],
+      "exercises": [
+        "Build a Greeting component that takes no props yet and renders a fixed welcome message with today's date computed in JavaScript"
+      ],
+      "assignmentTitle": "First React Component",
+      "assignmentDescription": "Set up a Vite + React + TypeScript project and build a small page with at least 2 components, one nested inside the other, using at least one embedded JavaScript expression.",
+      "deliverable": "A running Vite React app with 2 working components, viewable in the browser.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 67: TypeScript Week 1 Wrap-Up"],
+      "resources": [
+        { "title": "React: Describing the UI", "type": "docs", "url": "https://react.dev/learn/describing-the-ui" }
+      ],
+      "completionCriteria": [
+        "The Vite project runs successfully in the browser",
+        "At least 2 components are defined and one is nested inside the other",
+        "A JavaScript expression is correctly embedded in JSX"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain what JSX actually compiles down to?",
+        "Do I understand why React apps are built from components?",
+        "Could I set up a new Vite React project again without looking up the command?"
+      ]
+    },
+    {
+      "dayNumber": 69,
+      "dayType": "learning",
+      "topic": "Components and Props",
+      "subtopic": "Passing data into components",
+      "objectives": [
+        "Pass data into components using typed props",
+        "Define a props interface/type for a component",
+        "Render a list of components from an array using props"
+      ],
+      "concepts": [
+        "Props as a component's typed input",
+        "Destructuring props in the function signature",
+        "One-way data flow: parent to child"
+      ],
+      "tasks": [
+        "Define a props interface for a Card component (title, description)",
+        "Render 3 Card components with different props",
+        "Rewrite Card to destructure its props directly in the function signature",
+        "Create a BadgeProps type with a literal union (e.g. \"default\" | \"success\" | \"warning\") and build a Badge component using it",
+        "Pass a number and a boolean as props to a component and use them in conditional JSX"
+      ],
+      "exercises": [
+        "Build a UserProfile component that accepts name, role, and isOnline props and displays them with conditional styling text based on isOnline"
+      ],
+      "assignmentTitle": "Props Practice",
+      "assignmentDescription": "Build at least 3 typed components (Card, Badge, UserProfile) each with a clear props interface, and render each with at least 2 different sets of props.",
+      "deliverable": "A React app with 3 reusable, correctly typed, prop-driven components.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 68: React fundamentals and JSX"],
+      "resources": [
+        { "title": "React: Passing Props to a Component", "type": "docs", "url": "https://react.dev/learn/passing-props-to-a-component" }
+      ],
+      "completionCriteria": [
+        "Each component has a clearly typed props interface or type",
+        "Every component is rendered more than once with different prop values",
+        "No prop is typed as any"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain one-way data flow in my own words?",
+        "Do I understand why typing props catches mistakes early?",
+        "Could I design a props interface for a component idea of my own?"
+      ]
+    },
+    {
+      "dayNumber": 70,
+      "dayType": "learning",
+      "topic": "Adding Interactivity with useState",
+      "subtopic": "Component state and re-rendering",
+      "objectives": [
+        "Add local state to a component using useState",
+        "Update state correctly in response to user actions",
+        "Understand that updating state triggers a re-render"
+      ],
+      "concepts": [
+        "useState hook syntax and typed state",
+        "Why you never mutate state directly",
+        "Re-rendering: React re-runs your component when state changes"
+      ],
+      "tasks": [
+        "Build a Counter component with increment, decrement, and reset buttons using useState<number>",
+        "Build a ToggleSwitch component using useState<boolean>",
+        "Build a typed text input that updates state as the user types",
+        "Deliberately try to mutate state directly (e.g. push to a state array) and observe that the UI doesn't update, then fix it correctly",
+        "Add a second piece of state to one component and confirm both update independently"
+      ],
+      "exercises": [
+        "Build a LikeButton component that toggles between 'Like' and 'Liked' text and counts total likes"
+      ],
+      "assignmentTitle": "Interactive State Practice",
+      "assignmentDescription": "Build Counter, ToggleSwitch, and LikeButton components, each using useState correctly, with buttons that visibly update the UI when clicked.",
+      "deliverable": "A React app with 3 interactive, typed, state-driven components.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 69: Components and props"],
+      "resources": [
+        { "title": "React: State: A Component's Memory", "type": "docs", "url": "https://react.dev/learn/state-a-components-memory" }
+      ],
+      "completionCriteria": [
+        "All 3 components correctly use useState with explicit types",
+        "Clicking buttons visibly and correctly updates the UI",
+        "No state is mutated directly"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why mutating state directly doesn't update the UI?",
+        "Do I understand what 're-render' means now?",
+        "Could I add a second independent piece of state to a component without confusing the two?"
+      ]
+    },
+    {
+      "dayNumber": 71,
+      "dayType": "learning",
+      "topic": "Event Handling and Conditional Rendering",
+      "subtopic": "Responding to clicks and showing different UI based on state",
+      "objectives": [
+        "Handle click, change, and submit events with typed event handlers",
+        "Render different JSX based on a condition",
+        "Combine event handling and conditional rendering in one component"
+      ],
+      "concepts": [
+        "Typed event handler functions (e.g. React.MouseEvent)",
+        "Conditional rendering with ternaries and &&",
+        "Avoiding common conditional rendering bugs (e.g. rendering 0)"
+      ],
+      "tasks": [
+        "Write a typed onClick handler for a button that updates state",
+        "Write a typed onChange handler for a text input",
+        "Use a ternary to render one of two messages based on a boolean state",
+        "Use && to conditionally render an element only when a condition is true",
+        "Deliberately trigger the 'rendering 0' bug with && and fix it"
+      ],
+      "exercises": [
+        "Build a PasswordStrength component that shows a different message (Weak/Medium/Strong) based on input length, updating live as the user types"
+      ],
+      "assignmentTitle": "Events and Conditionals Practice",
+      "assignmentDescription": "Build a PasswordStrength component and one additional component of your choice, both using typed event handlers and correct conditional rendering.",
+      "deliverable": "A React app with 2 components demonstrating event handling and conditional rendering without bugs.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 70: useState"],
+      "resources": [
+        { "title": "React: Responding to Events", "type": "docs", "url": "https://react.dev/learn/responding-to-events" },
+        { "title": "React: Conditional Rendering", "type": "docs", "url": "https://react.dev/learn/conditional-rendering" }
+      ],
+      "completionCriteria": [
+        "Event handlers are correctly typed",
+        "Conditional rendering correctly shows different UI based on state",
+        "The 'rendering 0' bug does not appear anywhere"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why rendering 0 with && can be a bug?",
+        "Do I know when to use a ternary versus && for conditional rendering?",
+        "Could I type an event handler from memory now?"
+      ]
+    },
+    {
+      "dayNumber": 72,
+      "dayType": "practice",
+      "topic": "Rendering Lists with Keys",
+      "subtopic": "Turning arrays of data into arrays of components",
+      "objectives": [
+        "Render a list of components from an array using map",
+        "Use keys correctly to help React track list items",
+        "Practice combining lists, props, and state together"
+      ],
+      "concepts": [
+        "Using map to turn data into JSX elements",
+        "Why keys matter and what makes a good key (stable, unique id, not array index when the list can reorder)",
+        "Combining a list with per-item state or actions (e.g. a delete button per item)"
+      ],
+      "tasks": [
+        "Render a typed array of objects as a list of components using map, with a unique id as the key",
+        "Add a delete button to each list item that removes it from state correctly",
+        "Deliberately use the array index as a key in a reorderable list and explain in a comment why that can cause bugs",
+        "Add a typed 'add item' form that appends a new item to the list with a new unique id",
+        "Combine everything into one small working list manager"
+      ],
+      "exercises": [
+        "Add a toggle button per item (e.g. mark as 'done') that updates just that one item's state within the list"
+      ],
+      "assignmentTitle": "List Manager Practice",
+      "assignmentDescription": "Build a small typed list manager component that can add, toggle, and delete items, using map and correct stable keys throughout.",
+      "deliverable": "A working list manager component supporting add, toggle, and delete.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 71: Event handling and conditional rendering"],
+      "resources": [
+        { "title": "React: Rendering Lists", "type": "docs", "url": "https://react.dev/learn/rendering-lists" }
+      ],
+      "completionCriteria": [
+        "Lists are rendered using map with a unique, stable key",
+        "Add, toggle, and delete all work correctly without bugs",
+        "A comment explains why index-as-key can be risky"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why React needs keys at all?",
+        "Do I know what makes a good key versus a risky one?",
+        "Could I build a list manager like this from scratch now?"
+      ]
+    },
+    {
+      "dayNumber": 73,
+      "dayType": "project",
+      "topic": "Project: Small Reusable Component Library (Part 1)",
+      "subtopic": "Designing components meant to be reused",
+      "objectives": [
+        "Plan and build a small library of reusable, typed UI components",
+        "Practice designing clean, flexible prop interfaces"
+      ],
+      "concepts": [
+        "Designing components for reuse: flexible but not overcomplicated props"
+      ],
+      "tasks": [
+        "Plan a mini component library: Button (variants), Input (typed, with label), Card, and Badge",
+        "Build a typed Button component with a variant prop (e.g. \"primary\" | \"secondary\") controlling its style",
+        "Build a typed Input component that accepts a label, value, and onChange, wired to parent state",
+        "Build a Card component that accepts children (introduce the children prop type simply)",
+        "Create a small demo page that uses all 4 components together"
+      ],
+      "exercises": [
+        "Add a disabled prop to your Button component and correctly prevent the onClick from firing when true"
+      ],
+      "assignmentTitle": "Component Library (Part 1)",
+      "assignmentDescription": "Build project07: a small component library (Button, Input, Card, Badge) each with a clear typed props interface, demonstrated together on one demo page.",
+      "deliverable": "A working demo page using all 4 reusable components together.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 72: Lists and keys"],
+      "resources": [],
+      "completionCriteria": [
+        "All 4 components are built with clear, typed props",
+        "The demo page correctly uses all 4 components together",
+        "The Button's disabled state correctly blocks clicks"
+      ],
+      "selfAssessmentQuestions": [
+        "Did designing components for reuse feel different from building one-off components?",
+        "Which component's props interface was hardest to get right, and why?",
+        "What's one more component I'd add to this library if I continued it?"
+      ]
+    },
+    {
+      "dayNumber": 74,
+      "dayType": "assessment",
+      "topic": "Project: Component Library (Part 2) + Week 2 Assessment",
+      "subtopic": "Polishing the component library and assessing React fundamentals",
+      "objectives": [
+        "Finish and polish the component library",
+        "Demonstrate React fundamentals (components, props, state, events, lists) in a self-assessment"
+      ],
+      "concepts": [
+        "Component polish: consistent styling and sensible defaults"
+      ],
+      "tasks": [
+        "Add default prop values where sensible (e.g. Button variant defaults to 'primary')",
+        "Add one more component to the library of your choice (e.g. Avatar or Spinner)",
+        "Push the component library to GitHub with a clear commit message",
+        "Complete the Week 2 self-assessment: build one new component from a short written spec, without referring to past answers",
+        "Grade yourself honestly using the grading bands, noting anything you'll revisit before going deeper into React"
+      ],
+      "exercises": [
+        "Write a short README documenting each component's props"
+      ],
+      "assignmentTitle": "Week 2 Assessment: Component Library + Skills Check",
+      "assignmentDescription": "Submit the finished, pushed component library with a README documenting props, plus your new self-assessment component and an honest self-graded score.",
+      "deliverable": "A finished component library on GitHub with documentation and a self-graded assessment.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 73: Component library (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "The component library has at least 5 components with default props where sensible",
+        "The project is pushed to GitHub with a README",
+        "The self-assessment component is attempted honestly"
+      ],
+      "selfAssessmentQuestions": [
+        "Which React fundamental (components, props, state, or events) is my weakest, honestly?",
+        "What would I score myself this week, and why?",
+        "Am I ready to dive into hooks and composition, or do I need another practice day?"
+      ]
+    },
+    {
+      "dayNumber": 75,
+      "dayType": "learning",
+      "topic": "Side Effects with useEffect",
+      "subtopic": "Running code in response to renders",
+      "objectives": [
+        "Use useEffect to run code after a component renders",
+        "Control when an effect runs using the dependency array",
+        "Clean up an effect correctly to avoid bugs"
+      ],
+      "concepts": [
+        "What a 'side effect' means in React (anything outside of rendering: timers, subscriptions, fetching)",
+        "The dependency array: run once, run on every render, or run when specific values change",
+        "Cleanup functions returned from useEffect"
+      ],
+      "tasks": [
+        "Write a useEffect that logs a message once when a component mounts (empty dependency array)",
+        "Write a useEffect that runs whenever a specific state value changes",
+        "Build a component with a setInterval timer inside useEffect, with a correct cleanup function that clears the interval",
+        "Deliberately omit the cleanup function and observe (in the browser console) the bug that results from mounting/unmounting repeatedly",
+        "Write a short note explaining the 3 dependency array behaviors (none, empty, with values) in your own words"
+      ],
+      "exercises": [
+        "Build a LiveClock component that updates the displayed time every second using useEffect and setInterval, with correct cleanup"
+      ],
+      "assignmentTitle": "useEffect Practice",
+      "assignmentDescription": "Build a LiveClock component and one additional useEffect example of your choice, both with correct dependency arrays and cleanup functions.",
+      "deliverable": "A working LiveClock component with no console warnings or memory leak bugs.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 74: Component library (Part 2)"],
+      "resources": [
+        { "title": "React: Synchronizing with Effects", "type": "docs", "url": "https://react.dev/learn/synchronizing-with-effects" }
+      ],
+      "completionCriteria": [
+        "useEffect is used correctly with an appropriate dependency array",
+        "The LiveClock's interval is correctly cleaned up on unmount",
+        "A clear explanation of the 3 dependency array behaviors is included"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why cleanup functions matter for timers and subscriptions?",
+        "Do I understand the difference between an empty dependency array and no dependency array at all?",
+        "Where might I need useEffect in a future project?"
+      ]
+    },
+    {
+      "dayNumber": 76,
+      "dayType": "learning",
+      "topic": "Component Composition Patterns",
+      "subtopic": "Building flexible UIs by combining components",
+      "objectives": [
+        "Use the children prop to build flexible wrapper components",
+        "Compose multiple small components into a larger UI",
+        "Recognize when to split a large component into smaller ones"
+      ],
+      "concepts": [
+        "Composition over configuration: passing components as children instead of many props",
+        "Container/wrapper components (e.g. a Panel that wraps any content)",
+        "Signs a component has gotten too large and should be split"
+      ],
+      "tasks": [
+        "Build a Panel component that accepts children and wraps them with consistent padding and a border",
+        "Refactor one of your Day 73 components to use children instead of a content prop, if applicable",
+        "Build a PageLayout component that composes a header, a sidebar, and a children area",
+        "Take one large component from this week and split it into 2-3 smaller ones",
+        "Write a short note on how you decided where to split the component"
+      ],
+      "exercises": [
+        "Build a Modal component that accepts children and an isOpen boolean, rendering nothing when closed"
+      ],
+      "assignmentTitle": "Composition Practice",
+      "assignmentDescription": "Build Panel, PageLayout, and Modal components using the children prop correctly, and refactor one earlier component to be smaller and more composable.",
+      "deliverable": "Three working composable components plus one successfully refactored earlier component.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 75: useEffect"],
+      "resources": [
+        { "title": "React: Passing Props to a Component (children)", "type": "docs", "url": "https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children" }
+      ],
+      "completionCriteria": [
+        "Panel, PageLayout, and Modal all correctly use the children prop",
+        "The Modal correctly renders nothing when closed",
+        "The refactored component is smaller and clearer than its original version"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between passing data as props and passing UI as children?",
+        "How did I decide where to split my large component?",
+        "Where would a Panel-style wrapper component be useful in a real app?"
+      ]
+    },
+    {
+      "dayNumber": 77,
+      "dayType": "learning",
+      "topic": "Forms and Controlled Inputs",
+      "subtopic": "Building typed forms with validation",
+      "objectives": [
+        "Build a multi-field form using controlled inputs",
+        "Validate form input before submission",
+        "Handle form submission correctly, including preventing the default page reload"
+      ],
+      "concepts": [
+        "Controlled inputs: the input's value always comes from state",
+        "Handling onSubmit and event.preventDefault()",
+        "Simple validation: checking required fields and showing error messages"
+      ],
+      "tasks": [
+        "Build a typed form with at least 3 fields (e.g. name, email, message), each a controlled input",
+        "Add an onSubmit handler that prevents the default page reload",
+        "Add simple validation: show an error message if a required field is empty",
+        "Disable the submit button while required fields are empty",
+        "On successful submission, display the submitted data back to the user"
+      ],
+      "exercises": [
+        "Add a dropdown (select) field to your form, also controlled by state"
+      ],
+      "assignmentTitle": "Typed Form Practice",
+      "assignmentDescription": "Build a complete contact-style form with at least 4 controlled fields, validation on required fields, and a working submit flow that displays the submitted data.",
+      "deliverable": "A working, validated, typed form component.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 76: Component composition"],
+      "resources": [
+        { "title": "React: Reacting to Input with State (Forms)", "type": "docs", "url": "https://react.dev/learn/reacting-to-input-with-state" }
+      ],
+      "completionCriteria": [
+        "All fields are correctly controlled by state",
+        "Required-field validation works correctly",
+        "Submission is handled without a page reload, and shows the submitted data"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain what makes an input 'controlled' versus 'uncontrolled'?",
+        "Do I understand why event.preventDefault() is needed here?",
+        "What additional validation would make this form production-ready?"
+      ]
+    },
+    {
+      "dayNumber": 78,
+      "dayType": "practice",
+      "topic": "Custom Hooks",
+      "subtopic": "Extracting reusable logic into your own hooks",
+      "objectives": [
+        "Extract repeated component logic into a custom hook",
+        "Follow the 'use' naming convention for custom hooks",
+        "Reuse a custom hook across more than one component"
+      ],
+      "concepts": [
+        "A custom hook is just a function that uses other hooks",
+        "Why extracting logic into a hook reduces duplication",
+        "The rules of hooks, briefly introduced (only call hooks at the top level)"
+      ],
+      "tasks": [
+        "Extract your Day 77 form's field-and-error state logic into a custom useFormField hook",
+        "Use that hook in at least 2 different form fields",
+        "Write a custom useToggle hook (returns a boolean and a toggle function) and use it in 2 different components",
+        "Write a custom useLocalStorageState hook that syncs a piece of state with localStorage",
+        "Test that your useLocalStorageState hook correctly restores its value after a page refresh"
+      ],
+      "exercises": [
+        "Write a custom useWindowWidth hook that tracks the browser window's width using useEffect and an event listener"
+      ],
+      "assignmentTitle": "Custom Hooks Practice",
+      "assignmentDescription": "Build useToggle and useLocalStorageState as custom hooks, each used in at least 2 places, proving they correctly extract and reuse logic.",
+      "deliverable": "Two working custom hooks, each demonstrated in multiple components.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 77: Forms and controlled inputs"],
+      "resources": [
+        { "title": "React: Reusing Logic with Custom Hooks", "type": "docs", "url": "https://react.dev/learn/reusing-logic-with-custom-hooks" }
+      ],
+      "completionCriteria": [
+        "useToggle and useLocalStorageState both work correctly",
+        "Each hook is reused in at least 2 different places",
+        "useLocalStorageState correctly persists its value across a page refresh"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain what makes a function a 'hook' versus a regular function?",
+        "Where did extracting a custom hook reduce real duplication in my code?",
+        "Am I ready to start a bigger project using everything from this phase so far?"
+      ]
+    },
+    {
+      "dayNumber": 79,
+      "dayType": "project",
+      "topic": "Capstone Project: Developer Productivity Dashboard — Planning & Setup",
+      "subtopic": "Planning a multi-component dashboard app",
+      "objectives": [
+        "Plan a multi-section dashboard application before writing code",
+        "Set up a clean project structure for a larger React + TypeScript app"
+      ],
+      "concepts": [
+        "Planning a larger app: sketching sections and the data each one needs",
+        "Organizing files by feature or component type as a project grows"
+      ],
+      "tasks": [
+        "Set up a fresh Vite + React + TypeScript project named 'dev-dashboard'",
+        "Sketch (on paper or in a comment block) the dashboard's sections: a sidebar, a stats overview, a task/project list, and a simple form",
+        "Define the core TypeScript types/interfaces you'll need (e.g. Task, ProjectStat)",
+        "Create a basic folder structure (components, types, hooks) and an empty shell component for each planned section",
+        "Commit the initial project setup to a new GitHub repository"
+      ],
+      "exercises": [
+        "Write 5-10 pieces of realistic sample data matching your Task interface, to use throughout the capstone"
+      ],
+      "assignmentTitle": "Capstone Day 1: Dashboard Planning and Setup",
+      "assignmentDescription": "Set up the dev-dashboard project with a clear folder structure, core TypeScript types, and empty shell components for each planned section, committed to GitHub.",
+      "deliverable": "An initial dev-dashboard repository with a working project structure and planning notes.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 78: Custom hooks"],
+      "resources": [],
+      "completionCriteria": [
+        "The project runs with no errors",
+        "Core types are defined for the dashboard's data",
+        "Shell components exist for each planned section",
+        "The initial setup is committed to GitHub"
+      ],
+      "selfAssessmentQuestions": [
+        "Did planning the sections before coding make Day 2 easier to start?",
+        "Are my type definitions flexible enough for what I plan to build next?",
+        "What's the riskiest part of this capstone that I should tackle early?"
+      ]
+    },
+    {
+      "dayNumber": 80,
+      "dayType": "project",
+      "topic": "Capstone Project: Layout Shell",
+      "subtopic": "Building the sidebar and top bar components",
+      "objectives": [
+        "Build the dashboard's overall layout shell",
+        "Compose a sidebar and top bar around a main content area using children"
+      ],
+      "concepts": [
+        "Layout components as composition: wrapping page content consistently"
+      ],
+      "tasks": [
+        "Build a Sidebar component listing at least 4 navigation items (can be non-functional links/buttons for now)",
+        "Build a TopBar component showing a page title and a placeholder user area",
+        "Build a DashboardLayout component that composes Sidebar, TopBar, and a children area for page content",
+        "Wire DashboardLayout around a simple placeholder page to confirm the layout looks correct",
+        "Make the layout at least minimally responsive (sidebar collapses or stacks on small widths) using plain CSS"
+      ],
+      "exercises": [
+        "Highlight the 'active' navigation item in the Sidebar using local state"
+      ],
+      "assignmentTitle": "Capstone Day 2: Layout Shell",
+      "assignmentDescription": "Build Sidebar, TopBar, and DashboardLayout components, composed together around a placeholder page, with basic responsiveness.",
+      "deliverable": "A working dashboard layout shell with sidebar, top bar, and a content area.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 79: Capstone planning and setup"],
+      "resources": [],
+      "completionCriteria": [
+        "DashboardLayout correctly composes Sidebar, TopBar, and children content",
+        "The layout is at least minimally responsive",
+        "The active navigation item can be visually highlighted"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my layout feel reusable, or is it tightly coupled to one page?",
+        "What was the trickiest part of making the layout responsive?",
+        "Am I happy with this structure, or would I rearrange it if I started over?"
+      ]
+    },
+    {
+      "dayNumber": 81,
+      "dayType": "project",
+      "topic": "Capstone Project: Stats Cards",
+      "subtopic": "Building a row of typed statistic cards",
+      "objectives": [
+        "Build a reusable StatCard component",
+        "Render a row of stats computed from sample data"
+      ],
+      "concepts": [
+        "Deriving display data (like counts and totals) from an underlying array, not hardcoding it"
+      ],
+      "tasks": [
+        "Build a typed StatCard component (label, value, optional icon) reusing patterns from your Day 73 component library",
+        "Write typed functions that compute real stats from your sample Task data (e.g. total tasks, completed tasks, completion percentage)",
+        "Render a row of at least 4 StatCards fed by those computed functions, not hardcoded numbers",
+        "Add the stats row into your DashboardLayout's content area",
+        "Style the row to be responsive across at least 2 screen widths"
+      ],
+      "exercises": [
+        "Add a computed 'overdue tasks' stat if your Task type includes a due date"
+      ],
+      "assignmentTitle": "Capstone Day 3: Stats Cards",
+      "assignmentDescription": "Build a StatCard component and a row of at least 4 stats computed from real sample data, integrated into the dashboard layout.",
+      "deliverable": "A working stats row showing real computed values from sample data.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 80: Layout shell"],
+      "resources": [],
+      "completionCriteria": [
+        "StatCard is reusable and correctly typed",
+        "All displayed stats are computed from data, not hardcoded",
+        "The stats row is integrated into the dashboard layout"
+      ],
+      "selfAssessmentQuestions": [
+        "Did reusing patterns from my earlier component library save time here?",
+        "Are my stat-computing functions something I could unit test later?",
+        "What's one more stat that would be genuinely useful to show?"
+      ]
+    },
+    {
+      "dayNumber": 82,
+      "dayType": "project",
+      "topic": "Capstone Project: Task List View",
+      "subtopic": "Displaying and interacting with a list of tasks",
+      "objectives": [
+        "Build a typed, interactive task list view",
+        "Support basic interactions: marking complete and deleting"
+      ],
+      "concepts": [
+        "Combining lists, keys, and per-item actions in one realistic feature"
+      ],
+      "tasks": [
+        "Build a TaskList component that renders your sample tasks using map and correct keys",
+        "Add a checkbox or button to mark each task complete, updating state correctly",
+        "Add a delete button per task, updating state correctly",
+        "Add a simple visual distinction between completed and incomplete tasks",
+        "Wire TaskList into your DashboardLayout's content area, below the stats row"
+      ],
+      "exercises": [
+        "Add a simple filter (All / Active / Completed) above the list, implemented with local state"
+      ],
+      "assignmentTitle": "Capstone Day 4: Task List View",
+      "assignmentDescription": "Build a working TaskList component supporting complete-toggle and delete, with a filter control, integrated into the dashboard.",
+      "deliverable": "A working, interactive task list integrated into the dashboard layout.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 81: Stats cards"],
+      "resources": [],
+      "completionCriteria": [
+        "Tasks render correctly with stable keys",
+        "Complete-toggle and delete both work correctly",
+        "The filter correctly narrows the visible list"
+      ],
+      "selfAssessmentQuestions": [
+        "Does completing or deleting a task correctly update the stats row above it too?",
+        "What edge case (e.g. deleting the last task) did I need to double check?",
+        "Is my state structure for tasks something I'd keep, or restructure if I continued this project?"
+      ]
+    },
+    {
+      "dayNumber": 83,
+      "dayType": "project",
+      "topic": "Capstone Project: Add and Edit Task Form",
+      "subtopic": "Wiring a form into the dashboard's data",
+      "objectives": [
+        "Build a typed form that adds new tasks to the dashboard's state",
+        "Reuse form patterns and custom hooks from earlier in the phase"
+      ],
+      "concepts": [
+        "Connecting a form's submission to a parent component's state update"
+      ],
+      "tasks": [
+        "Build an AddTaskForm component with at least 2 fields (e.g. title, priority)",
+        "Validate that the title field isn't empty before allowing submission",
+        "Wire the form's submission to add a new, correctly-typed task into your dashboard's task state",
+        "Reuse your Day 78 custom hooks (e.g. useFormField) in this form if they fit",
+        "Confirm that adding a task correctly updates both the task list and the stats row"
+      ],
+      "exercises": [
+        "Extend the form to support editing an existing task (pre-filling the form with its current values)"
+      ],
+      "assignmentTitle": "Capstone Day 5: Add/Edit Task Form",
+      "assignmentDescription": "Build a validated AddTaskForm that correctly adds new tasks into the dashboard's shared state, reflected immediately in the task list and stats.",
+      "deliverable": "A working add-task form that updates the whole dashboard correctly.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 82: Task list view"],
+      "resources": [],
+      "completionCriteria": [
+        "The form validates the title field before allowing submission",
+        "Adding a task correctly updates both the list and the stats row",
+        "The form resets correctly after a successful submission"
+      ],
+      "selfAssessmentQuestions": [
+        "Did reusing my Day 78 custom hook save real time here?",
+        "Where does data live now that both the form, list, and stats all need it?",
+        "What would break first if I added a second form to this dashboard?"
+      ]
+    },
+    {
+      "dayNumber": 84,
+      "dayType": "review",
+      "topic": "Capstone Mid-Point Review",
+      "subtopic": "Reviewing, refactoring, and fixing bugs before continuing",
+      "objectives": [
+        "Review the dashboard built so far for bugs and rough edges",
+        "Refactor any duplicated or messy code before adding more features"
+      ],
+      "concepts": [
+        "Mid-project review as a professional habit, not just a final step"
+      ],
+      "tasks": [
+        "Click through every feature built so far (stats, list, form) and write down any bugs you find",
+        "Fix at least 2 real bugs found during review",
+        "Refactor any component that has grown too large by splitting it into smaller pieces",
+        "Check that all your TypeScript types are still accurate after a week of changes",
+        "Push your progress to GitHub with a clear commit message summarizing the mid-point state"
+      ],
+      "exercises": [
+        "Write a short 'known issues / nice-to-haves' list for anything you're deliberately deferring"
+      ],
+      "assignmentTitle": "Capstone Mid-Point Review",
+      "assignmentDescription": "Document and fix at least 2 real bugs, refactor one oversized component, and push a mid-point commit with a written known-issues list.",
+      "deliverable": "A bug-fixed, refactored mid-point version of the dashboard, pushed to GitHub.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 83: Add/edit task form"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 2 real bugs are documented and fixed",
+        "At least one component has been refactored for clarity",
+        "A known-issues list is written honestly"
+      ],
+      "selfAssessmentQuestions": [
+        "What bug surprised me the most during this review?",
+        "Did stepping back to review feel like wasted time, or did it save time later?",
+        "What's the single most important thing to get right in the second half of this capstone?"
+      ]
+    },
+    {
+      "dayNumber": 85,
+      "dayType": "project",
+      "topic": "Capstone Project: Persisting Dashboard Data",
+      "subtopic": "Wiring useLocalStorageState into the dashboard",
+      "objectives": [
+        "Persist the dashboard's task data across page refreshes",
+        "Reuse the useLocalStorageState custom hook in a real feature"
+      ],
+      "concepts": [
+        "Why losing all data on refresh is a poor user experience",
+        "Syncing React state with localStorage via a custom hook"
+      ],
+      "tasks": [
+        "Replace your task state's plain useState with your Day 78 useLocalStorageState hook",
+        "Confirm that adding, completing, and deleting tasks all still work correctly with persisted state",
+        "Refresh the page and confirm your tasks are still there",
+        "Add a 'reset to sample data' button for convenience while developing",
+        "Write a short comment explaining any tricky part of syncing state with localStorage (e.g. initial load timing)"
+      ],
+      "exercises": [
+        "Persist one more piece of state (e.g. the active filter) using the same hook"
+      ],
+      "assignmentTitle": "Capstone Day 6: Data Persistence",
+      "assignmentDescription": "Wire useLocalStorageState into the dashboard's task state (and at least one more piece of state), confirmed working correctly across page refreshes.",
+      "deliverable": "A dashboard whose data survives a page refresh.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 84: Mid-capstone review"],
+      "resources": [],
+      "completionCriteria": [
+        "Task data correctly persists across a page refresh",
+        "All existing features (add/complete/delete/filter) still work correctly with persisted state",
+        "A reset-to-sample-data option exists"
+      ],
+      "selfAssessmentQuestions": [
+        "Did reusing a hook I built a week ago feel satisfying or did it need changes?",
+        "What edge case around first-load behavior did I need to think through?",
+        "Where else in a future project would this persistence pattern be useful?"
+      ]
+    },
+    {
+      "dayNumber": 86,
+      "dayType": "project",
+      "topic": "Capstone Project: Introduction to Component Testing",
+      "subtopic": "Writing your first test for a React component",
+      "objectives": [
+        "Set up a basic testing tool for a React component",
+        "Write a simple test that renders a component and checks its output"
+      ],
+      "concepts": [
+        "Why testing components gives confidence when refactoring",
+        "A basic render-and-assert testing pattern, introduced simply (deepened in Phase 7)"
+      ],
+      "tasks": [
+        "Install a basic component testing setup (e.g. Vitest with React Testing Library) in your dev-dashboard project",
+        "Write a test that renders your StatCard component and checks it displays the correct label and value",
+        "Write a test that renders your TaskList with sample data and checks the correct number of tasks appear",
+        "Write a test that simulates clicking a task's complete button and checks the UI updates",
+        "Run your tests and confirm they all pass"
+      ],
+      "exercises": [
+        "Write one test that deliberately fails first (wrong expected value), confirm you can read the failure output, then fix it"
+      ],
+      "assignmentTitle": "First Component Tests",
+      "assignmentDescription": "Set up component testing and write 3 passing tests covering StatCard rendering, TaskList rendering, and a user interaction (completing a task).",
+      "deliverable": "A working test suite with 3 passing tests for the dashboard.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 85: Data persistence"],
+      "resources": [
+        { "title": "React: Testing Overview", "type": "docs", "url": "https://react.dev/learn/testing" }
+      ],
+      "completionCriteria": [
+        "The testing tool is correctly installed and configured",
+        "All 3 required tests exist and pass",
+        "At least one test was deliberately broken first, then fixed, to prove it actually catches failures"
+      ],
+      "selfAssessmentQuestions": [
+        "Did writing tests change how I think about my components?",
+        "What would I test next if I kept going?",
+        "Do I understand what a passing test actually proves (and doesn't prove)?"
+      ]
+    },
+    {
+      "dayNumber": 87,
+      "dayType": "project",
+      "topic": "Capstone Project: Styling with Tailwind CSS",
+      "subtopic": "Replacing plain CSS with utility classes",
+      "objectives": [
+        "Install and configure Tailwind CSS in the dashboard project",
+        "Restyle the dashboard's components using Tailwind utility classes"
+      ],
+      "concepts": [
+        "Utility-first CSS: styling with small, composable classes instead of custom stylesheets",
+        "Tailwind's spacing, color, and layout utility conventions"
+      ],
+      "tasks": [
+        "Install and configure Tailwind CSS in your dev-dashboard project",
+        "Restyle Sidebar and TopBar using Tailwind utility classes",
+        "Restyle StatCard and TaskList using Tailwind utility classes",
+        "Restyle AddTaskForm using Tailwind utility classes, including clear focus/hover states on the input and button",
+        "Compare how much custom CSS you were able to delete after switching to Tailwind"
+      ],
+      "exercises": [
+        "Use Tailwind's responsive prefixes (sm:, md:, lg:) to adjust the stats row layout across screen sizes"
+      ],
+      "assignmentTitle": "Capstone Day 8: Tailwind Styling Pass",
+      "assignmentDescription": "Restyle every major dashboard component using Tailwind CSS utility classes, including at least one responsive breakpoint adjustment.",
+      "deliverable": "A visually restyled dashboard using Tailwind CSS throughout.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 86: Component testing"],
+      "resources": [
+        { "title": "Tailwind CSS Documentation", "type": "docs", "url": "https://tailwindcss.com/docs" }
+      ],
+      "completionCriteria": [
+        "Tailwind CSS is correctly installed and working",
+        "All major components are restyled using Tailwind utility classes",
+        "At least one responsive prefix is used correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Did Tailwind's utility-first approach feel faster or slower than writing custom CSS?",
+        "What's one Tailwind utility class I'll remember to reach for again?",
+        "Does my dashboard look noticeably more polished after this pass?"
+      ]
+    },
+    {
+      "dayNumber": 88,
+      "dayType": "project",
+      "topic": "Capstone Project: Responsive and Accessibility Pass",
+      "subtopic": "Making the dashboard usable on any screen and with assistive technology",
+      "objectives": [
+        "Test and fix the dashboard's layout across small, medium, and large screens",
+        "Apply basic accessibility improvements to interactive elements"
+      ],
+      "concepts": [
+        "Testing responsiveness using the browser's device toolbar",
+        "Accessible labels, keyboard focus, and semantic HTML elements"
+      ],
+      "tasks": [
+        "Test your dashboard at 3 screen widths (mobile, tablet, desktop) and fix any layout breakage",
+        "Add proper label elements (or aria-label) to every form input",
+        "Ensure every interactive element (buttons, inputs) is reachable and usable with the Tab key alone",
+        "Check color contrast on your Tailwind color choices and adjust anything too low-contrast",
+        "Add semantic HTML elements (nav, main, header) in place of generic divs where appropriate"
+      ],
+      "exercises": [
+        "Use your browser's accessibility inspector to check for any flagged issues and fix at least one"
+      ],
+      "assignmentTitle": "Capstone Day 9: Responsive and Accessibility Pass",
+      "assignmentDescription": "Fix responsiveness issues across 3 screen widths and apply at least 4 concrete accessibility improvements, documented in a short list.",
+      "deliverable": "A responsive, more accessible version of the dashboard, with a written list of fixes made.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 87: Tailwind styling pass"],
+      "resources": [
+        { "title": "MDN: Accessibility", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility" }
+      ],
+      "completionCriteria": [
+        "The dashboard works correctly at mobile, tablet, and desktop widths",
+        "All form inputs have correct labels",
+        "All interactive elements are keyboard-accessible"
+      ],
+      "selfAssessmentQuestions": [
+        "What responsive bug surprised me the most?",
+        "Had I been ignoring keyboard accessibility until forced to test it? Why might that matter for real users?",
+        "What's one accessibility habit I'll try to build into my work going forward?"
+      ]
+    },
+    {
+      "dayNumber": 89,
+      "dayType": "project",
+      "topic": "Capstone Project: Final Polish and Documentation",
+      "subtopic": "Finishing touches and writing a proper README",
+      "objectives": [
+        "Apply final polish to the dashboard's visuals and interactions",
+        "Write clear documentation for the finished project"
+      ],
+      "concepts": [
+        "Documentation as part of a finished project, not an afterthought"
+      ],
+      "tasks": [
+        "Do a final pass removing any leftover console.logs or commented-out code",
+        "Add small polish touches (loading states, empty states, hover transitions) where missing",
+        "Write a thorough README.md: what the project does, how to run it, and a list of features",
+        "Take 2-3 screenshots of the dashboard and add them to the README",
+        "Push the finished project to GitHub with a clear final commit message"
+      ],
+      "exercises": [
+        "Add a simple empty state message for when the task list has zero tasks"
+      ],
+      "assignmentTitle": "Capstone Day 10: Final Polish and README",
+      "assignmentDescription": "Polish the dashboard's remaining rough edges, write a complete README with screenshots, and push the finished project to GitHub.",
+      "deliverable": "A polished, documented Developer Productivity Dashboard on GitHub.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 88: Responsive and accessibility pass"],
+      "resources": [
+        { "title": "GitHub Docs: About READMEs", "type": "docs", "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" }
+      ],
+      "completionCriteria": [
+        "No leftover debug code remains in the project",
+        "The README clearly explains the project and includes screenshots",
+        "The finished project is pushed to GitHub"
+      ],
+      "selfAssessmentQuestions": [
+        "Looking at the finished dashboard, what am I proudest of?",
+        "What would I build differently if I started this capstone over today?",
+        "Is this a project I'd feel comfortable linking on a resume or LinkedIn?"
+      ]
+    },
+    {
+      "dayNumber": 90,
+      "dayType": "assessment",
+      "topic": "Phase 3 Assessment and Reflection",
+      "subtopic": "Proving your TypeScript and React skills and getting ready for Phase 4",
+      "objectives": [
+        "Demonstrate overall Phase 3 competence through a mixed assessment",
+        "Reflect honestly on 30 days of TypeScript and React learning",
+        "Prepare your portfolio and LinkedIn update for Phase 3"
+      ],
+      "concepts": [
+        "Phase-gate assessment: proving readiness before moving to Next.js and production frontend work"
+      ],
+      "tasks": [
+        "Complete a mixed Phase 3 assessment: build 2 new small typed components and fix 1 intentionally broken component, without referring to old solutions",
+        "Grade your own assessment honestly against the grading bands, noting any topic that needs revision before Phase 4",
+        "Review your Typed Todo List, Component Library, and Developer Productivity Dashboard repositories: make sure each has a clear README and runs correctly",
+        "Organize your GitHub profile so these 3 projects are easy to find",
+        "Draft your LinkedIn post for finishing Phase 3 (see LinkedIn Studio), based only on what you actually built",
+        "Write a full Phase 3 reflection: what clicked with TypeScript and React, what was hardest, and what you're looking forward to in Phase 4 (Next.js and frontend product engineering)"
+      ],
+      "exercises": [
+        "Re-explain, out loud or in writing, the difference between props and state without looking anything up"
+      ],
+      "assignmentTitle": "Phase 3 Final Assessment and Reflection",
+      "assignmentDescription": "Complete the mixed assessment, self-grade honestly, tidy your GitHub, and write a full Phase 3 reflection covering what you learned and what's next.",
+      "deliverable": "2 solved assessment components, 1 fixed bug, a self-graded score, a tidied GitHub profile, and a written Phase 3 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 89: Final polish and documentation"],
+      "resources": [],
+      "completionCriteria": [
+        "The mixed assessment is attempted honestly",
+        "A self-graded score is given with genuine justification",
+        "All 3 Phase 3 projects are organized and working on GitHub",
+        "A complete, honest Phase 3 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I genuinely ready for Next.js and production frontend work, or are there gaps to close first?",
+        "What is the single component or feature from this month I'm most proud of, and why?",
+        "Did I keep up a sustainable pace through a noticeably harder phase than Phase 1?"
+      ]
+    }
+  ]
+}
