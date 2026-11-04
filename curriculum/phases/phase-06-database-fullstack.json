@@ -1,0 +1,1301 @@
+{
+  "phaseNumber": 6,
+  "title": "Database & Full-Stack Development",
+  "focus": "PostgreSQL, Supabase, and full-stack apps",
+  "startDay": 151,
+  "endDay": 180,
+  "days": [
+    {
+      "dayNumber": 151,
+      "dayType": "learning",
+      "topic": "Introduction to Relational Databases and PostgreSQL",
+      "subtopic": "Why apps need a real database, not just arrays in memory",
+      "objectives": [
+        "Explain why real applications need a persistent database instead of in-memory arrays",
+        "Understand what a relational database is and how tables relate to each other",
+        "Install and connect to a local PostgreSQL database (or use the local Supabase Postgres instance)"
+      ],
+      "concepts": [
+        "Persistence: data that survives after the program stops",
+        "Relational databases: data organized into tables with rows and columns",
+        "A database server vs. a database client (psql, a GUI tool, or your app's code)"
+      ],
+      "tasks": [
+        "Connect to a local PostgreSQL database using a GUI tool or the psql command line",
+        "Explore an example database's existing tables (if any) using \\dt or a GUI table browser",
+        "Create your first table with a few columns using CREATE TABLE",
+        "Insert a few rows manually and select them back",
+        "Write 3 sentences in your own words explaining why a backend API from Phase 5 needs a database behind it"
+      ],
+      "exercises": [
+        "Create a 'notes' table with id, title, and content columns, insert 3 rows, and select them all back"
+      ],
+      "assignmentTitle": "First Table Setup",
+      "assignmentDescription": "Connect to a local PostgreSQL database, create a table of your choice with at least 3 columns, insert 3 rows, and run a SELECT query to confirm the data is there. Save your SQL in a file called day151.sql.",
+      "deliverable": "A day151.sql file with working CREATE TABLE, INSERT, and SELECT statements.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 137: Backend API planning"],
+      "resources": [
+        { "title": "PostgreSQL Documentation", "type": "docs", "url": "https://www.postgresql.org/docs/" }
+      ],
+      "completionCriteria": [
+        "A table is successfully created with at least 3 columns",
+        "Rows are inserted and can be selected back correctly",
+        "The explanation of why apps need a database is accurate and in your own words"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between my Phase 5 in-memory array data and a real database table?",
+        "Am I comfortable running basic SQL from a client tool?",
+        "What would happen to my Phase 5 API's data every time the server restarted?"
+      ]
+    },
+    {
+      "dayNumber": 152,
+      "dayType": "learning",
+      "topic": "SQL Fundamentals: SELECT, WHERE, and ORDER BY",
+      "subtopic": "Asking a database for exactly the data you want",
+      "objectives": [
+        "Write SELECT queries to retrieve specific columns",
+        "Filter rows using WHERE with comparison and logical operators",
+        "Sort results using ORDER BY"
+      ],
+      "concepts": [
+        "SELECT column list vs SELECT *",
+        "WHERE conditions: =, !=, >, <, AND, OR, IN, LIKE",
+        "ORDER BY ascending and descending",
+        "LIMIT to restrict result size"
+      ],
+      "tasks": [
+        "Seed a small 'products' table with at least 10 rows (name, price, category, in_stock)",
+        "Write SELECT queries that filter by category, by price range, and by in_stock = true",
+        "Write a query using LIKE to search product names containing a substring",
+        "Sort products by price ascending and descending",
+        "Combine WHERE, ORDER BY, and LIMIT in a single query to find the 3 cheapest in-stock items in a category"
+      ],
+      "exercises": [
+        "Write a query that finds all products priced between two values, sorted by name",
+        "Write a query that finds products NOT in a given category using != or NOT IN"
+      ],
+      "assignmentTitle": "SQL Query Practice Set",
+      "assignmentDescription": "Write day152.sql with at least 6 SELECT queries against your products table, demonstrating WHERE, ORDER BY, LIMIT, and LIKE, each with a comment describing what question the query answers.",
+      "deliverable": "A day152.sql file with 6+ correct, commented SELECT queries.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 151: Introduction to relational databases"],
+      "resources": [
+        { "title": "PostgreSQL: SELECT", "type": "docs", "url": "https://www.postgresql.org/docs/current/sql-select.html" }
+      ],
+      "completionCriteria": [
+        "All 6 queries run successfully and return correct results",
+        "WHERE, ORDER BY, LIMIT, and LIKE are each used correctly at least once",
+        "Each query has a comment explaining its purpose"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I write a filtered, sorted query without looking up the syntax?",
+        "Do I understand the difference between ORDER BY ASC and DESC?",
+        "Could I translate a plain-English question into SQL now?"
+      ]
+    },
+    {
+      "dayNumber": 153,
+      "dayType": "learning",
+      "topic": "SQL Fundamentals: INSERT, UPDATE, and DELETE",
+      "subtopic": "Changing data safely",
+      "objectives": [
+        "Insert multiple rows in a single statement",
+        "Update existing rows using WHERE to target the right ones",
+        "Delete rows safely, understanding the danger of a missing WHERE clause"
+      ],
+      "concepts": [
+        "INSERT INTO ... VALUES with multiple rows",
+        "UPDATE ... SET ... WHERE",
+        "DELETE FROM ... WHERE",
+        "Why DELETE or UPDATE without WHERE affects every row"
+      ],
+      "tasks": [
+        "Insert 5 new products in a single INSERT statement",
+        "Update the price of a specific product by its id",
+        "Update all products in a category to apply a discount using a WHERE clause",
+        "Delete a single product by id, then try (safely, on test data) an UPDATE/DELETE without WHERE to see how many rows it affects",
+        "Write a short note on a habit you'll use to avoid ever running a WHERE-less UPDATE/DELETE on real data"
+      ],
+      "exercises": [
+        "Write an UPDATE that marks all products with price above a threshold as out of stock",
+        "Write a DELETE that removes all products in a discontinued category"
+      ],
+      "assignmentTitle": "Safe Data Changes",
+      "assignmentDescription": "Write day153.sql with INSERT, UPDATE, and DELETE statements against your products table, each scoped correctly with WHERE where appropriate, plus a written safety note about WHERE-less changes.",
+      "deliverable": "A day153.sql file with correct INSERT/UPDATE/DELETE statements and a safety note.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 152: SQL SELECT, WHERE, ORDER BY"],
+      "resources": [
+        { "title": "PostgreSQL: UPDATE", "type": "docs", "url": "https://www.postgresql.org/docs/current/sql-update.html" }
+      ],
+      "completionCriteria": [
+        "INSERT, UPDATE, and DELETE each run correctly and affect only the intended rows",
+        "A WHERE clause is used correctly on every UPDATE/DELETE",
+        "The safety note is genuine and specific"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I always check my WHERE clause before running UPDATE or DELETE now?",
+        "Could I recover if I made a mistake without a WHERE clause? What would I do?",
+        "Am I comfortable writing all 3 of these statement types from memory?"
+      ]
+    },
+    {
+      "dayNumber": 154,
+      "dayType": "practice",
+      "topic": "Practicing SQL Queries",
+      "subtopic": "Mixed SQL problem solving",
+      "objectives": [
+        "Build speed and confidence writing SQL for realistic questions",
+        "Practice translating plain-English requirements into correct SQL"
+      ],
+      "concepts": [
+        "Breaking a data question into SELECT/WHERE/ORDER BY/LIMIT pieces"
+      ],
+      "tasks": [
+        "Design a small 'orders' table (id, product_name, quantity, order_date) and seed it with 15+ rows",
+        "Solve 6 plain-English questions by writing SQL (e.g. 'what are the 5 most recent orders?', 'how many orders were for more than 2 items?')",
+        "Time yourself on 3 of the questions, then review for correctness and clarity",
+        "Review your weakest SQL clause from Days 152-153 and write 2 extra practice queries using it"
+      ],
+      "exercises": [
+        "Write a query finding orders placed in a specific date range",
+        "Write a query finding the single largest order by quantity"
+      ],
+      "assignmentTitle": "SQL Practice Set",
+      "assignmentDescription": "Write day154.sql solving all 6 plain-English questions against your orders table as correct, commented SQL queries.",
+      "deliverable": "A day154.sql file with 6 correct, commented queries answering real questions.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 153: INSERT, UPDATE, DELETE"],
+      "resources": [],
+      "completionCriteria": [
+        "All 6 questions are answered with correct SQL",
+        "Queries are commented with the question they answer",
+        "Weakest-clause extra practice is included"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I translating English questions into SQL faster than on Day 152?",
+        "Which SQL clause still feels the least natural to me?",
+        "Could I write today's queries without any reference material?"
+      ]
+    },
+    {
+      "dayNumber": 155,
+      "dayType": "learning",
+      "topic": "Table Relationships: Primary Keys and Foreign Keys",
+      "subtopic": "Connecting tables to each other correctly",
+      "objectives": [
+        "Define a primary key that uniquely identifies each row",
+        "Define a foreign key that links one table to another",
+        "Understand one-to-many relationships in practice"
+      ],
+      "concepts": [
+        "Primary key: a column (or columns) that uniquely identifies a row",
+        "Foreign key: a column that references another table's primary key",
+        "One-to-many relationships (e.g. one customer has many orders)",
+        "Referential integrity: a foreign key can't point to a row that doesn't exist"
+      ],
+      "tasks": [
+        "Create a 'customers' table with a primary key id",
+        "Create an 'orders' table with a customer_id foreign key referencing customers(id)",
+        "Insert customers, then insert orders that correctly reference real customer ids",
+        "Try inserting an order with a customer_id that doesn't exist and observe the foreign key error",
+        "Write a short diagram (in comments or ASCII) showing the one-to-many relationship you built"
+      ],
+      "exercises": [
+        "Add a second related table (e.g. 'order_items' linked to orders) to practice a second foreign key relationship"
+      ],
+      "assignmentTitle": "Customers and Orders Schema",
+      "assignmentDescription": "Write day155.sql creating customers and orders tables with a correct foreign key relationship, seeded with sample data, including a deliberate foreign key violation you observed and explained in a comment.",
+      "deliverable": "A day155.sql file with a working one-to-many schema and an explained foreign key error.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 151: Introduction to relational databases"],
+      "resources": [
+        { "title": "PostgreSQL: Foreign Keys", "type": "docs", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html" }
+      ],
+      "completionCriteria": [
+        "The foreign key relationship is correctly defined and enforced",
+        "Valid orders reference real customers successfully",
+        "The foreign key violation is demonstrated and explained"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain primary key vs foreign key to someone new to databases?",
+        "Do I understand why the database rejected the invalid customer_id?",
+        "Could I design a one-to-many relationship for a new idea of my own?"
+      ]
+    },
+    {
+      "dayNumber": 156,
+      "dayType": "learning",
+      "topic": "SQL Joins",
+      "subtopic": "Combining data from multiple tables",
+      "objectives": [
+        "Use INNER JOIN to combine rows from two related tables",
+        "Use LEFT JOIN to include rows even when there's no match",
+        "Choose the right join type for a given question"
+      ],
+      "concepts": [
+        "INNER JOIN: only rows that match in both tables",
+        "LEFT JOIN: all rows from the left table, matched data from the right if it exists",
+        "Join conditions using ON",
+        "Table aliases for shorter, readable joined queries"
+      ],
+      "tasks": [
+        "Write an INNER JOIN between customers and orders to list each order with its customer's name",
+        "Write a LEFT JOIN to list every customer, including those with zero orders",
+        "Compare the row counts of the INNER JOIN vs LEFT JOIN versions and explain the difference",
+        "Join three tables (customers, orders, order_items if you built it) in a single query",
+        "Use table aliases to make a multi-join query more readable"
+      ],
+      "exercises": [
+        "Write a query that lists customers who have never placed an order, using a LEFT JOIN with a WHERE ... IS NULL check",
+        "Write a query that counts how many orders each customer has, using a JOIN plus GROUP BY (preview of tomorrow)"
+      ],
+      "assignmentTitle": "Join Practice Set",
+      "assignmentDescription": "Write day156.sql with an INNER JOIN, a LEFT JOIN, and a query finding customers with zero orders, each commented to explain the join logic.",
+      "deliverable": "A day156.sql file with 3+ correct, commented join queries.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 155: Primary keys and foreign keys"],
+      "resources": [
+        { "title": "PostgreSQL: Joins", "type": "docs", "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html" }
+      ],
+      "completionCriteria": [
+        "INNER JOIN and LEFT JOIN both return correct, different results",
+        "The customers-with-zero-orders query works correctly",
+        "Table aliases are used in at least one query"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain, in my own words, when a LEFT JOIN returns more rows than an INNER JOIN?",
+        "Do I know which join to reach for when I need 'everything from table A, matched data from B if it exists'?",
+        "Could I join three tables together without getting confused?"
+      ]
+    },
+    {
+      "dayNumber": 157,
+      "dayType": "practice",
+      "topic": "Joins and Query Practice Day",
+      "subtopic": "Building confidence with multi-table questions",
+      "objectives": [
+        "Solve realistic multi-table questions using joins",
+        "Build a small sample e-commerce-style schema from scratch"
+      ],
+      "concepts": [
+        "Designing a schema before writing queries against it"
+      ],
+      "tasks": [
+        "Design and create a small schema: customers, products, orders, order_items (an order has many order_items, each referencing a product)",
+        "Seed it with realistic sample data (5+ customers, 10+ products, several orders with multiple items each)",
+        "Solve 5 plain-English multi-table questions using joins (e.g. 'what products has each customer bought?', 'what is the total spent by each customer?')",
+        "Review your weakest join from Day 156 and write one more practice query using it"
+      ],
+      "exercises": [
+        "Write a query finding the most popular product by number of times ordered",
+        "Write a query finding customers who bought a specific product"
+      ],
+      "assignmentTitle": "Multi-Table Query Practice",
+      "assignmentDescription": "Write day157.sql with your 4-table schema setup and 5 correct, commented queries answering realistic multi-table questions.",
+      "deliverable": "A day157.sql file with a working schema and 5 correct multi-table queries.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 156: SQL joins"],
+      "resources": [],
+      "completionCriteria": [
+        "The 4-table schema is created and seeded correctly",
+        "All 5 multi-table questions are answered correctly",
+        "Queries use joins appropriately, not unnecessary subqueries"
+      ],
+      "selfAssessmentQuestions": [
+        "Did designing the schema myself make the queries easier or harder to write?",
+        "Am I more comfortable with joins today than I was on Day 156?",
+        "Which part of this practice schema would I reuse for my own project idea?"
+      ]
+    },
+    {
+      "dayNumber": 158,
+      "dayType": "learning",
+      "topic": "Aggregation: GROUP BY and Aggregate Functions",
+      "subtopic": "Turning many rows into summary answers",
+      "objectives": [
+        "Use COUNT, SUM, AVG, MIN, and MAX to summarize data",
+        "Use GROUP BY to summarize data per category",
+        "Use HAVING to filter grouped results"
+      ],
+      "concepts": [
+        "Aggregate functions: COUNT, SUM, AVG, MIN, MAX",
+        "GROUP BY: one summary row per group",
+        "HAVING vs WHERE: filtering groups vs filtering rows before grouping"
+      ],
+      "tasks": [
+        "Use COUNT, SUM, and AVG on your order_items table to get total order counts, revenue, and average order value",
+        "Use GROUP BY to find total spending per customer",
+        "Use GROUP BY with a JOIN to find total quantity sold per product",
+        "Use HAVING to find customers who have spent more than a given amount",
+        "Write a short note comparing WHERE and HAVING in your own words"
+      ],
+      "exercises": [
+        "Write a query finding the top 3 customers by total spending",
+        "Write a query finding categories (if your products have one) with average price above a threshold, using HAVING"
+      ],
+      "assignmentTitle": "Aggregation Report",
+      "assignmentDescription": "Write day158.sql producing a small sales report: total revenue, spending per customer, quantity sold per product, and top customers using HAVING, each query commented.",
+      "deliverable": "A day158.sql file with a complete, correct aggregation-based sales report.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 157: Joins and query practice"],
+      "resources": [
+        { "title": "PostgreSQL: Aggregate Functions", "type": "docs", "url": "https://www.postgresql.org/docs/current/functions-aggregate.html" }
+      ],
+      "completionCriteria": [
+        "All aggregate calculations are correct",
+        "GROUP BY correctly produces one row per group",
+        "HAVING correctly filters groups, not individual rows"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why HAVING exists when WHERE already filters rows?",
+        "Do I know which aggregate function to reach for given a question?",
+        "Could I build a simple report like this for a real small business?"
+      ]
+    },
+    {
+      "dayNumber": 159,
+      "dayType": "learning",
+      "topic": "Indexes and Query Performance Basics",
+      "subtopic": "Making lookups fast as data grows",
+      "objectives": [
+        "Explain what a database index does, in simple terms",
+        "Create an index on a frequently-queried column",
+        "Use EXPLAIN to see how the database runs a query"
+      ],
+      "concepts": [
+        "An index as a 'lookup shortcut', similar to a book's index",
+        "When an index helps (frequent WHERE/JOIN columns) and when it doesn't (small tables, rarely-queried columns)",
+        "EXPLAIN / EXPLAIN ANALYZE: seeing the database's query plan",
+        "Primary keys are indexed automatically"
+      ],
+      "tasks": [
+        "Run EXPLAIN on a query filtering your orders table by customer_id before adding an index",
+        "Create an index on orders(customer_id) and re-run EXPLAIN to compare",
+        "Create an index on a text column you search often with LIKE, and note the limits of basic indexes for text search",
+        "Write a short note in your own words on when you would and wouldn't add an index",
+        "Review your Day 157 schema and decide which columns deserve an index, with reasoning"
+      ],
+      "exercises": [
+        "Add an index to speed up a join column and re-run EXPLAIN to confirm it's being used"
+      ],
+      "assignmentTitle": "Index and EXPLAIN Practice",
+      "assignmentDescription": "Write day159.sql showing an EXPLAIN output comment before and after adding an index on a real query from your schema, plus your written reasoning for where you chose to add indexes.",
+      "deliverable": "A day159.sql file with before/after EXPLAIN comparisons and index reasoning.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 158: Aggregation"],
+      "resources": [
+        { "title": "PostgreSQL: Indexes", "type": "docs", "url": "https://www.postgresql.org/docs/current/indexes.html" }
+      ],
+      "completionCriteria": [
+        "An index is correctly created on a meaningful column",
+        "EXPLAIN output is captured and compared before/after",
+        "The written reasoning about when to index is accurate"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain an index to a non-technical friend using a simple analogy?",
+        "Do I understand that indexes aren't free (they slow down writes slightly)?",
+        "Could I look at a slow query and have a first guess at why?"
+      ]
+    },
+    {
+      "dayNumber": 160,
+      "dayType": "learning",
+      "topic": "Constraints and Data Integrity Rules",
+      "subtopic": "Letting the database enforce your rules",
+      "objectives": [
+        "Use NOT NULL, UNIQUE, and CHECK constraints to enforce data rules",
+        "Understand default values",
+        "Prefer database-level constraints over trusting application code alone"
+      ],
+      "concepts": [
+        "NOT NULL: a column must always have a value",
+        "UNIQUE: no two rows can share the same value in a column",
+        "CHECK: a custom rule a value must satisfy (e.g. price > 0)",
+        "DEFAULT values for columns that are often left unset"
+      ],
+      "tasks": [
+        "Add a NOT NULL constraint to a required column on an existing table",
+        "Add a UNIQUE constraint to an email or SKU-style column and test it by trying to insert a duplicate",
+        "Add a CHECK constraint ensuring a numeric column stays positive, and test it with an invalid insert",
+        "Add a DEFAULT value to a column (e.g. created_at defaulting to now())",
+        "Write a short note on why relying only on application-code validation (like Phase 5's input validation) isn't enough on its own"
+      ],
+      "exercises": [
+        "Add a CHECK constraint ensuring a status column only accepts a fixed set of values"
+      ],
+      "assignmentTitle": "Data Integrity Constraints",
+      "assignmentDescription": "Write day160.sql adding NOT NULL, UNIQUE, CHECK, and DEFAULT constraints to your schema, each demonstrated with both a valid insert and a rejected invalid insert (shown as a comment).",
+      "deliverable": "A day160.sql file with 4 constraint types correctly applied and tested.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 155: Primary keys and foreign keys", "Day 133: Input validation"],
+      "resources": [
+        { "title": "PostgreSQL: Constraints", "type": "docs", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html" }
+      ],
+      "completionCriteria": [
+        "All 4 constraint types are correctly applied",
+        "Each constraint is tested with both a valid and an invalid insert",
+        "The reasoning note about database-level vs app-level validation is clear"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why a CHECK constraint is a stronger guarantee than application code alone?",
+        "Do I know the difference between NOT NULL and a CHECK that forbids empty strings?",
+        "Which of my Phase 5 API's validation rules should really live in the database too?"
+      ]
+    },
+    {
+      "dayNumber": 161,
+      "dayType": "practice",
+      "topic": "Aggregation and Constraints Practice",
+      "subtopic": "Mixed practice before schema design",
+      "objectives": [
+        "Combine aggregation, joins, and constraints in realistic practice problems",
+        "Prepare for designing a full schema from scratch"
+      ],
+      "concepts": [
+        "Reviewing Week 23's core SQL skills together"
+      ],
+      "tasks": [
+        "Solve 4 mixed problems combining joins, GROUP BY, and HAVING against your practice schema",
+        "Add at least 2 more constraints you didn't think of earlier to harden your schema",
+        "Re-run EXPLAIN on your most complex query and see if an index would help",
+        "Write a short personal checklist: 'things I now always check before calling a database schema done'"
+      ],
+      "exercises": [
+        "Write a query finding customers whose average order value is above the overall average (a mixed aggregation challenge)"
+      ],
+      "assignmentTitle": "Week 23 SQL Review",
+      "assignmentDescription": "Write day161.sql with 4 solved mixed problems, 2 new constraints added to your schema, and a personal schema-review checklist.",
+      "deliverable": "A day161.sql file with 4 solved problems, hardened constraints, and a personal checklist.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 158: Aggregation", "Day 160: Constraints"],
+      "resources": [],
+      "completionCriteria": [
+        "All 4 mixed problems are solved correctly",
+        "At least 2 new constraints are added and tested",
+        "A genuine personal checklist is included"
+      ],
+      "selfAssessmentQuestions": [
+        "Which SQL skill from this week do I want to practice more before moving on?",
+        "Is my practice schema something I'd be comfortable building a real feature on top of?",
+        "Am I ready to design a schema entirely on my own tomorrow?"
+      ]
+    },
+    {
+      "dayNumber": 162,
+      "dayType": "learning",
+      "topic": "Database Normalization",
+      "subtopic": "Organizing data to avoid duplication and anomalies",
+      "objectives": [
+        "Recognize data duplication problems in a poorly designed table",
+        "Apply basic normalization (up to a practical 3rd normal form level) to fix them",
+        "Decide when some denormalization is a reasonable trade-off"
+      ],
+      "concepts": [
+        "Why storing repeated data (e.g. customer name on every order row) causes update anomalies",
+        "Splitting one bloated table into related, normalized tables",
+        "1NF, 2NF, 3NF explained simply with examples, not formal definitions",
+        "Denormalization as a deliberate performance trade-off, used sparingly"
+      ],
+      "tasks": [
+        "Start from a deliberately bad single 'orders' table that repeats customer and product info on every row",
+        "Identify the duplication and anomaly risks (e.g. what happens if a customer's email changes?)",
+        "Split it into normalized customers, products, orders, and order_items tables",
+        "Migrate the sample data from the bad table into the normalized tables",
+        "Write a short note on one case where you might deliberately keep some duplication for performance"
+      ],
+      "exercises": [
+        "Take another messy, repeated-data table of your own design and normalize it"
+      ],
+      "assignmentTitle": "Normalization Exercise",
+      "assignmentDescription": "Write day162.sql showing a deliberately bad single-table design, the problems it causes, and your normalized replacement schema with migrated data.",
+      "deliverable": "A day162.sql file with a before/after normalization example and written reasoning.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 156: SQL joins"],
+      "resources": [],
+      "completionCriteria": [
+        "The 'bad' table's problems are clearly identified",
+        "The normalized schema correctly removes the duplication",
+        "Data is correctly migrated into the new structure"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I spot duplicated data in a table design now, without being told it's wrong?",
+        "Do I understand why normalization usually means more tables and more joins?",
+        "Can I think of one real reason I might accept some duplication anyway?"
+      ]
+    },
+    {
+      "dayNumber": 163,
+      "dayType": "learning",
+      "topic": "Transactions and Why They Matter",
+      "subtopic": "Making multiple changes succeed or fail together",
+      "objectives": [
+        "Explain what a database transaction is and why it matters",
+        "Use BEGIN, COMMIT, and ROLLBACK",
+        "Identify a real scenario where a transaction prevents corrupted data"
+      ],
+      "concepts": [
+        "A transaction: a group of changes that all succeed or all fail together",
+        "BEGIN / COMMIT / ROLLBACK",
+        "A classic example: transferring money between two accounts",
+        "What happens without a transaction if the second step fails"
+      ],
+      "tasks": [
+        "Create a simple 'accounts' table with a balance column",
+        "Write a transaction that deducts from one account and adds to another, wrapped in BEGIN/COMMIT",
+        "Deliberately cause an error mid-transaction and use ROLLBACK to confirm neither change was applied",
+        "Rewrite your Day 171-planned order-placement logic (conceptually, in a comment) to show where a transaction should wrap multiple inserts",
+        "Write a short explanation of why your Phase 5/6 capstone's order-and-order-items creation should be a transaction"
+      ],
+      "exercises": [
+        "Simulate a failed transfer (e.g. insufficient balance) and show the ROLLBACK correctly leaves both balances unchanged"
+      ],
+      "assignmentTitle": "Transactions in Practice",
+      "assignmentDescription": "Write day163.sql demonstrating a successful transaction (money transfer) and a rolled-back failed transaction, with before/after balance checks proving correctness.",
+      "deliverable": "A day163.sql file with a correct successful and a correct rolled-back transaction example.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 153: INSERT, UPDATE, DELETE"],
+      "resources": [
+        { "title": "PostgreSQL: Transactions", "type": "docs", "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html" }
+      ],
+      "completionCriteria": [
+        "The successful transaction correctly commits both changes",
+        "The failed transaction correctly rolls back both changes",
+        "Balances are verified correct before and after each case"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain a transaction using the bank transfer example without notes?",
+        "Where in my own capstone project will I need a transaction?",
+        "What would go wrong in my app if I forgot to use one there?"
+      ]
+    },
+    {
+      "dayNumber": 164,
+      "dayType": "project",
+      "topic": "Project: Designing Your Own Database Schema (Part 1)",
+      "subtopic": "Applying everything from this week to a schema of your own",
+      "objectives": [
+        "Design a normalized, constrained schema for an idea of your own",
+        "Practice the full schema design process end to end"
+      ],
+      "concepts": [
+        "Schema design as a planning activity before any code is written"
+      ],
+      "tasks": [
+        "Pick a simple app idea (notes app, bookmarks manager, workout tracker, or similar)",
+        "Sketch the tables and relationships on paper or in a comment block before writing SQL",
+        "Write CREATE TABLE statements with correct primary keys, foreign keys, and constraints",
+        "Add at least one index you can justify",
+        "Seed the schema with realistic sample data"
+      ],
+      "exercises": [
+        "Write 3 queries against your new schema answering realistic questions about your app idea"
+      ],
+      "assignmentTitle": "Original Schema Design (Part 1)",
+      "assignmentDescription": "Write project06.sql designing and creating a normalized schema (3+ tables) for an app idea of your choice, with correct relationships, constraints, an index, and seed data.",
+      "deliverable": "A working project06.sql with a complete, justified schema and sample data.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 162: Normalization", "Day 160: Constraints"],
+      "resources": [],
+      "completionCriteria": [
+        "The schema has at least 3 related tables with correct keys",
+        "Constraints and at least one index are present and justified",
+        "Sample data is realistic and seeds without errors"
+      ],
+      "selfAssessmentQuestions": [
+        "Did planning on paper first change how I wrote the SQL?",
+        "Is this schema something I'd actually want to build a real app on top of?",
+        "What would I change if I started over, now that I've built it once?"
+      ]
+    },
+    {
+      "dayNumber": 165,
+      "dayType": "review",
+      "topic": "Project: Database Schema (Part 2) + Review",
+      "subtopic": "Polishing your schema and reviewing database fundamentals",
+      "objectives": [
+        "Review and improve the schema from Day 164",
+        "Review database fundamentals from this half of the phase"
+      ],
+      "concepts": [
+        "Schema review: looking for missing constraints, missing indexes, or normalization issues"
+      ],
+      "tasks": [
+        "Review your Day 164 schema for missing NOT NULL, UNIQUE, or CHECK constraints",
+        "Add any relationship you missed, and verify it with a join query",
+        "Write 2 more realistic queries against your schema that you didn't think of before",
+        "Push your schema SQL file to GitHub with a clear commit message",
+        "Write a short reflection on database fundamentals so far: what's solid, what needs more practice before Supabase"
+      ],
+      "exercises": [
+        "Re-write one Day 156 or Day 158 query completely from memory to check retention"
+      ],
+      "assignmentTitle": "Schema Review and Database Fundamentals Reflection",
+      "assignmentDescription": "Finalize project06.sql with any missing constraints or relationships, push it to GitHub, and write a reflection on your SQL fundamentals progress so far.",
+      "deliverable": "A polished, pushed schema file plus a written reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 164: Original schema design"],
+      "resources": [],
+      "completionCriteria": [
+        "The schema is reviewed and improved with at least one fix",
+        "The file is pushed to GitHub with a clear commit message",
+        "A genuine reflection on SQL fundamentals has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "What SQL fundamental am I least confident about going into Supabase?",
+        "Is my schema design process repeatable for a future project?",
+        "Am I ready to connect this kind of schema to a real app?"
+      ]
+    },
+    {
+      "dayNumber": 166,
+      "dayType": "learning",
+      "topic": "Database Migrations: Managing Schema Changes Over Time",
+      "subtopic": "Evolving a schema safely as an app grows",
+      "objectives": [
+        "Explain what a database migration is and why raw manual SQL changes are risky in a team",
+        "Write migration files that can be applied in order",
+        "Understand how migrations keep a schema in sync across environments"
+      ],
+      "concepts": [
+        "A migration: a versioned, ordered SQL file that changes the schema",
+        "Why 'just editing the production database by hand' is dangerous",
+        "Forward migrations (and the idea of rollback migrations, introduced simply)",
+        "Keeping migrations in version control alongside application code"
+      ],
+      "tasks": [
+        "Organize your Day 164 schema into a sequence of numbered migration files instead of one big script",
+        "Write a new migration that adds a column to an existing table without losing data",
+        "Write a migration that adds a new table related to an existing one",
+        "Apply your migrations in order against a fresh empty database and confirm the final schema matches",
+        "Write a short note on what could go wrong if two team members changed the schema by hand at the same time"
+      ],
+      "exercises": [
+        "Write a migration that safely renames a column (add new, copy data, drop old) rather than an unsafe direct rename"
+      ],
+      "assignmentTitle": "Migration Practice",
+      "assignmentDescription": "Reorganize your project06 schema into a sequence of versioned migration files, plus one new migration that adds a column and one that adds a table, all applied successfully in order.",
+      "deliverable": "A folder of ordered migration files that rebuild your schema correctly from empty.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 164: Original schema design"],
+      "resources": [
+        { "title": "Supabase: Database Migrations", "type": "docs", "url": "https://supabase.com/docs/guides/deployment/database-migrations" }
+      ],
+      "completionCriteria": [
+        "Migrations are correctly ordered and apply cleanly to an empty database",
+        "At least one migration adds a column, another adds a table",
+        "The note on concurrent manual changes is accurate"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why migrations are safer than hand-editing a production database?",
+        "Do I understand why migration order matters?",
+        "Am I ready to use a real migration tool (Supabase CLI) starting tomorrow?"
+      ]
+    },
+    {
+      "dayNumber": 167,
+      "dayType": "learning",
+      "topic": "Introducing Supabase: Postgres, Auth, and APIs Together",
+      "subtopic": "One platform combining the database, authentication, and an API layer",
+      "objectives": [
+        "Explain what Supabase provides on top of plain PostgreSQL",
+        "Set up a Supabase project (or use the existing local Supabase CLI setup) for your capstone",
+        "Apply your Day 166 migrations through the Supabase CLI"
+      ],
+      "concepts": [
+        "Supabase: Postgres + Auth + auto-generated APIs + storage, as one platform",
+        "The Supabase CLI and local development workflow",
+        "supabase/migrations as the source of truth for your schema"
+      ],
+      "tasks": [
+        "Set up (or reuse) a Supabase CLI project and confirm the local stack starts correctly",
+        "Move your Day 166 migrations into a supabase/migrations folder using the correct naming convention",
+        "Apply the migrations and confirm your tables exist in the Supabase Studio table editor",
+        "Explore the auto-generated REST API for one of your tables",
+        "Write a short comparison: what did Supabase give you 'for free' compared to the Phase 5 API you hand-built?"
+      ],
+      "exercises": [
+        "Query one of your tables through Supabase's auto-generated REST endpoint directly (e.g. with curl) instead of SQL"
+      ],
+      "assignmentTitle": "Supabase Project Setup",
+      "assignmentDescription": "Set up a Supabase project with your capstone schema applied as proper migrations, and write a short comparison of Supabase's auto-generated API versus your Phase 5 hand-built API.",
+      "deliverable": "A working Supabase project with your schema applied, plus a written comparison note.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 166: Database migrations"],
+      "resources": [
+        { "title": "Supabase Documentation", "type": "docs", "url": "https://supabase.com/docs" }
+      ],
+      "completionCriteria": [
+        "The Supabase project runs with your schema correctly applied via migrations",
+        "Tables are visible and correct in Supabase Studio",
+        "The comparison note shows real understanding of what Supabase automates"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand what Supabase is actually doing for me under the hood (it's still just Postgres)?",
+        "Is my migration-based workflow from Day 166 paying off now?",
+        "What questions do I still have about Supabase before adding auth?"
+      ]
+    },
+    {
+      "dayNumber": 168,
+      "dayType": "learning",
+      "topic": "Supabase Auth Fundamentals",
+      "subtopic": "Real user accounts backed by the database",
+      "objectives": [
+        "Explain how Supabase Auth stores users and relates them to your own tables",
+        "Sign up and sign in a test user using Supabase Auth",
+        "Link your own data (e.g. a user's notes) to the authenticated user's id"
+      ],
+      "concepts": [
+        "The built-in auth.users table and how your own tables reference it",
+        "Email/password sign-up and sign-in with Supabase Auth",
+        "A user_id foreign key on your own tables referencing auth.users(id)"
+      ],
+      "tasks": [
+        "Sign up a test user through Supabase Auth and inspect the resulting auth.users row",
+        "Add a user_id column to one of your capstone tables, referencing auth.users(id)",
+        "Insert a row of your own data tied to that test user's id",
+        "Sign up a second test user and insert data tied to them as well",
+        "Write a query that would (without RLS yet) let one user see another user's private data, and note why that's a problem"
+      ],
+      "exercises": [
+        "Sign in as each test user (conceptually, via the Supabase client or dashboard) and confirm you can identify their user id"
+      ],
+      "assignmentTitle": "Connecting Data to Real Users",
+      "assignmentDescription": "Add user ownership to your capstone schema: a user_id column referencing auth.users, two test users with their own seeded data, and a written note on the privacy problem that still exists without RLS.",
+      "deliverable": "A migration adding user_id ownership plus two test users with isolated sample data.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 167: Introducing Supabase"],
+      "resources": [
+        { "title": "Supabase Auth Documentation", "type": "docs", "url": "https://supabase.com/docs/guides/auth" }
+      ],
+      "completionCriteria": [
+        "At least one table correctly references auth.users via a user_id foreign key",
+        "Two test users each have their own correctly-owned sample data",
+        "The privacy problem without RLS is clearly and correctly explained"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain how my own tables relate to Supabase's built-in auth.users table?",
+        "Do I understand why right now, any user could technically see any other user's data?",
+        "Am I ready to lock this down with Row Level Security tomorrow?"
+      ]
+    },
+    {
+      "dayNumber": 169,
+      "dayType": "learning",
+      "topic": "Row Level Security: Protecting Data Per User",
+      "subtopic": "Letting the database itself enforce who can see what",
+      "objectives": [
+        "Explain what Row Level Security (RLS) does and why it matters",
+        "Enable RLS on a table and write a correct policy",
+        "Verify that RLS actually blocks unauthorized access"
+      ],
+      "concepts": [
+        "RLS: the database checks a policy on every row for every query, not just your app code",
+        "auth.uid(): the currently authenticated user's id inside a policy",
+        "USING vs WITH CHECK in a policy",
+        "Why RLS is safer than 'remembering to filter by user_id in every query'"
+      ],
+      "tasks": [
+        "Enable Row Level Security on your user-owned table from Day 168",
+        "Write a policy allowing a user to select, insert, update, and delete only their own rows using auth.uid() = user_id",
+        "Test as each of your two test users that they can only see their own data",
+        "Attempt to access another user's data directly and confirm RLS blocks it",
+        "Write a short note on what would have happened if you'd relied only on app-level filtering instead of RLS"
+      ],
+      "exercises": [
+        "Add a second RLS-protected table and write its policy from scratch without copying the first one verbatim"
+      ],
+      "assignmentTitle": "Row Level Security Setup",
+      "assignmentDescription": "Enable and correctly configure RLS on at least 2 tables in your capstone schema, with policies verified to allow only the owning user access, demonstrated with both an allowed and a blocked access attempt.",
+      "deliverable": "A migration with working RLS policies on 2+ tables, verified with real test cases.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 168: Supabase Auth fundamentals"],
+      "resources": [
+        { "title": "Supabase: Row Level Security", "type": "docs", "url": "https://supabase.com/docs/guides/database/postgres/row-level-security" }
+      ],
+      "completionCriteria": [
+        "RLS is enabled on at least 2 tables",
+        "Policies correctly scope access to auth.uid() = user_id",
+        "Both an allowed and a blocked access attempt are demonstrated"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain RLS to someone who's never heard of it?",
+        "Do I trust this more than remembering to add WHERE user_id = ? in every query by hand?",
+        "What would happen if I forgot to enable RLS on a new table later?"
+      ]
+    },
+    {
+      "dayNumber": 170,
+      "dayType": "practice",
+      "topic": "RLS Policy Practice",
+      "subtopic": "Writing policies for trickier permission scenarios",
+      "objectives": [
+        "Practice RLS policies beyond the simple 'own rows only' case",
+        "Handle a shared-data scenario with RLS"
+      ],
+      "concepts": [
+        "Policies that allow read access to shared/public rows but restrict writes to the owner",
+        "Combining multiple conditions inside a policy"
+      ],
+      "tasks": [
+        "Add an is_public boolean column to a table and write a policy allowing anyone to SELECT public rows, but only the owner to UPDATE/DELETE",
+        "Write a policy for a table where users can read all rows but only insert/update their own (e.g. a shared leaderboard-style table)",
+        "Test each scenario with your two test users plus a 'logged out' (anon) context",
+        "Review all your RLS policies so far and write a short policy summary document"
+      ],
+      "exercises": [
+        "Write a policy that allows a user to delete only rows they own AND that are less than 24 hours old (combining ownership and a time condition)"
+      ],
+      "assignmentTitle": "Advanced RLS Scenarios",
+      "assignmentDescription": "Write day170.sql with a public/private RLS scenario and a shared-read/owner-write scenario, each tested with multiple users, plus a short policy summary document.",
+      "deliverable": "A day170.sql file with 2 working advanced RLS scenarios and a policy summary.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 169: Row Level Security"],
+      "resources": [],
+      "completionCriteria": [
+        "Both advanced RLS scenarios work correctly when tested",
+        "The anon/logged-out case is handled correctly where relevant",
+        "The policy summary document accurately describes every policy so far"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I getting more comfortable writing RLS policies from scratch?",
+        "Which scenario was hardest to get right, and why?",
+        "Do I have a repeatable mental checklist for writing a new policy now?"
+      ]
+    },
+    {
+      "dayNumber": 171,
+      "dayType": "project",
+      "topic": "Capstone Kickoff: Planning Your Full-Stack App's Database",
+      "subtopic": "Deciding what you're building for the rest of this phase",
+      "objectives": [
+        "Choose your Phase 6 capstone app (continuing your Phase 5 idea, or a new simple full-stack app)",
+        "Design the complete database schema it will need"
+      ],
+      "concepts": [
+        "Planning a full-stack app from the data up"
+      ],
+      "tasks": [
+        "Decide: continue your Phase 5 backend API idea, or pick a new simple full-stack app idea (e.g. notes app, bookmarks manager, habit tracker)",
+        "Design the complete schema: tables, relationships, constraints, and which tables need user ownership + RLS",
+        "Write the schema as a sequence of Supabase migrations",
+        "Apply the migrations locally and confirm they run cleanly from empty",
+        "Write a one-page plan: what pages/screens will exist, and what data each one needs"
+      ],
+      "exercises": [
+        "Sketch (in comments or a simple diagram) the relationships between all your capstone tables"
+      ],
+      "assignmentTitle": "Full-Stack Capstone Plan",
+      "assignmentDescription": "Write and apply the full migration set for your Phase 6 capstone app's database, plus a one-page written plan describing the app's screens and data needs.",
+      "deliverable": "A complete, applied migration set and a written capstone plan.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 169: Row Level Security", "Day 166: Database migrations"],
+      "resources": [],
+      "completionCriteria": [
+        "The schema covers everything the planned app will need",
+        "Migrations apply cleanly from an empty database",
+        "The written plan clearly describes screens and their data needs"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I confident this schema won't need major rework halfway through the capstone?",
+        "Did Phase 6 change how I think about planning an app, compared to how I planned Phase 1-5 projects?",
+        "Is my plan realistic for the remaining days in this phase?"
+      ]
+    },
+    {
+      "dayNumber": 172,
+      "dayType": "project",
+      "topic": "Capstone: Writing Migrations and Seed Data",
+      "subtopic": "Turning the plan into a real, seeded database",
+      "objectives": [
+        "Finalize the capstone's migrations with correct constraints and indexes",
+        "Write realistic seed data for development and testing"
+      ],
+      "concepts": [
+        "Seed data as a tool for building and testing the frontend before real users exist"
+      ],
+      "tasks": [
+        "Review and harden your Day 171 migrations with any missing constraints or indexes",
+        "Write a supabase/seed.sql (or equivalent) with realistic sample data for at least 2 test users",
+        "Reset your local database and confirm migrations + seed both run cleanly together",
+        "Write 3 queries against the seeded data to confirm it looks correct",
+        "Commit your migrations and seed file to git with a clear message"
+      ],
+      "exercises": [
+        "Add one more realistic edge case to your seed data (e.g. a user with zero items, to test empty states later)"
+      ],
+      "assignmentTitle": "Migrations and Seed Data",
+      "assignmentDescription": "Finalize your capstone's migrations and seed data, confirm a full reset-and-seed works cleanly, and commit everything to git.",
+      "deliverable": "A committed, working migrations + seed setup for the capstone database.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 171: Capstone kickoff"],
+      "resources": [],
+      "completionCriteria": [
+        "Migrations and seed data both run cleanly from a full reset",
+        "Seed data includes at least one useful edge case",
+        "Everything is committed to git"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my seed data give me enough to build and test a realistic UI tomorrow?",
+        "Would a teammate be able to run my migrations and seed and get the same result?",
+        "What's still missing from the schema that I'll need soon?"
+      ]
+    },
+    {
+      "dayNumber": 173,
+      "dayType": "project",
+      "topic": "Capstone: Connecting Supabase Auth to Your App",
+      "subtopic": "Real sign-up and sign-in in your frontend",
+      "objectives": [
+        "Wire up real Supabase Auth sign-up and sign-in in your Next.js app",
+        "Show the current user's identity in the UI"
+      ],
+      "concepts": [
+        "Supabase client libraries in a Next.js app (browser and server clients)",
+        "Reading the current session to know if a user is signed in"
+      ],
+      "tasks": [
+        "Install and configure the Supabase client in your Next.js capstone project",
+        "Build a sign-up form and a sign-in form connected to real Supabase Auth",
+        "Show the signed-in user's email (or name) somewhere in the UI once logged in",
+        "Build a sign-out button that correctly ends the session",
+        "Test the full flow: sign up, sign out, sign back in, with both test users from Day 168"
+      ],
+      "exercises": [
+        "Add a protected route or page that redirects a signed-out user to the sign-in page"
+      ],
+      "assignmentTitle": "Capstone Auth Integration",
+      "assignmentDescription": "Connect real Supabase Auth sign-up, sign-in, and sign-out to your capstone frontend, with a protected page that only signed-in users can reach.",
+      "deliverable": "A working capstone app where a real user can sign up, sign in, see their identity, and sign out.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 168: Supabase Auth fundamentals", "Day 109: Authentication UI"],
+      "resources": [
+        { "title": "Supabase: Auth with Next.js", "type": "docs", "url": "https://supabase.com/docs/guides/auth/server-side/nextjs" }
+      ],
+      "completionCriteria": [
+        "Sign-up, sign-in, and sign-out all work correctly against real Supabase Auth",
+        "The current user's identity is visible in the UI when signed in",
+        "At least one page is correctly protected from signed-out users"
+      ],
+      "selfAssessmentQuestions": [
+        "Does this feel different from the Phase 5 JWT-based auth I hand-built, and if so, how?",
+        "Is my session handling correct across a full page refresh?",
+        "What auth edge case (wrong password, duplicate email) have I not tested yet?"
+      ]
+    },
+    {
+      "dayNumber": 174,
+      "dayType": "project",
+      "topic": "Capstone: Enforcing RLS Policies in Your App",
+      "subtopic": "Making sure the frontend respects the same rules as the database",
+      "objectives": [
+        "Confirm your capstone's RLS policies correctly scope data per signed-in user in the real app",
+        "Handle the case where a query is blocked by RLS gracefully in the UI"
+      ],
+      "concepts": [
+        "Testing RLS through the real app, not just SQL",
+        "Showing a sensible empty state instead of an error when RLS correctly returns nothing"
+      ],
+      "tasks": [
+        "Sign in as each of your two test users in the real app and confirm each only sees their own data",
+        "Deliberately try to access another user's data through the UI (e.g. by guessing an ID in a URL) and confirm RLS blocks it",
+        "Handle the blocked/empty case in the UI with a clear message instead of a confusing blank screen or crash",
+        "Write a short QA note listing every RLS-protected action you tested and its result"
+      ],
+      "exercises": [
+        "Add a test for a brand-new third user to confirm they start with a correctly empty, isolated view"
+      ],
+      "assignmentTitle": "RLS End-to-End Verification",
+      "assignmentDescription": "Verify your capstone's RLS policies end-to-end through the real app with at least 3 test users, handle blocked access gracefully in the UI, and write a QA note of what you tested.",
+      "deliverable": "A capstone app with verified, UI-level RLS enforcement and a written QA note.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 173: Capstone auth integration", "Day 169: Row Level Security"],
+      "resources": [],
+      "completionCriteria": [
+        "Each test user correctly sees only their own data in the real app",
+        "Blocked access is handled gracefully, not with a crash or confusing error",
+        "The QA note accurately documents what was tested"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I now trust my data isolation end-to-end, not just in isolated SQL tests?",
+        "What UI feedback would I want if I were a real user hitting a permission wall?",
+        "Is there any RLS gap I should go back and close before continuing?"
+      ]
+    },
+    {
+      "dayNumber": 175,
+      "dayType": "project",
+      "topic": "Capstone: Building CRUD Screens Backed by Real Data",
+      "subtopic": "Create, read, update, and delete through the real database",
+      "objectives": [
+        "Build UI screens that create, read, update, and delete real rows through Supabase",
+        "Keep the UI in sync with the database after each change"
+      ],
+      "concepts": [
+        "Optimistic vs. refetch-after-write UI update strategies, kept simple",
+        "Loading and error states for real database operations"
+      ],
+      "tasks": [
+        "Build a list view that reads real rows for the signed-in user from Supabase",
+        "Build a create form that inserts a new row and updates the list",
+        "Build an edit flow that updates an existing row",
+        "Build a delete action with a confirmation step",
+        "Add loading and error states for each of these operations"
+      ],
+      "exercises": [
+        "Add a quick inline validation check before submitting a create/edit form, reusing Phase 4/5 validation habits"
+      ],
+      "assignmentTitle": "Full CRUD Screens",
+      "assignmentDescription": "Build complete create, read, update, and delete screens in your capstone app, each correctly backed by real Supabase data with loading and error states.",
+      "deliverable": "A capstone app with fully working CRUD screens against the real database.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 174: RLS end-to-end verification", "Day 118: UI state management"],
+      "resources": [],
+      "completionCriteria": [
+        "Create, read, update, and delete all work correctly against real data",
+        "The UI correctly reflects the database after each operation",
+        "Loading and error states are present and sensible"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my app feel like a real, usable tool now rather than a tech demo?",
+        "What happens in my UI if a network request fails halfway through?",
+        "Which CRUD screen was the most satisfying to finish, and why?"
+      ]
+    },
+    {
+      "dayNumber": 176,
+      "dayType": "learning",
+      "topic": "Pagination, Search, and Filtering Patterns",
+      "subtopic": "Handling data that grows beyond one screen",
+      "objectives": [
+        "Implement pagination (or 'load more') for a growing dataset",
+        "Implement search and filtering against a real database query"
+      ],
+      "concepts": [
+        "Offset/limit pagination vs. cursor-based pagination, introduced simply",
+        "Server-side filtering (in the query) vs. client-side filtering (after fetching everything)",
+        "Why server-side filtering/search scales better as data grows"
+      ],
+      "tasks": [
+        "Add LIMIT/OFFSET (or Supabase's range) pagination to a list query in your capstone",
+        "Add a search input that filters rows server-side using ILIKE or a Supabase filter",
+        "Add at least one dropdown/filter (e.g. by category or status) that also filters server-side",
+        "Compare the performance and correctness of server-side filtering vs. fetching everything and filtering in JavaScript",
+        "Combine pagination, search, and filtering together in one query without breaking any of them"
+      ],
+      "exercises": [
+        "Add a 'no results' empty state for when a search/filter combination matches nothing"
+      ],
+      "assignmentTitle": "Pagination and Search Practice",
+      "assignmentDescription": "Write day176.js (or .ts) demonstrating a paginated, searchable, filterable query against a Supabase table, with a correct empty state for no results.",
+      "deliverable": "A day176 file with working pagination, search, and filtering against real data.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 158: Aggregation", "Day 152: SQL SELECT, WHERE, ORDER BY"],
+      "resources": [
+        { "title": "Supabase: Pagination", "type": "docs", "url": "https://supabase.com/docs/guides/database/pagination" }
+      ],
+      "completionCriteria": [
+        "Pagination correctly limits and advances through results",
+        "Search and filtering happen server-side, not just in JavaScript after fetching everything",
+        "A correct empty state is shown when nothing matches"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why server-side filtering matters once a table has thousands of rows?",
+        "Does my pagination handle the last page correctly (partial page, no 'next' button)?",
+        "Could I add a new filter to this pattern quickly now?"
+      ]
+    },
+    {
+      "dayNumber": 177,
+      "dayType": "project",
+      "topic": "Capstone: Adding Pagination, Search, and Filtering",
+      "subtopic": "Applying Day 176's patterns to your real app",
+      "objectives": [
+        "Add pagination to your capstone's main list screen",
+        "Add search and at least one filter to the same screen"
+      ],
+      "concepts": [
+        "Combining multiple query-building pieces (filters, search, pagination) cleanly in code"
+      ],
+      "tasks": [
+        "Add pagination (or 'load more') to your capstone's primary list view",
+        "Add a search box that filters the list server-side",
+        "Add at least one additional filter control relevant to your app",
+        "Make sure pagination, search, and filtering all work correctly together, not just individually",
+        "Test with your seeded data plus a few more rows to make pagination meaningfully visible"
+      ],
+      "exercises": [
+        "Persist the current search/filter state in the URL (query params) so a refresh doesn't lose it, if time allows"
+      ],
+      "assignmentTitle": "Capstone Search and Pagination",
+      "assignmentDescription": "Add working pagination, search, and at least one filter to your capstone app's main list screen, verified to work correctly together.",
+      "deliverable": "A capstone app with a paginated, searchable, filterable main list screen.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 176: Pagination and search practice", "Day 175: Full CRUD screens"],
+      "resources": [],
+      "completionCriteria": [
+        "Pagination works correctly on the main list screen",
+        "Search and at least one filter work correctly and server-side",
+        "All three work together without conflicting"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my app feel noticeably more 'real' with these features added?",
+        "What's the largest amount of test data I tried this with?",
+        "Would this still work well with 10,000 rows instead of 20?"
+      ]
+    },
+    {
+      "dayNumber": 178,
+      "dayType": "learning",
+      "topic": "Data Integrity in Practice: Validation at Every Layer",
+      "subtopic": "Defense in depth, from the UI to the database",
+      "objectives": [
+        "Explain why validation should exist at multiple layers (UI, API, database)",
+        "Audit your capstone for gaps where invalid data could slip through"
+      ],
+      "concepts": [
+        "Defense in depth: UI validation for user experience, API validation for safety, database constraints as the final guarantee",
+        "Why trusting only the frontend is never enough (a user can bypass it entirely)"
+      ],
+      "tasks": [
+        "List every place your capstone currently validates data: UI forms, server-side code, and database constraints",
+        "Find at least 2 gaps where invalid data could currently slip through at the database level",
+        "Add the missing CHECK/NOT NULL/UNIQUE constraints to close those gaps",
+        "Deliberately try to insert invalid data by bypassing your UI (e.g. directly via SQL or the Supabase client) and confirm the database now rejects it",
+        "Write a short 'defense in depth' diagram or note for your own project"
+      ],
+      "exercises": [
+        "Pick one validation rule currently only enforced in the UI and add the same rule as a database CHECK constraint"
+      ],
+      "assignmentTitle": "Data Integrity Audit",
+      "assignmentDescription": "Audit your capstone's validation layers, close at least 2 real gaps with database constraints, and demonstrate that bypassing the UI no longer allows invalid data through.",
+      "deliverable": "A migration closing validation gaps, plus a written defense-in-depth note.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 160: Constraints", "Day 133: Input validation"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 2 real validation gaps are identified and closed",
+        "Bypassing the UI no longer allows invalid data into the database",
+        "The defense-in-depth note is accurate and specific to this project"
+      ],
+      "selfAssessmentQuestions": [
+        "Did this audit find something I genuinely hadn't thought of?",
+        "Do I now default to adding a database constraint, not just a UI check, for important rules?",
+        "Which layer of validation do I trust the least in my own code, and why?"
+      ]
+    },
+    {
+      "dayNumber": 179,
+      "dayType": "review",
+      "topic": "Capstone: Full-Stack Review and Polish",
+      "subtopic": "Getting the whole app into a genuinely solid state",
+      "objectives": [
+        "Review the complete capstone end to end",
+        "Fix the most important remaining rough edges before the Phase 6 assessment"
+      ],
+      "concepts": [
+        "End-to-end review: walking through the app as a real user would"
+      ],
+      "tasks": [
+        "Walk through your entire capstone app as a brand-new user: sign up, use every feature, sign out",
+        "List every bug or rough edge you find, then fix the most important 3-5",
+        "Review your RLS policies, constraints, and migrations one more time for anything missed",
+        "Clean up any leftover console.log statements or debug code",
+        "Push the fully reviewed app to GitHub with a clear commit message"
+      ],
+      "exercises": [
+        "Ask (or imagine) a friend using the app for the first time — note one point of confusion and fix it"
+      ],
+      "assignmentTitle": "Capstone Review and Polish",
+      "assignmentDescription": "Complete a full end-to-end review of your capstone app, fix at least 3-5 real issues found, and push the polished result to GitHub.",
+      "deliverable": "A reviewed, polished, pushed capstone app with a list of issues found and fixed.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 177: Capstone search and pagination", "Day 178: Data integrity audit"],
+      "resources": [],
+      "completionCriteria": [
+        "A full end-to-end walkthrough was completed as a new user",
+        "At least 3-5 real issues were found and fixed",
+        "The app is pushed to GitHub in a clean, working state"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I be comfortable showing this app to someone outside this course?",
+        "What's the single biggest improvement I made today?",
+        "What would be next on my list if I had one more week?"
+      ]
+    },
+    {
+      "dayNumber": 180,
+      "dayType": "assessment",
+      "topic": "Phase 6 Assessment and Reflection",
+      "subtopic": "Proving your database and full-stack skills before Phase 7",
+      "objectives": [
+        "Demonstrate Phase 6 competence through a mixed assessment",
+        "Reflect honestly on 30 days of database and full-stack work",
+        "Prepare for Phase 7's focus on testing, CI/CD, and deployment"
+      ],
+      "concepts": [
+        "Phase-gate assessment: proving readiness before moving to new material"
+      ],
+      "tasks": [
+        "Complete a mixed Phase 6 assessment: write SQL for 2 new join/aggregation questions, design a small new table with correct constraints, and write one new RLS policy from scratch, all without referring to old solutions",
+        "Grade your own assessment honestly against the grading bands, and note any topic that needs revision before Phase 7",
+        "Confirm your capstone app, migrations, and seed data all still work from a full local reset",
+        "Update your capstone's README with setup instructions (how to run migrations and seed data locally)",
+        "Write a full Phase 6 reflection: what you learned about databases and full-stack integration, what was hardest, and what you're looking forward to in Phase 7 (testing, CI/CD, and deployment)"
+      ],
+      "exercises": [
+        "Re-write one Day 156 join query completely from memory as a quick confidence check"
+      ],
+      "assignmentTitle": "Phase 6 Final Assessment and Reflection",
+      "assignmentDescription": "Complete the mixed assessment, self-grade honestly, confirm your capstone resets cleanly with an updated README, and write a full Phase 6 reflection.",
+      "deliverable": "3 solved assessment problems, a self-graded score, an updated capstone README, and a written Phase 6 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 179: Capstone review and polish"],
+      "resources": [],
+      "completionCriteria": [
+        "All 3 mixed assessment problems are attempted honestly",
+        "A self-graded score is given with genuine justification",
+        "The capstone resets cleanly from migrations + seed, with a README confirming it",
+        "A complete, honest Phase 6 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I genuinely ready for Phase 7, or are there Phase 6 gaps I should close first?",
+        "What is the single database decision from this capstone I'm most proud of?",
+        "Did I keep up a sustainable pace, or do I need to adjust my schedule going into Phase 7?"
+      ]
+    }
+  ]
+}

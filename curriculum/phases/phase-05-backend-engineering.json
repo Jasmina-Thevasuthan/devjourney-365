@@ -1,0 +1,1260 @@
+{
+  "phaseNumber": 5,
+  "title": "Backend Engineering",
+  "focus": "APIs, authentication, and server architecture",
+  "startDay": 121,
+  "endDay": 150,
+  "days": [
+    {
+      "dayNumber": 121,
+      "dayType": "learning",
+      "topic": "Node.js as a Server Runtime",
+      "subtopic": "From running scripts to handling requests",
+      "objectives": [
+        "Explain the difference between running a script and running a server",
+        "Understand what happens when a server receives a request and sends a response",
+        "Create your first Next.js Route Handler that returns JSON"
+      ],
+      "concepts": [
+        "A server is a long-running process that listens for requests",
+        "Request/response cycle: a client asks, the server answers",
+        "Next.js Route Handlers (route.ts files) as serverless-style API endpoints",
+        "JSON as the standard shape for API responses"
+      ],
+      "tasks": [
+        "Create a new route.ts file under app/api/hello and export a GET function that returns a JSON greeting",
+        "Call your new endpoint from the browser and from the terminal using curl",
+        "Add a second route that returns a JSON object with 3 different data types inside it",
+        "Read about how this differs from the 'script that runs once and exits' model from Phase 1",
+        "Write 2-3 sentences explaining the request/response cycle in your own words"
+      ],
+      "exercises": [
+        "Create a route that returns the current server time as JSON",
+        "Create a route that returns a 404-style JSON error for a path that doesn't exist on purpose, and observe Next.js's default behavior"
+      ],
+      "assignmentTitle": "First Server Routes",
+      "assignmentDescription": "Build day121.ts (or equivalent route files) with 3 working Route Handlers, each returning a distinct JSON response, tested with curl and in the browser.",
+      "deliverable": "3 working API routes with their curl output saved as a comment or screenshot.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 120: Phase 4 assessment"],
+      "resources": [
+        { "title": "Next.js Docs: Route Handlers", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers" }
+      ],
+      "completionCriteria": [
+        "All 3 routes return correct JSON",
+        "Routes were tested with both curl and a browser",
+        "The request/response explanation is accurate and in simple English"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the request/response cycle to someone new to backend work?",
+        "Do I understand why a server stays running instead of exiting like my Phase 1 scripts?"
+      ]
+    },
+    {
+      "dayNumber": 122,
+      "dayType": "learning",
+      "topic": "REST API Design Principles",
+      "subtopic": "Resources, endpoints, and mapping HTTP methods to actions",
+      "objectives": [
+        "Design a set of RESTful endpoints for a simple resource",
+        "Map HTTP methods (GET, POST, PUT/PATCH, DELETE) to create/read/update/delete actions",
+        "Use consistent, predictable URL naming"
+      ],
+      "concepts": [
+        "A 'resource' as the core noun of an API (e.g. /books, /users)",
+        "GET for reading, POST for creating, PUT/PATCH for updating, DELETE for removing",
+        "Collection endpoints (/books) vs single-item endpoints (/books/:id)",
+        "Why consistent naming makes an API predictable to use"
+      ],
+      "tasks": [
+        "Design (on paper or in a comment) a full set of REST endpoints for a 'books' resource: list, get one, create, update, delete",
+        "Implement GET /api/books and GET /api/books/[id] returning data from an in-memory array",
+        "Implement POST /api/books that adds a new book to the in-memory array",
+        "Implement PUT /api/books/[id] and DELETE /api/books/[id]",
+        "Test every endpoint with curl, documenting the exact commands you used"
+      ],
+      "exercises": [
+        "Add a GET /api/books?search=term query parameter that filters the in-memory list",
+        "Return a 404 JSON response when requesting a book id that doesn't exist"
+      ],
+      "assignmentTitle": "REST API Design Practice",
+      "assignmentDescription": "Build a full set of REST endpoints for a resource of your choice (books, movies, recipes, etc.) backed by an in-memory array, covering all 5 standard operations.",
+      "deliverable": "5 working REST endpoints with curl commands documented for each.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 121: Node.js as a server runtime"],
+      "resources": [
+        { "title": "MDN: HTTP request methods", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods" }
+      ],
+      "completionCriteria": [
+        "All 5 REST operations work correctly against the in-memory array",
+        "URL naming is consistent and predictable",
+        "A 404 case is handled correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I design REST endpoints for a brand-new resource without hesitating?",
+        "Do I understand why PUT/PATCH and DELETE target a single item, not a collection?"
+      ]
+    },
+    {
+      "dayNumber": 123,
+      "dayType": "learning",
+      "topic": "Reading Requests: Params, Query Strings, and Bodies",
+      "subtopic": "Getting data into your Route Handlers",
+      "objectives": [
+        "Read dynamic route parameters from the URL",
+        "Read query string parameters",
+        "Read and parse a JSON request body"
+      ],
+      "concepts": [
+        "Dynamic segments in Next.js routes (app/api/books/[id]/route.ts)",
+        "Query parameters via the URL object",
+        "request.json() to read a POST/PUT body",
+        "Why request data should never be trusted blindly (foreshadowing validation)"
+      ],
+      "tasks": [
+        "Add a dynamic [id] route and log the extracted id for every request",
+        "Add query parameter support (e.g. ?limit=5) to a GET collection endpoint",
+        "Parse a JSON body in a POST handler and print the parsed object",
+        "Try sending a malformed JSON body on purpose and observe what happens",
+        "Write a small helper function getRequestBody(request) you can reuse across routes"
+      ],
+      "exercises": [
+        "Add pagination support using ?page= and ?pageSize= query parameters",
+        "Add a route that reads both a dynamic param and a query parameter in the same request"
+      ],
+      "assignmentTitle": "Reading Request Data",
+      "assignmentDescription": "Extend your Day 122 books API with dynamic route params, query-parameter filtering, and a reusable getRequestBody helper used by at least 2 routes.",
+      "deliverable": "A books API that correctly reads params, query strings, and JSON bodies.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 122: REST API design"],
+      "resources": [
+        { "title": "Next.js Docs: Dynamic Route Segments", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/routing/dynamic-routes" }
+      ],
+      "completionCriteria": [
+        "Dynamic params are correctly extracted",
+        "Query-parameter filtering works correctly",
+        "The reusable body-reading helper is used in at least 2 routes"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between a route param and a query parameter?",
+        "What happened when I sent malformed JSON, and did the response make sense to me?"
+      ]
+    },
+    {
+      "dayNumber": 124,
+      "dayType": "learning",
+      "topic": "Middleware and Request Flow",
+      "subtopic": "Running shared logic before your route handlers",
+      "objectives": [
+        "Understand what middleware is and when it runs",
+        "Write Next.js middleware that runs before requests reach a route",
+        "Use middleware for a cross-cutting concern like logging"
+      ],
+      "concepts": [
+        "Middleware as code that runs 'in between' the request and your handler",
+        "Next.js's middleware.ts file and the matcher config",
+        "Cross-cutting concerns: logging, auth checks, redirects — things every route needs"
+      ],
+      "tasks": [
+        "Create a middleware.ts file that logs every incoming request's method and path",
+        "Scope the middleware to only run on /api/* routes using a matcher",
+        "Add a custom response header from the middleware to prove it ran before the route handler",
+        "Read about how middleware differs from calling a function manually inside each route",
+        "Write a short note on one real use case where middleware saves repeated code"
+      ],
+      "exercises": [
+        "Add middleware that rejects any request missing a custom header (e.g. x-client-name) with a 400 response",
+        "Time how long each request takes in the middleware and log it"
+      ],
+      "assignmentTitle": "Request Logging Middleware",
+      "assignmentDescription": "Write day124's middleware.ts that logs method, path, and timestamp for every /api/* request, and adds a custom response header, tested against your Day 123 routes.",
+      "deliverable": "Working middleware that logs and tags every API request, verified in the terminal output.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 123: Reading request data"],
+      "resources": [
+        { "title": "Next.js Docs: Middleware", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/routing/middleware" }
+      ],
+      "completionCriteria": [
+        "Middleware correctly logs every matching request",
+        "The matcher correctly scopes middleware to only /api/* routes",
+        "A custom response header is present on API responses"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why middleware runs before the route handler, not after?",
+        "What's one other cross-cutting concern (besides logging) I could handle with middleware?"
+      ]
+    },
+    {
+      "dayNumber": 125,
+      "dayType": "practice",
+      "topic": "Status Codes and Response Shapes",
+      "subtopic": "Returning the right code and a consistent JSON shape every time",
+      "objectives": [
+        "Choose the correct HTTP status code for common situations",
+        "Design one consistent success/error response shape and use it everywhere",
+        "Practice returning correct codes across a range of scenarios"
+      ],
+      "concepts": [
+        "2xx success, 4xx client error, 5xx server error at a glance",
+        "Common codes: 200, 201, 204, 400, 401, 403, 404, 409, 500",
+        "A consistent response envelope (e.g. { data } or { error: { message } }) reduces guesswork for API consumers"
+      ],
+      "tasks": [
+        "List the correct status code for 10 common scenarios (created, not found, bad input, unauthorized, server crash, etc.)",
+        "Design one success shape and one error shape and write a helper function for each",
+        "Rewrite all of your Day 122-124 routes to use the correct status codes and your new response helpers",
+        "Deliberately trigger each of 5 different status codes and confirm them with curl -i",
+        "Write a short reference card of 'status code -> when to use it' for your own future use"
+      ],
+      "exercises": [
+        "Add a 409 Conflict response for trying to create a resource that already exists (e.g. duplicate title)",
+        "Add a 204 No Content response for a successful DELETE"
+      ],
+      "assignmentTitle": "Status Code and Response Shape Cleanup",
+      "assignmentDescription": "Refactor your books API so every route uses correct status codes and one of two consistent response helper shapes (success/error), verified with curl -i for at least 5 different codes.",
+      "deliverable": "A books API with consistent, correct status codes across every route.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 122: REST API design"],
+      "resources": [
+        { "title": "MDN: HTTP response status codes", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" }
+      ],
+      "completionCriteria": [
+        "At least 5 distinct, correct status codes are demonstrated",
+        "Every route uses one of the two consistent response shapes",
+        "The personal status-code reference card is complete"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I pick the right status code quickly now, without checking a list?",
+        "Does having one consistent response shape actually make my API easier to use?"
+      ]
+    },
+    {
+      "dayNumber": 126,
+      "dayType": "project",
+      "topic": "Project: Simple CRUD API (Part 1)",
+      "subtopic": "Putting routing, params, middleware, and status codes together",
+      "objectives": [
+        "Build a complete, small, well-structured CRUD API from scratch",
+        "Apply everything from this week without step-by-step instructions"
+      ],
+      "concepts": [
+        "Combining a week's worth of separate lessons into one cohesive API"
+      ],
+      "tasks": [
+        "Plan a CRUD API for a resource of your choice (not books — pick something new, e.g. 'tasks' or 'recipes')",
+        "Implement all 5 REST operations with correct status codes and response shapes",
+        "Add request logging middleware scoped to this API",
+        "Support at least one query parameter for filtering",
+        "Test every endpoint and keep a log of your curl commands and responses"
+      ],
+      "exercises": [
+        "Add a search query parameter that matches a text field using a simple substring check"
+      ],
+      "assignmentTitle": "Simple CRUD API (Part 1)",
+      "assignmentDescription": "Build project06: a complete, well-structured CRUD API for a resource of your choice, using everything from Days 121-125.",
+      "deliverable": "A working CRUD API with all 5 operations, correct status codes, and middleware logging.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 125: Status codes and response shapes"],
+      "resources": [],
+      "completionCriteria": [
+        "All 5 CRUD operations work correctly",
+        "Status codes and response shapes are consistent",
+        "Middleware logging is active and working"
+      ],
+      "selfAssessmentQuestions": [
+        "Did this feel easier than Day 122's first attempt at REST design?",
+        "What part of backend work am I starting to feel confident about?"
+      ]
+    },
+    {
+      "dayNumber": 127,
+      "dayType": "review",
+      "topic": "Project: Simple CRUD API (Part 2) + Week Review",
+      "subtopic": "Polishing the API and reviewing backend fundamentals",
+      "objectives": [
+        "Finish and polish the Simple CRUD API",
+        "Review routing, middleware, status codes, and request parsing"
+      ],
+      "concepts": [
+        "Code review as applied to your own backend code"
+      ],
+      "tasks": [
+        "Review your project06 code for duplicated logic and extract shared helpers",
+        "Add at least 2 edge-case tests by hand (e.g. creating with missing fields, deleting a non-existent id)",
+        "Push the project to GitHub with a clear commit message and a short README describing the endpoints",
+        "Re-explain, out loud or in writing, how a request flows from middleware to your route handler to the response",
+        "Write a short Week reflection: what backend concept finally clicked this week?"
+      ],
+      "exercises": [
+        "Re-implement one endpoint from memory, without looking at your existing code, then compare"
+      ],
+      "assignmentTitle": "Backend Fundamentals Week Wrap-Up",
+      "assignmentDescription": "Finish and push project06 with a README documenting its endpoints, handle 2 edge cases by hand, and write a short reflection on this week's backend fundamentals.",
+      "deliverable": "A polished, documented, pushed CRUD API plus a written reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 126: Simple CRUD API (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "The project is pushed to GitHub with a README",
+        "At least 2 edge cases are explicitly handled and tested",
+        "A genuine reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I draw the request flow (middleware -> handler -> response) from memory?",
+        "What backend topic from this week do I want to revisit before moving on?"
+      ]
+    },
+    {
+      "dayNumber": 128,
+      "dayType": "learning",
+      "topic": "Input Validation on the Server",
+      "subtopic": "Never trusting data from the client",
+      "objectives": [
+        "Explain why server-side validation is required even if the frontend also validates",
+        "Validate request bodies against expected shapes and types",
+        "Return clear, specific validation error messages"
+      ],
+      "concepts": [
+        "Client-side validation can always be bypassed (curl, a buggy client, a malicious user)",
+        "Validating required fields, types, and basic constraints (length, range)",
+        "Returning field-specific error messages instead of one generic message"
+      ],
+      "tasks": [
+        "Write a validation function for your 'create' endpoint that checks required fields and types",
+        "Return a 400 response with a list of specific validation errors when input is invalid",
+        "Add validation to your 'update' endpoint, allowing partial updates but still validating provided fields",
+        "Deliberately send 5 different invalid payloads with curl and confirm each produces a clear error",
+        "Write a short note on why you can't skip server validation just because the frontend has it"
+      ],
+      "exercises": [
+        "Add a maximum length constraint on a text field and test it",
+        "Add a validation rule that a numeric field must be positive"
+      ],
+      "assignmentTitle": "Server-Side Validation Practice",
+      "assignmentDescription": "Add thorough server-side validation to your Day 126 project's create and update endpoints, tested against at least 5 invalid payloads with specific, useful error messages.",
+      "deliverable": "An API that rejects bad input with clear, field-specific error messages.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 126: Simple CRUD API (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "Required fields and types are validated on create and update",
+        "Error messages are specific, not generic",
+        "At least 5 invalid payloads were tested and correctly rejected"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain, in one sentence, why server validation is non-negotiable?",
+        "Are my validation error messages something a frontend developer could actually use?"
+      ]
+    },
+    {
+      "dayNumber": 129,
+      "dayType": "learning",
+      "topic": "Backend Error Handling",
+      "subtopic": "Centralized error handling that doesn't leak internals",
+      "objectives": [
+        "Catch and handle unexpected errors without crashing the server",
+        "Build a centralized error-handling helper used across routes",
+        "Avoid leaking sensitive internal details in error responses"
+      ],
+      "concepts": [
+        "try/catch around route handler logic (revisiting Phase 1's error handling, now server-side)",
+        "A centralized handleApiError helper to avoid repeating try/catch boilerplate",
+        "Why a raw stack trace should never be sent to the client in production"
+      ],
+      "tasks": [
+        "Wrap your Day 128 route logic in try/catch and return a safe 500 response on unexpected errors",
+        "Build a handleApiError(error) helper that logs the full error server-side but returns a safe message to the client",
+        "Create a custom error class (e.g. NotFoundError, ValidationError) that your helper can map to the right status code",
+        "Deliberately throw each custom error type and confirm the correct status code and safe message",
+        "Write a short note on what information is safe vs unsafe to return in an error response"
+      ],
+      "exercises": [
+        "Add a custom UnauthorizedError class in preparation for next week's authentication work",
+        "Log errors with enough context (route, method, timestamp) to actually debug them later"
+      ],
+      "assignmentTitle": "Centralized Error Handling",
+      "assignmentDescription": "Build a handleApiError helper and at least 2 custom error classes, used consistently across your project06 routes, tested against both expected and unexpected error cases.",
+      "deliverable": "An API where every route's errors are caught, logged safely, and returned with a safe, correctly-coded response.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 128: Server-side validation", "Day 25: Handling errors on purpose"],
+      "resources": [],
+      "completionCriteria": [
+        "Unexpected errors no longer crash the server",
+        "At least 2 custom error classes map to correct status codes",
+        "No sensitive internal details (stack traces, file paths) leak to the client"
+      ],
+      "selfAssessmentQuestions": [
+        "What's the difference between what I log server-side and what I return to the client, and why does it matter?",
+        "Could I add a new custom error type quickly now that the pattern is in place?"
+      ]
+    },
+    {
+      "dayNumber": 130,
+      "dayType": "learning",
+      "topic": "Layered Architecture: Controllers and Services",
+      "subtopic": "Separating 'handling the request' from 'doing the work'",
+      "objectives": [
+        "Separate route handling logic from business logic",
+        "Organize code into a simple controller/service structure",
+        "Understand why this separation makes code easier to test and reuse"
+      ],
+      "concepts": [
+        "Controller: translates HTTP request/response into plain function calls",
+        "Service: contains the actual business logic, with no knowledge of HTTP",
+        "Why a service function is easier to test than a route handler"
+      ],
+      "tasks": [
+        "Pick your project06 API and extract its business logic into a separate services file",
+        "Rewrite each route handler to be a thin 'controller' that calls the service and formats the response",
+        "Write a short comment at the top of the services file explaining the separation",
+        "Manually call a service function directly (outside of any route) to prove it works independently of HTTP",
+        "Compare your route handlers before and after — are they shorter and clearer?"
+      ],
+      "exercises": [
+        "Add a second resource (a new file) following the same controller/service split from the start"
+      ],
+      "assignmentTitle": "Controller/Service Refactor",
+      "assignmentDescription": "Refactor your project06 API into a clear controller/service structure, with route handlers reduced to thin wrappers around service functions.",
+      "deliverable": "A refactored API with business logic fully separated from route handling.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 129: Backend error handling"],
+      "resources": [],
+      "completionCriteria": [
+        "Business logic lives in service functions, not route handlers",
+        "Route handlers are thin and focused only on request/response translation",
+        "A service function was successfully called and tested outside of HTTP"
+      ],
+      "selfAssessmentQuestions": [
+        "Do my route handlers feel easier to read after this refactor?",
+        "Could I now test my business logic without starting the server at all?"
+      ]
+    },
+    {
+      "dayNumber": 131,
+      "dayType": "learning",
+      "topic": "Environment Variables and Configuration",
+      "subtopic": "Keeping secrets and settings out of your code",
+      "objectives": [
+        "Use environment variables for configuration and secrets",
+        "Understand which variables are safe for the client and which must stay server-only",
+        "Set up a .env.local file and a matching .env.local.example"
+      ],
+      "concepts": [
+        "Why hardcoding secrets or URLs in code is a problem",
+        "process.env in Node.js/Next.js",
+        "The NEXT_PUBLIC_ prefix convention and what it actually means for security",
+        ".env files and why they're gitignored, with a committed .example file instead"
+      ],
+      "tasks": [
+        "Move at least 2 hardcoded values (e.g. a default page size, an API label) into environment variables",
+        "Read them in your code using process.env and provide a sensible fallback",
+        "Create a .env.local.example documenting every variable your project needs, with no real secret values",
+        "Confirm .env.local itself is gitignored and never gets committed",
+        "Write a short note explaining why a NEXT_PUBLIC_ variable is NOT a safe place for a real secret"
+      ],
+      "exercises": [
+        "Add an environment variable that toggles verbose logging on or off"
+      ],
+      "assignmentTitle": "Environment Configuration Cleanup",
+      "assignmentDescription": "Move configuration values out of your project06 code into environment variables, with a documented .env.local.example and confirmed .gitignore protection.",
+      "deliverable": "A project with externalized configuration and a documented example env file.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 130: Controller/service refactor"],
+      "resources": [
+        { "title": "Next.js Docs: Environment Variables", "type": "docs", "url": "https://nextjs.org/docs/app/building-your-application/configuring/environment-variables" }
+      ],
+      "completionCriteria": [
+        "At least 2 values are correctly externalized to environment variables",
+        ".env.local.example documents every required variable with no real secrets",
+        ".env.local is confirmed gitignored"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why NEXT_PUBLIC_ variables end up in the browser bundle?",
+        "Would a teammate be able to set up this project from my .env.local.example alone?"
+      ]
+    },
+    {
+      "dayNumber": 132,
+      "dayType": "practice",
+      "topic": "Logging for Debugging and Monitoring",
+      "subtopic": "Writing logs that actually help you later",
+      "objectives": [
+        "Write structured, useful log messages instead of scattered console.logs",
+        "Log at different levels (info, warn, error) appropriately",
+        "Practice reading your own logs to debug a planted issue"
+      ],
+      "concepts": [
+        "Log levels and when to use each one",
+        "Structured logging: including context (route, method, duration, user id if available) not just a message",
+        "The difference between a debug log you'll remove and a production log you'll keep"
+      ],
+      "tasks": [
+        "Write a small logging helper log.info/log.warn/log.error that prefixes messages with a level and timestamp",
+        "Replace scattered console.log calls across your project06 routes with the new helper",
+        "Add request-duration logging in your middleware from Day 124",
+        "Plant a deliberate bug in a copy of your project, then use only your logs (no debugger) to find it",
+        "Write a short note on what information your logs were missing that would have helped"
+      ],
+      "exercises": [
+        "Add a log.error call inside your centralized error handler from Day 129 that includes the route and error message"
+      ],
+      "assignmentTitle": "Logging Practice",
+      "assignmentDescription": "Build a leveled logging helper, use it consistently across your project, and demonstrate finding a planted bug using only log output.",
+      "deliverable": "A project with consistent, useful logging and a written account of the log-based debugging session.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 124: Middleware and request flow", "Day 24: Debugging like a professional"],
+      "resources": [],
+      "completionCriteria": [
+        "A leveled logging helper is used consistently instead of raw console.log",
+        "Request duration is logged in middleware",
+        "The planted bug was found primarily through log output"
+      ],
+      "selfAssessmentQuestions": [
+        "Would my current logs actually help me debug a real production issue?",
+        "What's one piece of context I now always want in a log line?"
+      ]
+    },
+    {
+      "dayNumber": 133,
+      "dayType": "learning",
+      "topic": "Authentication Fundamentals: Sessions vs Tokens",
+      "subtopic": "How a server remembers who you are",
+      "objectives": [
+        "Explain why HTTP is stateless and what authentication solves",
+        "Compare session-based and token-based authentication at a conceptual level",
+        "Decide which approach fits a given scenario"
+      ],
+      "concepts": [
+        "HTTP is stateless: every request is independent unless you add identity on top",
+        "Session-based auth: server stores session state, client holds a session id (often in a cookie)",
+        "Token-based auth: the client holds a self-contained token (e.g. JWT) that proves identity",
+        "Trade-offs: simplicity vs scalability, cookie vs header storage"
+      ],
+      "tasks": [
+        "Write a short comparison table of session-based vs token-based auth in your own words",
+        "Inspect the cookies set by a real website you're logged into (via browser devtools) and note what you observe",
+        "Diagram (in comments or on paper) the login flow for both approaches",
+        "Decide which approach you'll use for this phase's capstone and write one sentence justifying it",
+        "Research (briefly) what 'stateless' means for horizontal scaling, and note why it matters for larger apps"
+      ],
+      "exercises": [
+        "List 3 real apps/sites you use and guess (reasonably) whether they're likely using sessions or tokens"
+      ],
+      "assignmentTitle": "Sessions vs Tokens Explainer",
+      "assignmentDescription": "Write day133-notes.md with a comparison table, a diagram of both login flows, and your chosen approach (with justification) for the upcoming capstone.",
+      "deliverable": "A written comparison and decision document for your authentication approach.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 130: Controller/service refactor"],
+      "resources": [
+        { "title": "MDN: HTTP cookies", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies" }
+      ],
+      "completionCriteria": [
+        "The comparison accurately describes both approaches",
+        "Both login flow diagrams are correct at a conceptual level",
+        "A clear, justified choice is made for the capstone"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain 'HTTP is stateless' to someone who has never heard the term?",
+        "Am I confident in my choice of auth approach for the capstone, or still unsure?"
+      ]
+    },
+    {
+      "dayNumber": 134,
+      "dayType": "learning",
+      "topic": "Password Hashing and Secure Credential Storage",
+      "subtopic": "Never storing a plain-text password, ever",
+      "objectives": [
+        "Explain why plain-text passwords must never be stored",
+        "Hash and verify passwords using a secure hashing function",
+        "Build a signup flow that stores only a hashed password"
+      ],
+      "concepts": [
+        "Hashing vs encryption (hashing is one-way, on purpose)",
+        "Salting: why identical passwords shouldn't produce identical hashes",
+        "bcrypt (or an equivalent) as an industry-standard password hashing approach",
+        "What a real data breach looks like when passwords are hashed vs when they aren't"
+      ],
+      "tasks": [
+        "Install a password hashing library and hash a sample password, printing the result",
+        "Verify a correct password against its hash, and confirm an incorrect password fails verification",
+        "Build a POST /api/signup route that hashes the password before 'storing' the user (in-memory array is fine for now)",
+        "Confirm that two identical passwords produce two different hashes (because of salting)",
+        "Write a short explanation of why you can't 'unhash' a password to recover it"
+      ],
+      "exercises": [
+        "Add basic password strength validation (minimum length) to the signup route",
+        "Reject signup if the email is already 'registered' in your in-memory store"
+      ],
+      "assignmentTitle": "Secure Signup Flow",
+      "assignmentDescription": "Build a signup endpoint that validates input, hashes the password securely, stores the user, and never returns the password hash in any response.",
+      "deliverable": "A working signup endpoint with securely hashed password storage, verified by inspecting the stored data.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 133: Sessions vs tokens", "Day 128: Server-side validation"],
+      "resources": [],
+      "completionCriteria": [
+        "Passwords are hashed before storage, never stored in plain text",
+        "Identical passwords produce different hashes",
+        "The password hash is never included in any API response"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain hashing and salting to someone non-technical, in simple terms?",
+        "What would happen to my users if my database leaked, given how I'm storing passwords now?"
+      ]
+    },
+    {
+      "dayNumber": 135,
+      "dayType": "learning",
+      "topic": "JWT Fundamentals: Creating and Verifying Tokens",
+      "subtopic": "Issuing a token on login and checking it on later requests",
+      "objectives": [
+        "Explain what a JWT contains and why it can be trusted without a database lookup",
+        "Create (sign) a JWT after a successful login",
+        "Verify a JWT on a protected route"
+      ],
+      "concepts": [
+        "JWT structure: header, payload, signature",
+        "Signing with a secret key proves the token wasn't tampered with",
+        "JWTs are readable (not encrypted) — never put secrets inside the payload",
+        "Expiration (exp) and why tokens shouldn't live forever"
+      ],
+      "tasks": [
+        "Build a POST /api/login route that checks credentials (against your Day 134 signup data) and returns a signed JWT",
+        "Decode a JWT you generated using a JWT debugger or a simple script, and look at its payload",
+        "Build middleware or a helper that verifies a JWT's signature and expiration",
+        "Test what happens when you tamper with a token's payload before verifying it",
+        "Set a short expiration time and confirm an expired token is correctly rejected"
+      ],
+      "exercises": [
+        "Add the user's id and email (never the password) to the JWT payload",
+        "Write a getCurrentUser(request) helper that extracts and verifies the user from the Authorization header"
+      ],
+      "assignmentTitle": "Login and Token Verification",
+      "assignmentDescription": "Build a login endpoint that issues a signed JWT with a short expiration, plus a verification helper that correctly accepts valid tokens and rejects tampered or expired ones.",
+      "deliverable": "A working login endpoint and token verification helper, tested against valid, tampered, and expired tokens.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 134: Password hashing"],
+      "resources": [
+        { "title": "jwt.io: Introduction", "type": "docs", "url": "https://jwt.io/introduction" }
+      ],
+      "completionCriteria": [
+        "A valid login returns a correctly signed JWT",
+        "A tampered token is correctly rejected",
+        "An expired token is correctly rejected"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why a JWT's payload is readable but still trustworthy?",
+        "What would go in a JWT payload, and what should never go in one?"
+      ]
+    },
+    {
+      "dayNumber": 136,
+      "dayType": "assessment",
+      "topic": "Week Assessment: Backend Fundamentals Mixed Review",
+      "subtopic": "Checking your understanding before the capstone",
+      "objectives": [
+        "Demonstrate backend fundamentals (routing, validation, error handling, architecture, auth basics) through a mixed assessment",
+        "Identify any gaps to close before starting the capstone project"
+      ],
+      "concepts": [
+        "Phase-gate style assessment: proving readiness before a larger independent project"
+      ],
+      "tasks": [
+        "Solve 5 new problems without referring to past code: a REST endpoint design, a validation function, a custom error class, a controller/service split, and a JWT verification check",
+        "Grade yourself honestly against the grading bands (90-100 Excellent, 80-89 Strong, 70-79 Acceptable, below 70 Needs Revision)",
+        "Review your Day 126 CRUD project and Day 134-135 auth work for anything you'd clean up before reusing the patterns in the capstone",
+        "Pick your capstone idea (a notes app, a bookmarks manager, or a simple blog API) and write a one-paragraph description of its main resource(s) and endpoints",
+        "Sketch the database/data shape you'll need for the capstone (fields per resource) even though you're still using in-memory storage for now"
+      ],
+      "exercises": [
+        "Re-implement a basic JWT verification check completely from memory as a confidence check"
+      ],
+      "assignmentTitle": "Backend Fundamentals Assessment",
+      "assignmentDescription": "Complete the 5-problem mixed assessment, self-grade honestly, and submit your chosen capstone idea with a one-paragraph description and a sketch of its data shape.",
+      "deliverable": "5 solved assessment problems, a self-graded score, and a capstone proposal with a data shape sketch.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 135: JWT fundamentals"],
+      "resources": [],
+      "completionCriteria": [
+        "All 5 assessment problems are attempted honestly",
+        "A self-graded score is given with genuine justification",
+        "A clear, scoped capstone proposal with a data shape sketch is submitted"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I genuinely ready to build a full backend capstone, or are there gaps to close first?",
+        "Is my chosen capstone idea scoped small enough to realistically finish in 14 days?"
+      ]
+    },
+    {
+      "dayNumber": 137,
+      "dayType": "project",
+      "topic": "Capstone: Planning Your Backend API",
+      "subtopic": "Designing the schema and endpoints before writing code",
+      "objectives": [
+        "Finalize the plan for your chosen backend capstone project",
+        "Design a complete endpoint list and data shape before coding"
+      ],
+      "concepts": [
+        "Why planning a capstone's scope up front prevents 'feature creep' from eating all 14 days"
+      ],
+      "tasks": [
+        "Finalize your capstone idea (notes app, bookmarks manager, or simple blog API) from Day 136",
+        "Write a complete endpoint list: every route, its method, and what it does",
+        "Define the exact fields for each resource (e.g. a note has title, content, createdAt, userId)",
+        "Decide which endpoints require authentication and which (if any) are public",
+        "Set up a fresh project folder (or a new section of your existing one) with the endpoint list as a comment or README outline"
+      ],
+      "exercises": [
+        "Write 2-3 'out of scope for now' notes for features you're deliberately leaving out to keep this achievable"
+      ],
+      "assignmentTitle": "Capstone Plan",
+      "assignmentDescription": "Write a complete capstone plan: finalized idea, full endpoint list with methods, data shape per resource, and which endpoints need authentication.",
+      "deliverable": "A written capstone plan document (README or planning file) covering endpoints, data shapes, and auth requirements.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 136: Backend fundamentals assessment"],
+      "resources": [],
+      "completionCriteria": [
+        "The endpoint list is complete and specific",
+        "Data shapes are defined for every resource",
+        "Authentication requirements are clearly marked per endpoint"
+      ],
+      "selfAssessmentQuestions": [
+        "Is this plan realistic to finish in the next 13 days alongside everything else I'm doing?",
+        "Did writing the plan reveal anything I hadn't thought through yet?"
+      ]
+    },
+    {
+      "dayNumber": 138,
+      "dayType": "project",
+      "topic": "Capstone: Project Setup and First CRUD Endpoints",
+      "subtopic": "Scaffolding the project and building the main resource's CRUD routes",
+      "objectives": [
+        "Set up the capstone project structure using the controller/service pattern from the start",
+        "Implement full CRUD for the capstone's main resource"
+      ],
+      "concepts": [
+        "Starting a new project with good structure from day one, instead of refactoring into it later"
+      ],
+      "tasks": [
+        "Set up the project folder structure: routes (controllers) and a separate services layer, matching Day 130's pattern",
+        "Implement GET (list + single), POST, PUT/PATCH, and DELETE for your main resource",
+        "Use an in-memory array for storage for now (a real database comes in a later phase)",
+        "Apply consistent status codes and response shapes from Day 125 from the very start",
+        "Test every endpoint with curl and keep a running log of commands"
+      ],
+      "exercises": [
+        "Add basic query-parameter filtering to the list endpoint, matching Day 123's pattern"
+      ],
+      "assignmentTitle": "Capstone: Core CRUD",
+      "assignmentDescription": "Build the complete CRUD API for your capstone's main resource, using the controller/service structure and consistent status codes from day one.",
+      "deliverable": "A working, well-structured CRUD API for the capstone's main resource.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 137: Capstone plan"],
+      "resources": [],
+      "completionCriteria": [
+        "All CRUD operations work correctly for the main resource",
+        "The controller/service structure is used from the start",
+        "Status codes and response shapes are consistent"
+      ],
+      "selfAssessmentQuestions": [
+        "Did starting with good structure feel faster or slower than my earlier 'refactor later' approach?",
+        "Is my endpoint list from Day 137 holding up, or has it already changed?"
+      ]
+    },
+    {
+      "dayNumber": 139,
+      "dayType": "project",
+      "topic": "Capstone: Validation Across All Endpoints",
+      "subtopic": "Making the API resilient to bad input before adding auth",
+      "objectives": [
+        "Add thorough input validation to every write endpoint in the capstone",
+        "Handle edge cases specific to your chosen resource"
+      ],
+      "concepts": [
+        "Validating early (before auth, before business logic) keeps error handling simple and layered"
+      ],
+      "tasks": [
+        "Add validation to every POST/PUT/PATCH endpoint, matching the field requirements from your Day 137 data shape",
+        "Return specific, field-level validation errors (matching Day 128's pattern)",
+        "Add at least one resource-specific business rule (e.g. a note's title can't be empty, a bookmark's URL must look like a URL)",
+        "Test at least 6 different invalid payloads and confirm each is rejected with a clear message",
+        "Update your capstone README with a short 'validation rules' section"
+      ],
+      "exercises": [
+        "Add a custom error class specific to one business rule violation (e.g. DuplicateBookmarkError)"
+      ],
+      "assignmentTitle": "Capstone: Validation Pass",
+      "assignmentDescription": "Add complete input validation and at least one resource-specific business rule to your capstone API, tested against at least 6 invalid payloads.",
+      "deliverable": "A capstone API that rejects all tested invalid input with clear, specific errors.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 138: Capstone core CRUD", "Day 128: Server-side validation"],
+      "resources": [],
+      "completionCriteria": [
+        "Every write endpoint validates its input",
+        "At least one resource-specific business rule is enforced",
+        "At least 6 invalid payloads were tested and correctly rejected"
+      ],
+      "selfAssessmentQuestions": [
+        "What's the trickiest validation rule for my specific resource, and did I get it right?",
+        "Would a new developer understand my validation rules from the README alone?"
+      ]
+    },
+    {
+      "dayNumber": 140,
+      "dayType": "project",
+      "topic": "Capstone: Signup and Login",
+      "subtopic": "Adding real authentication to the capstone",
+      "objectives": [
+        "Add signup and login endpoints to the capstone, reusing Days 134-135's patterns",
+        "Associate capstone resources with the user who owns them"
+      ],
+      "concepts": [
+        "Ownership: most resources in a real app belong to a specific user"
+      ],
+      "tasks": [
+        "Add POST /api/signup and POST /api/login endpoints to the capstone, reusing your hashing and JWT logic",
+        "Add a userId field to your main resource and set it from the authenticated user on creation",
+        "Update the list endpoint to only return the current user's resources (once auth is added on Day 141, this becomes enforced — for now, just wire up the data model)",
+        "Test the full signup -> login -> receive token flow end to end with curl",
+        "Write a short note on what 'ownership' means for your specific resource (e.g. only you can see your own notes)"
+      ],
+      "exercises": [
+        "Add a GET /api/me endpoint that returns the current user's info based on their token"
+      ],
+      "assignmentTitle": "Capstone: Auth Endpoints",
+      "assignmentDescription": "Add working signup and login endpoints to your capstone, with resources now associated with the user who created them.",
+      "deliverable": "A capstone API with working signup/login and user-owned resources.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 139: Capstone validation pass", "Day 135: JWT fundamentals"],
+      "resources": [],
+      "completionCriteria": [
+        "Signup and login both work correctly end to end",
+        "New resources are correctly associated with the authenticated user",
+        "The full signup -> login -> token flow was tested with curl"
+      ],
+      "selfAssessmentQuestions": [
+        "Did reusing my Day 134-135 auth code save real time, or did the capstone need changes?",
+        "Do I understand exactly how 'ownership' will be enforced once I add route protection tomorrow?"
+      ]
+    },
+    {
+      "dayNumber": 141,
+      "dayType": "project",
+      "topic": "Capstone: Protecting Routes with Authorization",
+      "subtopic": "Making sure users can only access their own data",
+      "objectives": [
+        "Protect write and read routes so only authenticated users can access them",
+        "Enforce that users can only modify or view their own resources"
+      ],
+      "concepts": [
+        "Authentication (who are you) vs authorization (what are you allowed to do)",
+        "Checking resource ownership before allowing update/delete"
+      ],
+      "tasks": [
+        "Build an auth-check helper or middleware that rejects requests without a valid token (401)",
+        "Apply it to every endpoint that should require login",
+        "Add an ownership check: a user can only update/delete their own resources (403 if not their own)",
+        "Test all 3 cases for a protected route: no token, someone else's token, and the correct owner's token",
+        "Update your README with a 'which endpoints require auth' table"
+      ],
+      "exercises": [
+        "Add a public, read-only endpoint (if it makes sense for your resource) that intentionally skips auth, and document why"
+      ],
+      "assignmentTitle": "Capstone: Route Protection",
+      "assignmentDescription": "Protect your capstone's routes with authentication and ownership-based authorization, tested against unauthenticated, wrong-owner, and correct-owner requests.",
+      "deliverable": "A capstone API where protected routes correctly enforce authentication and ownership.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 140: Capstone auth endpoints"],
+      "resources": [],
+      "completionCriteria": [
+        "Unauthenticated requests to protected routes are correctly rejected",
+        "A user cannot modify another user's resource",
+        "The correct owner can successfully access and modify their own resource"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I clearly explain the difference between authentication and authorization now?",
+        "Did testing the 'wrong owner' case reveal any bug I hadn't noticed?"
+      ]
+    },
+    {
+      "dayNumber": 142,
+      "dayType": "review",
+      "topic": "Capstone Mid-Point Review and Refactor",
+      "subtopic": "Stepping back before adding the final layers",
+      "objectives": [
+        "Review the capstone's structure and code quality halfway through",
+        "Refactor anything that's become messy under time pressure"
+      ],
+      "concepts": [
+        "Mid-project review as a habit, not just an end-of-project afterthought"
+      ],
+      "tasks": [
+        "Reread every route handler and extract any remaining duplicated logic into services or helpers",
+        "Check that your response shapes are still consistent across all endpoints, including the newer auth ones",
+        "Re-run your full curl test log from Days 138-141 against the current code to confirm nothing broke",
+        "Push your current progress to GitHub with a clear commit message",
+        "Write a short note: what's left to build (error handling pass, logging, rate limiting, docs, tests)?"
+      ],
+      "exercises": [
+        "Pick the single messiest file in your project and clean it up properly"
+      ],
+      "assignmentTitle": "Capstone Mid-Point Review",
+      "assignmentDescription": "Refactor and re-test your capstone so far, push to GitHub, and write a short remaining-work plan for the second half of the project.",
+      "deliverable": "A cleaned-up, re-tested capstone pushed to GitHub plus a remaining-work plan.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 141: Capstone route protection"],
+      "resources": [],
+      "completionCriteria": [
+        "Duplicated logic has been reduced",
+        "All previously-tested endpoints still work correctly",
+        "A clear, realistic remaining-work plan is written"
+      ],
+      "selfAssessmentQuestions": [
+        "Looking back at Day 137's plan, am I still on track, or has scope quietly grown?",
+        "What's the biggest risk to finishing this capstone well in the remaining days?"
+      ]
+    },
+    {
+      "dayNumber": 143,
+      "dayType": "project",
+      "topic": "Capstone: Centralized Error Handling and Logging",
+      "subtopic": "Bringing Days 129 and 132's patterns into the capstone",
+      "objectives": [
+        "Apply centralized error handling consistently across the whole capstone",
+        "Add leveled, structured logging across the whole capstone"
+      ],
+      "concepts": [
+        "Consistency: the same error-handling and logging patterns everywhere, not just where you remembered to add them"
+      ],
+      "tasks": [
+        "Apply your Day 129 handleApiError helper and custom error classes to every route that doesn't already use them",
+        "Apply your Day 132 logging helper to every route and to the auth flow specifically",
+        "Add a log line for every authentication failure (without logging the password itself)",
+        "Deliberately trigger 3 different error types and confirm they're logged with useful context and returned safely to the client",
+        "Review your logs for anything that accidentally includes sensitive data, and fix it if so"
+      ],
+      "exercises": [
+        "Add a log line that records how long each request took, reusing your Day 124/132 timing approach"
+      ],
+      "assignmentTitle": "Capstone: Error Handling and Logging Pass",
+      "assignmentDescription": "Apply consistent centralized error handling and structured logging across every capstone route, verified against 3 different triggered error types.",
+      "deliverable": "A capstone API with consistent, safe error handling and useful logs across every route.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 142: Capstone mid-point review", "Day 129: Backend error handling", "Day 132: Logging"],
+      "resources": [],
+      "completionCriteria": [
+        "Error handling is consistent across every route",
+        "Logging is consistent and includes useful context",
+        "No sensitive data (passwords, tokens) appears in logs"
+      ],
+      "selfAssessmentQuestions": [
+        "If this API failed in production right now, would my logs actually help me figure out why?",
+        "Did reviewing my logs for sensitive data find anything I needed to fix?"
+      ]
+    },
+    {
+      "dayNumber": 144,
+      "dayType": "project",
+      "topic": "Capstone: Security Hardening and Rate Limiting",
+      "subtopic": "Protecting the API from common misuse",
+      "objectives": [
+        "Apply basic security fundamentals to the capstone",
+        "Add simple rate limiting to prevent abuse of sensitive endpoints"
+      ],
+      "concepts": [
+        "Common risks: brute-force login attempts, oversized payloads, overly permissive CORS",
+        "Rate limiting: capping how many requests a client can make in a time window",
+        "Defense in depth: no single safeguard is perfect, so layer several simple ones"
+      ],
+      "tasks": [
+        "Add simple in-memory rate limiting to your login endpoint (e.g. max 5 attempts per minute per IP or email)",
+        "Add a reasonable request body size check to reject absurdly large payloads",
+        "Review your CORS configuration (if any) and ensure it isn't wide open by accident",
+        "Test your rate limiter by deliberately exceeding the limit and confirming a 429 response",
+        "Write a short 'security checklist' note for this project, covering what you've covered and what's still a known gap for a real production system"
+      ],
+      "exercises": [
+        "Add rate limiting to your signup endpoint as well, with a sensible higher limit"
+      ],
+      "assignmentTitle": "Capstone: Security Pass",
+      "assignmentDescription": "Add rate limiting to your login and signup endpoints, a request size check, and a written security checklist noting what's covered and what's still a known gap.",
+      "deliverable": "A capstone API with working rate limiting, verified by triggering a 429 response, plus a security checklist.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 143: Capstone error handling and logging pass"],
+      "resources": [
+        { "title": "MDN: 429 Too Many Requests", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429" }
+      ],
+      "completionCriteria": [
+        "Rate limiting correctly triggers a 429 after the configured limit",
+        "A request size check is in place",
+        "The security checklist honestly lists both covered items and known gaps"
+      ],
+      "selfAssessmentQuestions": [
+        "Would my rate limiting meaningfully slow down a real brute-force attempt?",
+        "What's the single biggest security gap I'm knowingly leaving for a future phase?"
+      ]
+    },
+    {
+      "dayNumber": 145,
+      "dayType": "project",
+      "topic": "Capstone: API Testing",
+      "subtopic": "Proving the API works with repeatable tests, not just manual curl checks",
+      "objectives": [
+        "Write repeatable tests for the capstone's key endpoints",
+        "Cover both success and failure cases in your tests"
+      ],
+      "concepts": [
+        "Why a script that re-runs your tests beats re-typing curl commands by hand",
+        "Testing success cases AND failure cases (invalid input, unauthorized access)"
+      ],
+      "tasks": [
+        "Write a simple test script (plain Node.js with fetch, or a lightweight test runner if you prefer) that exercises your main CRUD endpoints",
+        "Include at least one test per endpoint for a success case and one for a failure case (bad input, no auth, wrong owner)",
+        "Run the full test script against your running server and confirm every test passes",
+        "Deliberately break one piece of logic and confirm your tests catch it",
+        "Fix the break and confirm tests pass again"
+      ],
+      "exercises": [
+        "Add a test that checks a full signup -> login -> create resource -> fetch resource flow end to end"
+      ],
+      "assignmentTitle": "Capstone: Test Suite",
+      "assignmentDescription": "Write a repeatable test script covering success and failure cases for your capstone's key endpoints, and prove it actually catches a deliberately introduced bug.",
+      "deliverable": "A working test script with a demonstrated 'catches a real bug' run.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 144: Capstone security pass"],
+      "resources": [],
+      "completionCriteria": [
+        "The test script covers success and failure cases for the main endpoints",
+        "All tests pass against the working server",
+        "The test script was shown to catch a deliberately introduced bug"
+      ],
+      "selfAssessmentQuestions": [
+        "Did writing tests reveal any behavior I hadn't actually verified before?",
+        "How much faster is re-running this script versus re-typing curl commands by hand?"
+      ]
+    },
+    {
+      "dayNumber": 146,
+      "dayType": "project",
+      "topic": "Capstone: Writing API Documentation",
+      "subtopic": "Documenting your API so someone else could use it",
+      "objectives": [
+        "Write clear documentation for every capstone endpoint",
+        "Document authentication requirements and example requests/responses"
+      ],
+      "concepts": [
+        "Good API docs as a professional skill, not an afterthought",
+        "What a consumer of your API actually needs to know: method, path, auth, body shape, example response"
+      ],
+      "tasks": [
+        "Write a complete API_DOCS.md listing every endpoint: method, path, whether auth is required, request body shape, and an example response",
+        "Include example curl commands for at least 3 representative endpoints",
+        "Document every error response shape and common status codes a consumer might see",
+        "Have a plain read-through of your docs as if you'd never seen the project, and fix anything confusing",
+        "Add the docs link to your project's main README"
+      ],
+      "exercises": [
+        "Add a 'getting started' section to the docs explaining how to sign up and get a token"
+      ],
+      "assignmentTitle": "Capstone: API Documentation",
+      "assignmentDescription": "Write complete API_DOCS.md documentation covering every endpoint, auth requirements, request/response shapes, and example curl commands.",
+      "deliverable": "A complete, clear API_DOCS.md linked from the project README.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 145: Capstone test suite"],
+      "resources": [],
+      "completionCriteria": [
+        "Every endpoint is documented with method, path, and auth requirement",
+        "At least 3 example curl commands are included",
+        "Error response shapes are documented"
+      ],
+      "selfAssessmentQuestions": [
+        "Could a developer who's never seen my project use it correctly from the docs alone?",
+        "Did writing the docs reveal any inconsistency in my actual API?"
+      ]
+    },
+    {
+      "dayNumber": 147,
+      "dayType": "project",
+      "topic": "Capstone: Deployment Preparation",
+      "subtopic": "Getting the API ready to run somewhere other than your laptop",
+      "objectives": [
+        "Prepare the capstone project for deployment",
+        "Confirm the project runs correctly from a clean checkout"
+      ],
+      "concepts": [
+        "The difference between 'works on my machine' and 'works anywhere'",
+        "What a clean checkout and fresh install should look like for a well-prepared project"
+      ],
+      "tasks": [
+        "Review your .env.local.example and confirm it's fully up to date with every variable the project needs",
+        "Clone your own repository into a fresh folder and try to get it running from scratch, following only your own README",
+        "Fix any missing setup steps you discover during that fresh-checkout test",
+        "Add a production-readiness note to your README: what you'd still need before truly deploying this (a real database, proper secrets management, etc.)",
+        "Confirm your build runs without errors (npm run build) in this fresh checkout"
+      ],
+      "exercises": [
+        "Time how long it takes to get the fresh checkout running, and note anything that felt unclear"
+      ],
+      "assignmentTitle": "Capstone: Deployment Readiness Check",
+      "assignmentDescription": "Prove your capstone can be set up from a completely fresh checkout using only your own README and .env.local.example, fixing any gaps you find.",
+      "deliverable": "A capstone project confirmed to run correctly from a fresh checkout, with an honest production-readiness note.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 146: Capstone API documentation", "Day 131: Environment variables and configuration"],
+      "resources": [],
+      "completionCriteria": [
+        "A fresh checkout runs successfully using only the documented setup steps",
+        "npm run build succeeds with no errors",
+        "A clear, honest production-readiness note is included"
+      ],
+      "selfAssessmentQuestions": [
+        "What almost tripped me up during the fresh-checkout test, and did I fix it for the next person (future me)?",
+        "Am I being honest about what this project would still need before real production use?"
+      ]
+    },
+    {
+      "dayNumber": 148,
+      "dayType": "project",
+      "topic": "Capstone: Feature Buffer and Edge Case Hunting",
+      "subtopic": "Using slack time wisely instead of adding new scope",
+      "objectives": [
+        "Deliberately hunt for and fix edge cases rather than adding new features",
+        "Practice resisting scope creep near the end of a project"
+      ],
+      "concepts": [
+        "Why 'just one more feature' is risky this close to a deadline",
+        "Edge case hunting as a structured activity, not a vague hope"
+      ],
+      "tasks": [
+        "List 10 edge cases for your specific resource and auth flow (empty strings, very long input, duplicate signups, expired tokens, deleting something already deleted, etc.)",
+        "Test each one against your running API and note the actual behavior",
+        "Fix any edge case that behaves incorrectly or confusingly",
+        "Resist adding any feature from your Day 137 'out of scope' list, even if it's tempting",
+        "Update your test script (Day 145) to cover at least 3 of the new edge cases you found"
+      ],
+      "exercises": [
+        "Pick the single scariest edge case you found and write a short note on why it mattered"
+      ],
+      "assignmentTitle": "Capstone: Edge Case Hunt",
+      "assignmentDescription": "Test at least 10 edge cases against your capstone API, fix any incorrect behavior found, and add at least 3 of them to your automated test script.",
+      "deliverable": "A capstone API with documented, tested edge-case behavior and an updated test script.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 147: Capstone deployment readiness check"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 10 edge cases were tested",
+        "Any incorrect behavior found was fixed",
+        "At least 3 new edge cases were added to the automated test script"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I successfully resist adding new features today, even when tempted?",
+        "Which edge case taught me the most about my own API's weak points?"
+      ]
+    },
+    {
+      "dayNumber": 149,
+      "dayType": "review",
+      "topic": "Capstone Final Polish and Bug Fixing",
+      "subtopic": "The last pass before calling it finished",
+      "objectives": [
+        "Do a final full review and polish pass on the capstone",
+        "Fix any remaining known issues before the phase assessment"
+      ],
+      "concepts": [
+        "The value of a dedicated 'polish day' instead of calling something done mid-fix"
+      ],
+      "tasks": [
+        "Re-read every file in the project for naming, comments, and leftover debug code",
+        "Re-run your full test suite and fix anything that's broken",
+        "Re-read your README and API_DOCS.md for accuracy against the current code",
+        "Make a final commit and push to GitHub with a clear, complete commit message",
+        "Write a short 'known limitations' section for your README, being honest about what's not covered"
+      ],
+      "exercises": [
+        "Ask (if possible) someone else to try following your API_DOCS.md and note any confusion they hit"
+      ],
+      "assignmentTitle": "Capstone Final Polish",
+      "assignmentDescription": "Do a complete final review and polish pass on your capstone, ensure all tests pass, and push a final, well-documented version to GitHub.",
+      "deliverable": "A finished, polished, fully-documented, and pushed backend capstone API.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 148: Capstone edge case hunt"],
+      "resources": [],
+      "completionCriteria": [
+        "All tests pass on the final version",
+        "Documentation accurately reflects the current code",
+        "The final version is pushed to GitHub with a clear commit message"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I proud of this project in its current state?",
+        "What's the one thing I'd improve first if I kept working on this?"
+      ]
+    },
+    {
+      "dayNumber": 150,
+      "dayType": "assessment",
+      "topic": "Phase 5 Assessment and Reflection",
+      "subtopic": "Proving backend competence and getting ready for databases",
+      "objectives": [
+        "Demonstrate overall Phase 5 competence through a mixed assessment",
+        "Reflect honestly on the backend capstone and the phase as a whole"
+      ],
+      "concepts": [
+        "Phase-gate assessment before moving into database-backed full-stack work"
+      ],
+      "tasks": [
+        "Complete a mixed Phase 5 assessment: design a new endpoint, write a validation function, explain authentication vs authorization, and debug a planted backend bug, all without referring to old solutions",
+        "Grade yourself honestly against the grading bands, noting any backend topic you want to revisit before Phase 6",
+        "Do a final review of your capstone API on GitHub: confirm the README, API_DOCS.md, and tests are all in good shape",
+        "Draft your LinkedIn update for this phase (see LinkedIn Studio) based only on the real capstone you built",
+        "Write a full Phase 5 reflection: what backend concept was hardest, what surprised you, and what you're looking forward to in Phase 6 (databases and full-stack integration, where your in-memory arrays finally become a real database)"
+      ],
+      "exercises": [
+        "Re-explain the full signup -> login -> protected request flow completely from memory as a confidence check"
+      ],
+      "assignmentTitle": "Phase 5 Final Assessment and Reflection",
+      "assignmentDescription": "Complete the mixed assessment, self-grade honestly, confirm your capstone is in good shape on GitHub, and write a full Phase 5 reflection.",
+      "deliverable": "4 solved assessment problems, a self-graded score, a confirmed GitHub capstone, and a written Phase 5 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 149: Capstone final polish"],
+      "resources": [],
+      "completionCriteria": [
+        "All 4 mixed assessment problems are attempted honestly",
+        "A self-graded score is given with genuine justification",
+        "The capstone is confirmed complete and well-documented on GitHub",
+        "A complete, honest Phase 5 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I build a new, small backend API from scratch now, confidently and without hand-holding?",
+        "What's the biggest gap between my in-memory capstone and a 'real' production backend, and am I ready to close that gap in Phase 6?"
+      ]
+    }
+  ]
+}

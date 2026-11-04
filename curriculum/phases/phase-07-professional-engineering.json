@@ -1,0 +1,1312 @@
+{
+  "phaseNumber": 7,
+  "title": "Professional Software Engineering",
+  "focus": "Testing, CI/CD, Docker, and deployment",
+  "startDay": 181,
+  "endDay": 210,
+  "days": [
+    {
+      "dayNumber": 181,
+      "dayType": "learning",
+      "topic": "Choosing Your Capstone and Git Branching Fundamentals",
+      "subtopic": "Picking a project to harden, plus feature branches",
+      "objectives": [
+        "Choose the Phase 6 full-stack project (or a simplified version of it) to harden and deploy across this phase",
+        "Create and work on feature branches instead of committing directly to main",
+        "Understand why professional teams avoid committing straight to main"
+      ],
+      "concepts": [
+        "Feature branches vs the main branch",
+        "git branch, git checkout -b, git switch",
+        "Why isolating work in a branch protects the main codebase",
+        "Branch naming conventions (e.g. feature/add-login)"
+      ],
+      "tasks": [
+        "Review your Phase 6 full-stack project and write a short plan: what needs testing, hardening, and deployment work over the next 30 days",
+        "Create a new branch for a small first change using git checkout -b",
+        "Make a small commit on that branch and confirm main is untouched",
+        "Merge the branch back into main locally and delete it",
+        "Write 3 sentences in your own words on why teams use branches instead of committing to main directly"
+      ],
+      "exercises": [
+        "Create 2 more branches for 2 small unrelated changes, and practice switching between them with git switch"
+      ],
+      "assignmentTitle": "Capstone Plan and First Branch",
+      "assignmentDescription": "Write a short capstone-hardening plan (what you'll test, harden, and deploy), then demonstrate creating a branch, committing on it, and merging it back into main.",
+      "deliverable": "A written capstone plan plus a git history showing at least one branch created, committed to, and merged.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 180: Phase 6 full-stack capstone"],
+      "resources": [
+        { "title": "Git Branching Basics", "type": "docs", "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell" }
+      ],
+      "completionCriteria": [
+        "A capstone-hardening plan has been written",
+        "At least one feature branch was created, committed to, and merged",
+        "main was never committed to directly during the exercise"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand why branches protect the main codebase?",
+        "Is my capstone plan realistic for the next 30 days?",
+        "Could I create and merge a branch without looking up the commands?"
+      ]
+    },
+    {
+      "dayNumber": 182,
+      "dayType": "learning",
+      "topic": "Pull Requests and Code Review",
+      "subtopic": "Proposing changes and reviewing code like a team would",
+      "objectives": [
+        "Open a pull request on GitHub for a branch",
+        "Understand what a code reviewer looks for",
+        "Leave and respond to review comments"
+      ],
+      "concepts": [
+        "A pull request as a proposal to merge one branch into another",
+        "What good review comments look like (specific, kind, actionable)",
+        "Approving, requesting changes, and merging a pull request"
+      ],
+      "tasks": [
+        "Push a feature branch to GitHub and open a pull request against main",
+        "Write a clear pull request description: what changed and why",
+        "Review your own pull request as if you were a teammate: list 3 things you'd comment on",
+        "Make at least one improvement based on your own review, push it, and watch the PR update",
+        "Merge the pull request on GitHub once you're satisfied"
+      ],
+      "exercises": [
+        "Write a short code review checklist (5 items) you can reuse for future pull requests"
+      ],
+      "assignmentTitle": "First Pull Request",
+      "assignmentDescription": "Open a real pull request for a small change to your capstone project, self-review it honestly, make at least one improvement, and merge it.",
+      "deliverable": "A merged pull request on GitHub with a clear description and visible review comments.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 181: Git branching"],
+      "resources": [
+        { "title": "GitHub Docs: About pull requests", "type": "docs", "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" }
+      ],
+      "completionCriteria": [
+        "A real pull request was opened with a clear description",
+        "At least one self-review comment led to a real improvement",
+        "The pull request was merged"
+      ],
+      "selfAssessmentQuestions": [
+        "Would my pull request description help a teammate understand the change quickly?",
+        "Is my code review checklist something I'd actually use again?",
+        "What's one habit I want to build around writing pull requests?"
+      ]
+    },
+    {
+      "dayNumber": 183,
+      "dayType": "learning",
+      "topic": "Clean Code Principles",
+      "subtopic": "Naming, small functions, and reducing complexity",
+      "objectives": [
+        "Apply naming conventions that make code self-explanatory",
+        "Break large functions into smaller, single-purpose ones",
+        "Recognize and reduce unnecessary complexity"
+      ],
+      "concepts": [
+        "Descriptive naming over comments explaining bad names",
+        "Single Responsibility at the function level",
+        "Reducing nested conditionals and deep indentation",
+        "Code as communication, not just instructions for a computer"
+      ],
+      "tasks": [
+        "Pick one messy file from your capstone project and list 5 specific readability problems in it",
+        "Rename at least 5 poorly-named variables or functions to be self-explanatory",
+        "Break one large function into 2-3 smaller, well-named functions",
+        "Reduce one deeply nested conditional using early returns",
+        "Re-read the file and confirm it still works correctly after cleanup"
+      ],
+      "exercises": [
+        "Find one comment in your code that only exists because the code itself is unclear, and rewrite the code so the comment is no longer needed"
+      ],
+      "assignmentTitle": "Clean Code Pass",
+      "assignmentDescription": "Clean up one real file from your capstone project: better names, smaller functions, reduced nesting, with before/after notes explaining each change.",
+      "deliverable": "A cleaned-up file plus a short before/after summary of the changes made.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 180: Phase 6 full-stack capstone"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 5 names were improved",
+        "At least one large function was split into smaller ones",
+        "The code still works correctly after cleanup"
+      ],
+      "selfAssessmentQuestions": [
+        "Is my code now something a stranger could understand without me explaining it?",
+        "Which clean code habit do I most need to build going forward?",
+        "Did cleaning up reveal any actual bugs I hadn't noticed?"
+      ]
+    },
+    {
+      "dayNumber": 184,
+      "dayType": "practice",
+      "topic": "Refactoring Practice",
+      "subtopic": "Improving code structure without changing its behavior",
+      "objectives": [
+        "Practice refactoring: changing code structure while keeping behavior identical",
+        "Recognize duplicated logic and extract it into shared functions",
+        "Verify behavior is unchanged after refactoring"
+      ],
+      "concepts": [
+        "Refactoring vs rewriting: same behavior, better structure",
+        "DRY (Don't Repeat Yourself) applied to real code",
+        "Manually verifying behavior before and after a refactor"
+      ],
+      "tasks": [
+        "Find 2 places in your capstone project with duplicated or very similar logic",
+        "Extract the duplicated logic into a single shared function used in both places",
+        "Manually test both call sites before and after to confirm identical behavior",
+        "Refactor one more spot of your choosing, documenting the before/after behavior check",
+        "Commit each refactor as its own small, clearly-described commit"
+      ],
+      "exercises": [
+        "Write a short note on how you'd know if a refactor accidentally changed behavior, without having automated tests yet (tests arrive later this week)"
+      ],
+      "assignmentTitle": "Refactoring Practice Set",
+      "assignmentDescription": "Refactor at least 2 real pieces of duplicated logic in your capstone project into shared functions, with clear before/after behavior checks and separate commits.",
+      "deliverable": "At least 2 refactoring commits with descriptions, plus your behavior-verification notes.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 183: Clean code principles"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 2 real refactors were completed",
+        "Behavior was verified unchanged before and after each refactor",
+        "Each refactor is its own clearly-described commit"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I actually verify behavior, or just assume it was unchanged?",
+        "Is my capstone project's code noticeably cleaner than it was 3 days ago?",
+        "What's the next biggest refactoring opportunity I see?"
+      ]
+    },
+    {
+      "dayNumber": 185,
+      "dayType": "learning",
+      "topic": "SOLID Principles (A Gentle Introduction)",
+      "subtopic": "Single Responsibility and Dependency Inversion, in plain language",
+      "objectives": [
+        "Explain Single Responsibility in your own words with a real example",
+        "Explain Dependency Inversion in your own words with a real example",
+        "Spot a violation of either principle in your own code"
+      ],
+      "concepts": [
+        "Single Responsibility: a function or module should do one thing well",
+        "Dependency Inversion (simplified): depending on a general shape of something rather than one specific implementation",
+        "SOLID as guidelines, not strict laws — used when they genuinely help"
+      ],
+      "tasks": [
+        "Find one function in your capstone that does too many unrelated things, and split it to follow Single Responsibility",
+        "Find one place where your code is tightly locked to one specific implementation (e.g. one specific database call mixed directly into UI logic) and loosen that coupling",
+        "Write 2 real examples (not textbook examples) of Single Responsibility and Dependency Inversion from your own project",
+        "Discuss in a comment why over-applying SOLID everywhere can also cause unnecessary complexity"
+      ],
+      "exercises": [
+        "Review one of your Phase 5 backend functions and identify whether it follows Single Responsibility"
+      ],
+      "assignmentTitle": "SOLID in Practice",
+      "assignmentDescription": "Apply Single Responsibility and Dependency Inversion to 2 real spots in your capstone project, with before/after code and a short explanation of each change.",
+      "deliverable": "2 real SOLID-principle improvements with before/after code and explanations.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 184: Refactoring practice"],
+      "resources": [],
+      "completionCriteria": [
+        "Both principles are demonstrated with real project code, not toy examples",
+        "Each change includes a clear before/after explanation",
+        "The note on over-applying SOLID shows genuine understanding, not just repetition"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain Single Responsibility to someone without using the textbook definition?",
+        "Did applying Dependency Inversion actually make my code easier to change?",
+        "Where might I be tempted to over-engineer with these principles?"
+      ]
+    },
+    {
+      "dayNumber": 186,
+      "dayType": "learning",
+      "topic": "Common Design Patterns",
+      "subtopic": "Factory and Observer patterns, used practically",
+      "objectives": [
+        "Recognize the Factory pattern and when it's useful",
+        "Recognize the Observer (pub/sub) pattern and when it's useful",
+        "Avoid using a pattern just because it sounds impressive"
+      ],
+      "concepts": [
+        "The Factory pattern: a function that creates and configures objects for you",
+        "The Observer/pub-sub pattern: something changes, and interested parties get notified",
+        "Patterns as named solutions to recurring problems, not rules to force everywhere"
+      ],
+      "tasks": [
+        "Write a small factory function that creates a configured object (e.g. a notification object with different types)",
+        "Write a small pub/sub example: a publisher function and 2 subscriber functions that react to an event",
+        "Look through your capstone project for a spot where a factory function would simplify repeated object-creation code",
+        "Apply the factory pattern there if it's a genuine fit (skip it if it isn't — explain why in a comment if you skip it)",
+        "Write 2 sentences on when you would NOT reach for a design pattern"
+      ],
+      "exercises": [
+        "Extend your pub/sub example with a third subscriber and an unsubscribe function"
+      ],
+      "assignmentTitle": "Design Patterns in Practice",
+      "assignmentDescription": "Write day186.js with a working factory function example and a working pub/sub example, plus a note on whether either pattern genuinely fits your capstone project.",
+      "deliverable": "A day186.js file with both pattern examples working, plus your applicability note.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 185: SOLID principles"],
+      "resources": [],
+      "completionCriteria": [
+        "The factory example correctly creates configured objects",
+        "The pub/sub example correctly notifies all subscribers",
+        "The applicability note is honest, not forced"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain the Observer pattern using a non-coding real-world analogy?",
+        "Did I force a pattern into my capstone where a simpler solution would do?",
+        "Which pattern do I expect to use again soon, and why?"
+      ]
+    },
+    {
+      "dayNumber": 187,
+      "dayType": "review",
+      "topic": "Software Architecture Basics and Week 1 Review",
+      "subtopic": "Seeing your project's structure as a whole",
+      "objectives": [
+        "Describe your capstone project's architecture at a high level",
+        "Review Week 1's Git workflow and clean code skills",
+        "Identify one structural weakness to address before testing begins"
+      ],
+      "concepts": [
+        "Software architecture: how the major pieces of a system fit together",
+        "Layers: UI, business logic, data access, as applied to your capstone",
+        "Architecture diagrams as communication tools, not just decoration"
+      ],
+      "tasks": [
+        "Draw (in a tool or ASCII in a comment) a simple diagram of your capstone's architecture: UI, API routes, database",
+        "Identify one place where layers are blurred (e.g. database queries mixed directly into UI code) and note a plan to fix it",
+        "Re-solve one Day 183-186 exercise from memory as a quick retention check",
+        "Open and merge one more real pull request for this week's cleanup work",
+        "Write a short Week 1 (Phase 7) reflection: what's cleaner now, what still needs work before testing starts"
+      ],
+      "exercises": [
+        "List the 3 riskiest untested parts of your capstone project, to prioritize in next week's testing work"
+      ],
+      "assignmentTitle": "Week 1 Architecture Review",
+      "assignmentDescription": "Produce a simple architecture diagram of your capstone, a plan to fix one blurred layer, and a Week 1 reflection covering your Git workflow and clean code progress.",
+      "deliverable": "An architecture diagram, a layer-fix plan, and a written Week 1 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 186: Design patterns"],
+      "resources": [],
+      "completionCriteria": [
+        "A real architecture diagram of the capstone project exists",
+        "A specific layering weakness and fix plan is identified",
+        "A genuine Week 1 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain my project's architecture to a new teammate in 2 minutes?",
+        "Am I more comfortable with branches and pull requests than I was on Day 181?",
+        "What's the riskiest part of my project that still has zero tests?"
+      ]
+    },
+    {
+      "dayNumber": 188,
+      "dayType": "learning",
+      "topic": "Unit Testing Fundamentals",
+      "subtopic": "Testing one small piece of logic in isolation",
+      "objectives": [
+        "Explain what a unit test is and why it's valuable",
+        "Write unit tests using a JavaScript/TypeScript test runner",
+        "Follow the arrange-act-assert pattern"
+      ],
+      "concepts": [
+        "A unit test checks one small piece of logic in isolation",
+        "The arrange-act-assert (or given-when-then) structure",
+        "Test runners and assertions (describe/it/expect style)",
+        "Why fast, isolated tests encourage writing more of them"
+      ],
+      "tasks": [
+        "Set up a test runner for your capstone project",
+        "Write your first unit test for a simple, pure function (one with no side effects)",
+        "Write 4 more unit tests covering normal cases and edge cases for that function",
+        "Deliberately break the function and confirm the test fails, then fix it and confirm it passes again",
+        "Run your full test suite from the command line"
+      ],
+      "exercises": [
+        "Write unit tests for a second pure function from your capstone, aiming for at least one edge case test"
+      ],
+      "assignmentTitle": "First Unit Tests",
+      "assignmentDescription": "Set up a test runner and write at least 8 unit tests across 2 pure functions from your capstone project, including edge cases, all passing.",
+      "deliverable": "A working test suite with 8+ passing unit tests, plus a screenshot of a test failing and then passing again.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 187: Software architecture review"],
+      "resources": [
+        { "title": "MDN: Testing JavaScript", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing" }
+      ],
+      "completionCriteria": [
+        "A test runner is correctly configured for the project",
+        "At least 8 unit tests exist and pass",
+        "At least one edge case is covered per function"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain arrange-act-assert without looking it up?",
+        "Did writing tests reveal anything I hadn't considered about my function's behavior?",
+        "Which untested function am I most nervous about, and why?"
+      ]
+    },
+    {
+      "dayNumber": 189,
+      "dayType": "practice",
+      "topic": "Writing Unit Tests Practice",
+      "subtopic": "Testing trickier logic: validation and error cases",
+      "objectives": [
+        "Write unit tests for functions that validate input and throw errors",
+        "Test that a function throws the right error under the right conditions",
+        "Build a habit of testing failure paths, not just success paths"
+      ],
+      "concepts": [
+        "Testing that a function throws (not just that it returns a value)",
+        "Covering both the happy path and failure paths",
+        "Readable test names that describe behavior, not implementation"
+      ],
+      "tasks": [
+        "Pick 2 validation functions from your capstone (e.g. input validators from Phase 5) and write tests for their happy paths",
+        "Write tests confirming each validator throws/rejects correctly on bad input",
+        "Rename any unclear test names to describe the behavior being tested",
+        "Check your test coverage report (if your test runner supports it) and note any big gaps",
+        "Add at least 2 more tests targeting the biggest gap you found"
+      ],
+      "exercises": [
+        "Write a table-driven style test (one test, multiple input/output pairs looped) for a function with many similar cases"
+      ],
+      "assignmentTitle": "Validation Testing Practice",
+      "assignmentDescription": "Write day189 tests covering both happy-path and failure-path behavior for at least 2 validation functions, with clearly descriptive test names.",
+      "deliverable": "A test file with happy-path and failure-path coverage for 2+ validators, all passing.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 188: Unit testing fundamentals"],
+      "resources": [],
+      "completionCriteria": [
+        "Both happy-path and failure-path behavior are tested",
+        "Test names clearly describe what is being verified",
+        "A coverage gap was identified and addressed"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I testing failure paths as thoroughly as success paths now?",
+        "Could someone understand what broke just by reading a failing test's name?",
+        "What's my biggest remaining testing blind spot?"
+      ]
+    },
+    {
+      "dayNumber": 190,
+      "dayType": "learning",
+      "topic": "Integration Testing",
+      "subtopic": "Testing how pieces work together",
+      "objectives": [
+        "Explain the difference between a unit test and an integration test",
+        "Write a test that exercises an API route together with real (or test) data",
+        "Understand the testing pyramid at a practical level"
+      ],
+      "concepts": [
+        "Integration tests check that multiple pieces work correctly together",
+        "The testing pyramid: many unit tests, fewer integration tests, fewer still end-to-end tests",
+        "Using a test database or test data to avoid polluting real data"
+      ],
+      "tasks": [
+        "Pick one API route from your capstone (e.g. a create or update endpoint) to integration test",
+        "Set up a safe way to run this test without corrupting your real data (a test record, or cleanup after the test)",
+        "Write an integration test that calls the route and checks the real response and resulting data",
+        "Write a second integration test for a failure case (e.g. invalid input to that same route)",
+        "Explain in a comment why this test is an integration test, not a unit test"
+      ],
+      "exercises": [
+        "Write one more integration test for a different route, focusing on an authorization check (does it correctly reject an unauthorized request?)"
+      ],
+      "assignmentTitle": "First Integration Tests",
+      "assignmentDescription": "Write 3 integration tests against real API routes in your capstone: one happy path, one failure case, and one authorization check, all run safely without corrupting real data.",
+      "deliverable": "3 passing integration tests plus a note on how test data is kept safe.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 189: Validation testing practice"],
+      "resources": [],
+      "completionCriteria": [
+        "All 3 integration tests pass and test real route behavior",
+        "Test data does not corrupt real application data",
+        "The authorization check test correctly verifies rejection of unauthorized requests"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain to someone why this is an integration test and not a unit test?",
+        "Do I trust that my API routes actually work now, more than I did yesterday?",
+        "What's the riskiest route that still isn't integration tested?"
+      ]
+    },
+    {
+      "dayNumber": 191,
+      "dayType": "learning",
+      "topic": "End-to-End Testing Concepts",
+      "subtopic": "Testing your app the way a real user would",
+      "objectives": [
+        "Explain what end-to-end (E2E) testing is and when it's worth the cost",
+        "Identify the most important user flows in your capstone to test end-to-end",
+        "Understand the tradeoffs of E2E tests (realistic, but slower and more brittle)"
+      ],
+      "concepts": [
+        "End-to-end tests drive a real browser through a real user flow",
+        "Why E2E tests are slower and more fragile than unit tests, so you use fewer of them",
+        "Picking 'critical path' flows worth E2E coverage (e.g. sign up, log in, create an item)"
+      ],
+      "tasks": [
+        "List every major user flow in your capstone project (sign up, log in, create/edit/delete an item, etc.)",
+        "Mark the 3 most critical flows — the ones that would be worst if they silently broke",
+        "Write out, in plain English, the exact steps of your #1 critical flow as if instructing a new tester",
+        "Research (via the Playwright docs) how Playwright represents these kinds of steps in code, without writing a full test yet",
+        "Write a short note on why you would NOT end-to-end test every single page of your app"
+      ],
+      "exercises": [
+        "Draft the same plain-English steps for your #2 critical flow"
+      ],
+      "assignmentTitle": "Critical Flow Mapping",
+      "assignmentDescription": "Identify and document your capstone's 3 most critical user flows in clear, step-by-step plain English, ready to become Playwright tests tomorrow.",
+      "deliverable": "A written list of 3 critical flows with detailed step-by-step descriptions.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 190: Integration testing"],
+      "resources": [
+        { "title": "Playwright: Writing tests", "type": "docs", "url": "https://playwright.dev/docs/writing-tests" }
+      ],
+      "completionCriteria": [
+        "At least 3 critical flows are identified and justified",
+        "Each flow's steps are clear enough for someone else to follow",
+        "The note on E2E tradeoffs shows real understanding, not just repetition"
+      ],
+      "selfAssessmentQuestions": [
+        "Did picking 'critical' flows force me to think about what actually matters most in my app?",
+        "Could a teammate follow my step-by-step flow description without me explaining it?",
+        "Am I ready to turn these into real Playwright tests tomorrow?"
+      ]
+    },
+    {
+      "dayNumber": 192,
+      "dayType": "learning",
+      "topic": "Playwright Fundamentals",
+      "subtopic": "Installing Playwright and writing your first real E2E test",
+      "objectives": [
+        "Install and configure Playwright in your project",
+        "Write a Playwright test that navigates pages and interacts with elements",
+        "Run Playwright tests and read their output, including a trace or screenshot on failure"
+      ],
+      "concepts": [
+        "Playwright's page object: navigating, clicking, filling forms",
+        "Locators: finding elements the resilient way (role/text) rather than fragile selectors",
+        "Playwright's test runner, assertions, and failure artifacts (screenshots/traces)"
+      ],
+      "tasks": [
+        "Install Playwright in your capstone project and run its setup wizard",
+        "Write a first Playwright test that opens your homepage and checks for an expected piece of text",
+        "Write a second Playwright test for your #1 critical flow from Day 191 (e.g. sign up or log in)",
+        "Deliberately break a locator, run the test, and look at the failure screenshot/trace",
+        "Fix the locator and confirm the test passes again"
+      ],
+      "exercises": [
+        "Write a Playwright test for your #2 critical flow from Day 191"
+      ],
+      "assignmentTitle": "First Playwright Tests",
+      "assignmentDescription": "Set up Playwright and write 2 passing end-to-end tests covering your top 2 critical user flows, including evidence you reviewed a failure trace/screenshot at least once.",
+      "deliverable": "2 passing Playwright tests plus a screenshot of a failure trace you debugged.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 191: Critical flow mapping"],
+      "resources": [
+        { "title": "Playwright: Getting started", "type": "docs", "url": "https://playwright.dev/docs/intro" }
+      ],
+      "completionCriteria": [
+        "Playwright is correctly installed and configured",
+        "2 end-to-end tests pass, covering real critical flows",
+        "A failure trace/screenshot was reviewed and used to fix a real issue"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand why role/text locators are more resilient than CSS selectors?",
+        "Did the failure trace actually help me find the problem faster?",
+        "Which critical flow am I most confident is now protected by a real test?"
+      ]
+    },
+    {
+      "dayNumber": 193,
+      "dayType": "practice",
+      "topic": "Writing More Playwright Tests",
+      "subtopic": "Covering your third critical flow and handling test data",
+      "objectives": [
+        "Write a Playwright test for your third critical flow",
+        "Handle test data cleanly so E2E tests don't pollute real data or depend on leftover state",
+        "Make tests independent so they can run in any order"
+      ],
+      "concepts": [
+        "Test isolation: each test should set up and clean up its own data",
+        "Avoiding tests that depend on a previous test having run first",
+        "Using unique test data (e.g. timestamped emails) to avoid collisions"
+      ],
+      "tasks": [
+        "Write a Playwright test for your #3 critical flow from Day 191",
+        "Review your 3 Playwright tests: do any depend on a specific order or leftover data from another test?",
+        "Fix any test-isolation problems you find (e.g. generate unique test data per test)",
+        "Run your full Playwright suite twice in a row and confirm it's stable both times",
+        "Add a cleanup step if any test leaves behind data it shouldn't"
+      ],
+      "exercises": [
+        "Run your 3 Playwright tests in a different order (if your runner allows it) and confirm they still all pass"
+      ],
+      "assignmentTitle": "Test Isolation Practice",
+      "assignmentDescription": "Complete your 3rd Playwright test, then review and fix all 3 tests for proper isolation so the full suite passes reliably twice in a row.",
+      "deliverable": "3 stable, isolated Playwright tests that pass consistently across repeated runs.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 192: Playwright fundamentals"],
+      "resources": [],
+      "completionCriteria": [
+        "All 3 critical flows have passing Playwright tests",
+        "Tests do not depend on each other's order or leftover state",
+        "The full suite passes twice in a row without flakiness"
+      ],
+      "selfAssessmentQuestions": [
+        "Would my tests still pass if run in a completely random order?",
+        "Am I confident these 3 flows would catch a real regression?",
+        "What's the next flow I'd test if I had more time this week?"
+      ]
+    },
+    {
+      "dayNumber": 194,
+      "dayType": "review",
+      "topic": "Test Design, Test Fixtures, and Week 2 Review",
+      "subtopic": "Organizing your growing test suite",
+      "objectives": [
+        "Organize tests using shared setup (fixtures) to reduce duplication",
+        "Review the full testing stack built this week: unit, integration, and E2E",
+        "Reflect honestly on test coverage gaps before moving to CI/CD"
+      ],
+      "concepts": [
+        "Test fixtures: reusable setup/teardown logic shared across tests",
+        "Balancing coverage with maintenance cost — not every line needs a test",
+        "Reviewing your testing pyramid shape: do you have the right ratio of unit/integration/E2E tests?"
+      ],
+      "tasks": [
+        "Identify repeated setup code across your unit, integration, or Playwright tests and extract it into a shared fixture",
+        "Run your entire test suite (unit + integration + E2E) and confirm everything passes together",
+        "Count your tests by type and sketch your current testing pyramid shape",
+        "Identify the single biggest remaining coverage gap and decide if it's worth addressing this week or later",
+        "Write a Week 2 (Phase 7) reflection: how confident do you feel in your capstone's correctness now?"
+      ],
+      "exercises": [
+        "Re-run your full suite one more time after the fixture refactor to confirm nothing broke"
+      ],
+      "assignmentTitle": "Week 2 Testing Review",
+      "assignmentDescription": "Extract at least one shared test fixture, confirm your full test suite passes together, and write a Week 2 reflection on your testing confidence and remaining gaps.",
+      "deliverable": "A shared fixture refactor, a passing full test suite, and a written Week 2 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 193: Test isolation practice"],
+      "resources": [],
+      "completionCriteria": [
+        "At least one real fixture was extracted and used",
+        "The full test suite (unit + integration + E2E) passes together",
+        "A genuine Week 2 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I trust my capstone project more now than before this week?",
+        "Is my testing pyramid shape reasonable, or too top-heavy/bottom-heavy?",
+        "What would I test next if I had one more day?"
+      ]
+    },
+    {
+      "dayNumber": 195,
+      "dayType": "learning",
+      "topic": "Production-Level Debugging",
+      "subtopic": "Debugging issues you can't reproduce locally",
+      "objectives": [
+        "Understand why production bugs are harder than local bugs",
+        "Use structured logging to capture useful debugging information",
+        "Form a hypothesis-driven approach to debugging unfamiliar failures"
+      ],
+      "concepts": [
+        "Why 'it works on my machine' isn't good enough",
+        "Structured logs (with context) vs plain console.log",
+        "Hypothesis-driven debugging: guess, check, narrow down, repeat"
+      ],
+      "tasks": [
+        "Add structured logging (with context like user id, route, and timestamp) to 2 key places in your capstone's backend",
+        "Deliberately trigger a realistic failure (e.g. bad input) and review what your logs captured",
+        "Improve the log messages so a future you, reading them at 2am, could actually diagnose the issue",
+        "Write a short 'production debugging checklist' for yourself (e.g. check logs, check recent deploys, reproduce locally, check external services)",
+        "Practice the checklist on one real or simulated issue"
+      ],
+      "exercises": [
+        "Add a log statement that would have helped you debug a real bug you hit earlier in this course"
+      ],
+      "assignmentTitle": "Structured Logging Practice",
+      "assignmentDescription": "Add structured, context-rich logging to at least 2 key backend operations in your capstone, and write a personal production-debugging checklist.",
+      "deliverable": "Structured logging added to the codebase plus a written debugging checklist.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 194: Week 2 testing review"],
+      "resources": [],
+      "completionCriteria": [
+        "Structured logs include useful context, not just a bare message",
+        "The debugging checklist is specific and genuinely reusable",
+        "The checklist was tested against at least one real or simulated issue"
+      ],
+      "selfAssessmentQuestions": [
+        "Would my current logs actually help me debug a real production issue?",
+        "What's the difference between my debugging process now versus on Day 24 (back in Phase 1)?",
+        "What's the first production tool I wish I had access to right now?"
+      ]
+    },
+    {
+      "dayNumber": 196,
+      "dayType": "learning",
+      "topic": "CI/CD Concepts",
+      "subtopic": "Automating tests and deployment on every change",
+      "objectives": [
+        "Explain what continuous integration (CI) and continuous deployment (CD) mean",
+        "Understand why running tests automatically on every push catches problems earlier",
+        "Picture what a CI/CD pipeline looks like for your capstone project"
+      ],
+      "concepts": [
+        "Continuous Integration: automatically building/testing every change",
+        "Continuous Deployment: automatically shipping changes that pass CI",
+        "Pipeline stages: install, lint, test, build, deploy",
+        "Why CI catches 'works on my machine' problems"
+      ],
+      "tasks": [
+        "Sketch (in a comment or diagram) the pipeline stages your capstone project should have: install, lint, test, build, deploy",
+        "List what should block a deploy (e.g. failing tests, failing lint) versus what's just a warning",
+        "Research GitHub Actions as the tool you'll use tomorrow to build this pipeline",
+        "Write out, in plain English, what you want your first GitHub Actions workflow to do",
+        "Identify any secrets (API keys, database URLs) your pipeline will need, and how they should be stored safely (never hardcoded)"
+      ],
+      "exercises": [
+        "Compare your planned pipeline to how your Day 181-194 work would have been different if CI had existed from day one"
+      ],
+      "assignmentTitle": "CI/CD Pipeline Plan",
+      "assignmentDescription": "Write a clear plan for your capstone's CI/CD pipeline: stages, what blocks a deploy, and how secrets will be handled safely, ready to implement tomorrow.",
+      "deliverable": "A written CI/CD pipeline plan with stages and a secrets-handling approach.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 195: Production-level debugging"],
+      "resources": [],
+      "completionCriteria": [
+        "The pipeline plan includes install, lint, test, build, and deploy stages",
+        "It's clear what should block a deploy versus just warn",
+        "Secrets handling is addressed, not hardcoded values"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand why 'tests pass locally' isn't the same guarantee as CI passing?",
+        "Is my pipeline plan realistic for a solo project, not over-engineered?",
+        "What secret values does my project actually depend on?"
+      ]
+    },
+    {
+      "dayNumber": 197,
+      "dayType": "learning",
+      "topic": "GitHub Actions Fundamentals",
+      "subtopic": "Building your first automated workflow",
+      "objectives": [
+        "Write a GitHub Actions workflow file",
+        "Automatically run lint and tests on every push and pull request",
+        "Read workflow run results and logs on GitHub"
+      ],
+      "concepts": [
+        "Workflow YAML files: triggers, jobs, and steps",
+        "Running on push and on pull_request",
+        "Using GitHub-hosted runners and caching dependencies for speed"
+      ],
+      "tasks": [
+        "Create a .github/workflows file that installs dependencies and runs your linter on every push",
+        "Extend the workflow to also run your unit and integration tests",
+        "Push a change that intentionally fails lint or a test and watch the workflow fail on GitHub",
+        "Fix the issue, push again, and watch the workflow pass",
+        "Add dependency caching to speed up the workflow"
+      ],
+      "exercises": [
+        "Add a workflow status badge to your project's README"
+      ],
+      "assignmentTitle": "First GitHub Actions Workflow",
+      "assignmentDescription": "Build a GitHub Actions workflow that lints and tests your capstone on every push, demonstrated by one real failing run and one real passing run.",
+      "deliverable": "A working GitHub Actions workflow file, plus screenshots of one failing and one passing run.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 196: CI/CD pipeline plan"],
+      "resources": [
+        { "title": "GitHub Actions documentation", "type": "docs", "url": "https://docs.github.com/en/actions" }
+      ],
+      "completionCriteria": [
+        "The workflow correctly runs lint and tests on every push",
+        "A real failing run and a real passing run both exist in the project's history",
+        "Dependency caching is configured"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I trust that a broken push would now be caught automatically?",
+        "How much faster did caching make my workflow runs?",
+        "What's the next check I'd want to add to this pipeline?"
+      ]
+    },
+    {
+      "dayNumber": 198,
+      "dayType": "learning",
+      "topic": "Docker and Containers Fundamentals",
+      "subtopic": "Packaging your app to run the same way everywhere",
+      "objectives": [
+        "Explain what a container is and why it solves 'works on my machine'",
+        "Understand images vs containers",
+        "Run a simple containerized application locally"
+      ],
+      "concepts": [
+        "A container: a lightweight, isolated environment with everything an app needs to run",
+        "An image (a blueprint) vs a container (a running instance of that blueprint)",
+        "Why Docker keeps environments consistent across machines and deployments"
+      ],
+      "tasks": [
+        "Make sure Docker Desktop is installed and running",
+        "Pull and run a simple pre-built image (e.g. a basic web server image) and access it in your browser",
+        "Explore basic Docker commands: docker ps, docker images, docker stop",
+        "Read about what goes into a Dockerfile without writing one yet",
+        "Write 3 sentences in your own words explaining why 'it works in the container' is a stronger guarantee than 'it works on my machine'"
+      ],
+      "exercises": [
+        "Run 2 containers from the same image at once on different ports, and confirm they're independent"
+      ],
+      "assignmentTitle": "Docker Fundamentals Practice",
+      "assignmentDescription": "Install Docker, run a pre-built container, explore basic Docker commands, and write a short explanation of why containers solve environment inconsistency.",
+      "deliverable": "Evidence of a running container (screenshot) plus your written explanation.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 197: GitHub Actions"],
+      "resources": [
+        { "title": "Docker docs: Get started", "type": "docs", "url": "https://docs.docker.com/get-started/" }
+      ],
+      "completionCriteria": [
+        "A pre-built container was successfully run and accessed",
+        "Basic Docker commands were used correctly",
+        "The explanation of containers shows genuine understanding"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between an image and a container to someone new?",
+        "Did running 2 containers at once help me understand isolation better?",
+        "Am I ready to write my own Dockerfile tomorrow?"
+      ]
+    },
+    {
+      "dayNumber": 199,
+      "dayType": "practice",
+      "topic": "Writing a Dockerfile",
+      "subtopic": "Containerizing your own application",
+      "objectives": [
+        "Write a Dockerfile for a Node.js/Next.js application",
+        "Build an image from your Dockerfile",
+        "Run your capstone application inside a container"
+      ],
+      "concepts": [
+        "Dockerfile instructions: FROM, WORKDIR, COPY, RUN, CMD",
+        "Keeping images small (choosing a slim base image, minimizing layers)",
+        "Passing environment variables into a running container"
+      ],
+      "tasks": [
+        "Write a Dockerfile for your capstone project based on a Node.js base image",
+        "Build the image with docker build and fix any errors that come up",
+        "Run your capstone inside a container, passing in environment variables it needs",
+        "Confirm your app works correctly from inside the container (not just that it starts)",
+        "Write a short note on what you'd do to make the image smaller or faster to build"
+      ],
+      "exercises": [
+        "Add a .dockerignore file to avoid copying node_modules and other unnecessary files into the image"
+      ],
+      "assignmentTitle": "Containerize Your Capstone",
+      "assignmentDescription": "Write a working Dockerfile for your capstone project, build it, and demonstrate the app running correctly from inside a container with real environment variables.",
+      "deliverable": "A working Dockerfile, a successful build, and a running, functioning containerized app.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 198: Docker fundamentals"],
+      "resources": [
+        { "title": "Docker docs: Dockerfile reference", "type": "docs", "url": "https://docs.docker.com/reference/dockerfile/" }
+      ],
+      "completionCriteria": [
+        "The Dockerfile builds successfully",
+        "The app runs correctly inside the container, not just starts",
+        "Environment variables are passed in correctly, not hardcoded into the image"
+      ],
+      "selfAssessmentQuestions": [
+        "Did containerizing my app reveal any hidden assumptions about my local environment?",
+        "Is my image reasonably small, or bloated with unnecessary files?",
+        "Could I explain my Dockerfile line by line to someone else?"
+      ]
+    },
+    {
+      "dayNumber": 200,
+      "dayType": "project",
+      "topic": "Project: Set Up CI Pipeline for the Capstone",
+      "subtopic": "Combining testing and Docker into one automated pipeline",
+      "objectives": [
+        "Extend your GitHub Actions workflow to build your Docker image",
+        "Fail the pipeline if tests fail, the build fails, or the image fails to build",
+        "Produce one pipeline that fully verifies your capstone on every push"
+      ],
+      "concepts": [
+        "A single pipeline combining lint, test, and Docker build stages",
+        "Fast-failing: stopping early on the first failed stage to save time",
+        "CI as a safety net you trust enough to rely on"
+      ],
+      "tasks": [
+        "Extend your GitHub Actions workflow to add a Docker build step after tests pass",
+        "Configure the workflow to fail fast if any earlier stage fails",
+        "Push a change that breaks a test and confirm the Docker build step never even runs",
+        "Fix the issue and confirm the full pipeline (lint, test, build) passes end to end",
+        "Document the full pipeline in your project's README"
+      ],
+      "exercises": [
+        "Time how long your full pipeline takes and note one idea to speed it up if it's slow"
+      ],
+      "assignmentTitle": "Full CI Pipeline",
+      "assignmentDescription": "Extend your GitHub Actions workflow into a full pipeline (lint, test, Docker build) that fails fast on any broken stage, documented in your README.",
+      "deliverable": "A working, documented CI pipeline with evidence of both a failed run and a full passing run.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 199: Dockerfile", "Day 197: GitHub Actions"],
+      "resources": [],
+      "completionCriteria": [
+        "The pipeline runs lint, tests, and a Docker build in sequence",
+        "A broken stage correctly prevents later stages from running",
+        "The pipeline is documented in the README"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I trust this pipeline enough to let it gate my deploys?",
+        "Is there a stage I should add that I haven't yet (e.g. security scanning)?",
+        "How much manual checking has this pipeline now replaced?"
+      ]
+    },
+    {
+      "dayNumber": 201,
+      "dayType": "review",
+      "topic": "Project: Containerize and Review Week 3",
+      "subtopic": "Polishing the Docker setup and reviewing CI/CD progress",
+      "objectives": [
+        "Polish the Docker and CI setup built this week",
+        "Review Week 3's debugging, CI/CD, and Docker skills",
+        "Prepare to move into deployment next week"
+      ],
+      "concepts": [
+        "Final polish: removing unused files, tightening the Dockerfile, cleaning up the workflow file",
+        "Honest review of pipeline reliability before relying on it for deployment"
+      ],
+      "tasks": [
+        "Review your Dockerfile and workflow file for anything unused or unclear, and clean it up",
+        "Run your full pipeline 3 times in a row and confirm it's consistently reliable",
+        "Push your cleaned-up Dockerfile and workflow with a clear commit message",
+        "Re-solve one Day 195-200 concept from memory (e.g. explain CI stages out loud or in writing) to check retention",
+        "Write a Week 3 (Phase 7) reflection: how ready do you feel to deploy next week?"
+      ],
+      "exercises": [
+        "List any remaining manual steps you'd still need to do before a real deploy, to plan next week"
+      ],
+      "assignmentTitle": "Week 3 Wrap-Up",
+      "assignmentDescription": "Clean up and verify your Docker and CI setup for reliability, then write a Week 3 reflection on your readiness to deploy.",
+      "deliverable": "A cleaned-up, reliably passing pipeline plus a written Week 3 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 200: Full CI pipeline"],
+      "resources": [],
+      "completionCriteria": [
+        "The pipeline passes reliably across 3 consecutive runs",
+        "The Dockerfile and workflow files are clean and documented",
+        "A genuine Week 3 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I confident my pipeline would catch a real mistake before it reached production?",
+        "What's the one remaining manual step I'm most worried about forgetting?",
+        "Do I feel ready to deploy next week?"
+      ]
+    },
+    {
+      "dayNumber": 202,
+      "dayType": "project",
+      "topic": "Project: Expand the Unit Test Suite",
+      "subtopic": "Raising real coverage on the capstone's core logic",
+      "objectives": [
+        "Expand unit test coverage across the capstone's most important business logic",
+        "Prioritize tests by risk, not by what's easiest to test",
+        "Wire the full unit test suite into the CI pipeline (if not already)"
+      ],
+      "concepts": [
+        "Risk-based test prioritization: test what would hurt most if it broke",
+        "Diminishing returns: 100% coverage isn't always the right goal"
+      ],
+      "tasks": [
+        "List your capstone's core business logic functions that still lack tests",
+        "Rank them by risk (impact if broken) and testability",
+        "Write unit tests for the top 5 highest-risk untested functions",
+        "Confirm your CI pipeline runs this expanded suite correctly",
+        "Update your coverage report and note the improvement"
+      ],
+      "exercises": [
+        "Pick one low-risk, hard-to-test function and explicitly decide (with a comment explaining why) not to test it yet"
+      ],
+      "assignmentTitle": "Risk-Based Test Expansion",
+      "assignmentDescription": "Add unit tests for your 5 highest-risk untested functions, verified in CI, with a documented coverage improvement.",
+      "deliverable": "5 new unit tests for high-risk logic, running in CI, with a before/after coverage note.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 201: Week 3 wrap-up"],
+      "resources": [],
+      "completionCriteria": [
+        "5 new tests target genuinely high-risk logic",
+        "All new tests pass in CI, not just locally",
+        "Coverage improvement is documented with real numbers"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I prioritize by real risk, or just by what was easiest to test?",
+        "Do I feel more confident in my core business logic now?",
+        "What's the next highest-risk gap after these 5?"
+      ]
+    },
+    {
+      "dayNumber": 203,
+      "dayType": "project",
+      "topic": "Project: Expand End-to-End Test Coverage",
+      "subtopic": "Adding Playwright coverage for remaining important flows",
+      "objectives": [
+        "Add Playwright tests for any remaining important user flows",
+        "Wire Playwright tests into the CI pipeline",
+        "Keep the E2E suite fast enough to run on every push"
+      ],
+      "concepts": [
+        "Running Playwright in CI (headless mode, CI-specific configuration)",
+        "Balancing E2E suite runtime against coverage value"
+      ],
+      "tasks": [
+        "Identify any important user flows not yet covered by Playwright (beyond your original top 3)",
+        "Write 1-2 more Playwright tests for the most valuable of these",
+        "Add a CI step that runs your Playwright suite headlessly",
+        "Confirm the full suite runs correctly in CI, not just locally",
+        "If the suite is slow, note one idea for speeding it up (e.g. parallelization) even if you don't implement it yet"
+      ],
+      "exercises": [
+        "Add a Playwright test that checks an important error state (e.g. an invalid form submission shows the right message)"
+      ],
+      "assignmentTitle": "CI-Integrated End-to-End Tests",
+      "assignmentDescription": "Add 1-2 more valuable Playwright tests and wire the full E2E suite into CI, confirmed passing in a real CI run.",
+      "deliverable": "An expanded, CI-integrated Playwright suite with a passing CI run as evidence.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 202: Risk-based test expansion", "Day 193: Test isolation practice"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 1-2 new valuable E2E tests were added",
+        "The E2E suite runs successfully in CI, not just locally",
+        "A note exists on keeping the suite fast if it's currently slow"
+      ],
+      "selfAssessmentQuestions": [
+        "Would this E2E suite have caught the trickiest bug I hit earlier in this course?",
+        "Is my CI pipeline now a genuinely trustworthy safety net?",
+        "What's the next flow I'd add if the project kept growing?"
+      ]
+    },
+    {
+      "dayNumber": 204,
+      "dayType": "project",
+      "topic": "Project: Final Refactor Using Clean Code and SOLID",
+      "subtopic": "One more structural pass before deployment",
+      "objectives": [
+        "Apply one more round of clean code and SOLID improvements, now backed by tests",
+        "Use your test suite as a safety net while refactoring confidently",
+        "Leave the codebase in its best state yet before shipping"
+      ],
+      "concepts": [
+        "Refactoring with confidence: tests catch regressions so you can improve structure boldly",
+        "The difference between refactoring with and without a safety net (compare to Day 184)"
+      ],
+      "tasks": [
+        "Pick the single messiest remaining file in your capstone",
+        "Confirm it has test coverage before refactoring (add tests first if it doesn't)",
+        "Refactor it significantly: better names, smaller functions, clearer structure",
+        "Run your full test suite after each meaningful change to catch regressions immediately",
+        "Write a short note comparing this refactor to your Day 184 refactor — did having tests change how boldly you worked?"
+      ],
+      "exercises": [
+        "Apply one more SOLID improvement somewhere else in the codebase, verified by existing or new tests"
+      ],
+      "assignmentTitle": "Test-Backed Final Refactor",
+      "assignmentDescription": "Significantly refactor your messiest remaining file with full test coverage as a safety net, documenting how confidence changed versus your earlier untested refactor.",
+      "deliverable": "A major refactor with passing tests throughout, plus a comparison note to your Day 184 experience.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 203: CI-integrated end-to-end tests", "Day 184: Refactoring practice"],
+      "resources": [],
+      "completionCriteria": [
+        "The refactored file has test coverage",
+        "All tests pass after the refactor",
+        "The comparison note shows genuine reflection on testing's value"
+      ],
+      "selfAssessmentQuestions": [
+        "Did having tests actually make me refactor more boldly, or did old habits stick?",
+        "Is this the cleanest my capstone project has ever been?",
+        "What's left that I'd still refactor if I had unlimited time?"
+      ]
+    },
+    {
+      "dayNumber": 205,
+      "dayType": "project",
+      "topic": "Project: Environment Management and Secrets",
+      "subtopic": "Preparing configuration safely for production",
+      "objectives": [
+        "Separate development, test, and production configuration cleanly",
+        "Ensure no secrets are hardcoded or committed to the repository",
+        "Prepare a plan for storing secrets safely in your deployment platform"
+      ],
+      "concepts": [
+        "Environment-specific configuration (development vs production)",
+        "Why secrets must never be committed to git, even in a 'private' repo",
+        "Secret storage on deployment platforms (environment variable dashboards)"
+      ],
+      "tasks": [
+        "Audit your entire codebase for any hardcoded secrets or API keys",
+        "Move any found secrets into environment variables immediately",
+        "Confirm your .gitignore correctly excludes your real .env file",
+        "Check your git history for any secret that was ever accidentally committed, and rotate it if so",
+        "Write a clear list of every environment variable your app needs for production, with a one-line description of each"
+      ],
+      "exercises": [
+        "Create a .env.example file (with placeholder values) so a future teammate knows what variables are needed"
+      ],
+      "assignmentTitle": "Secrets and Environment Audit",
+      "assignmentDescription": "Audit and fix any hardcoded secrets, confirm proper .gitignore coverage, and produce a complete documented list of required environment variables.",
+      "deliverable": "A secrets audit with fixes applied, plus a documented environment variable list and .env.example file.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 204: Test-backed final refactor"],
+      "resources": [],
+      "completionCriteria": [
+        "No real secrets remain hardcoded or committed in the repository",
+        "A complete, documented list of required environment variables exists",
+        "A .env.example file is committed with safe placeholder values"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I find any secret I didn't realize was exposed?",
+        "Would a new teammate know exactly what environment variables they need, just from my documentation?",
+        "Am I confident nothing sensitive would leak if this repo went public?"
+      ]
+    },
+    {
+      "dayNumber": 206,
+      "dayType": "project",
+      "topic": "Project: Deploy the Capstone to a Real Hosting Platform",
+      "subtopic": "Taking your application live",
+      "objectives": [
+        "Deploy your capstone application to a real hosting platform",
+        "Configure production environment variables correctly on that platform",
+        "Verify the deployed application works correctly end to end"
+      ],
+      "concepts": [
+        "Connecting a GitHub repository to a hosting platform for automatic deploys",
+        "Production environment variables configured through the platform's dashboard, not the codebase",
+        "Smoke testing a freshly deployed application"
+      ],
+      "tasks": [
+        "Choose a hosting platform suited to your stack (for a Next.js app, a platform like Vercel is a common, well-documented choice)",
+        "Connect your GitHub repository and configure the production environment variables from your Day 205 list",
+        "Trigger a deployment and watch it build and go live",
+        "Manually walk through your 3 critical user flows on the live deployed URL",
+        "Fix and redeploy if anything breaks that didn't break locally"
+      ],
+      "exercises": [
+        "Share the live URL with yourself on a different device (e.g. your phone) to confirm it's genuinely publicly reachable"
+      ],
+      "assignmentTitle": "First Real Deployment",
+      "assignmentDescription": "Deploy your capstone to a real hosting platform with correctly configured production environment variables, and verify all 3 critical flows work on the live URL.",
+      "deliverable": "A live, publicly reachable URL with all 3 critical flows verified working.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 205: Secrets and environment audit"],
+      "resources": [],
+      "completionCriteria": [
+        "The application is successfully deployed and publicly reachable",
+        "Production environment variables are configured correctly, not hardcoded",
+        "All 3 critical flows were manually verified on the live deployment"
+      ],
+      "selfAssessmentQuestions": [
+        "What's different about the live environment that I hadn't considered?",
+        "Did anything break in production that worked fine locally, and why?",
+        "How does it feel to have a real, public URL for something you built from scratch?"
+      ]
+    },
+    {
+      "dayNumber": 207,
+      "dayType": "project",
+      "topic": "Project: Add Production Logging and Monitoring",
+      "subtopic": "Knowing when something goes wrong after launch",
+      "objectives": [
+        "Confirm your structured logs are visible in your hosting platform's log viewer",
+        "Set up a basic way to be alerted to serious errors",
+        "Understand what to check first when something goes wrong in production"
+      ],
+      "concepts": [
+        "Viewing live logs on your hosting platform",
+        "Basic monitoring: knowing your app is up, and knowing when errors spike",
+        "The difference between logging (what happened) and monitoring (is everything OK right now)"
+      ],
+      "tasks": [
+        "Trigger a real request against your live deployment and confirm you can see its logs on your hosting platform",
+        "Trigger a deliberate error on the live deployment and confirm it's visible and traceable in the logs",
+        "Set up a simple uptime or error-rate check if your platform offers one easily (or document a manual process if not)",
+        "Write a short 'something is broken' runbook: where to check first, second, third",
+        "Test your runbook against the error you triggered earlier"
+      ],
+      "exercises": [
+        "Add one more piece of useful context (e.g. request ID) to your structured logs if it's missing"
+      ],
+      "assignmentTitle": "Production Observability",
+      "assignmentDescription": "Confirm live log visibility, trigger and trace a real production error, and write a tested 'something is broken' runbook.",
+      "deliverable": "Evidence of live log visibility, a traced production error, and a written, tested runbook.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 206: First real deployment"],
+      "resources": [],
+      "completionCriteria": [
+        "Live logs are visible and were used to trace a real triggered error",
+        "A basic monitoring or alerting approach exists, even if manual",
+        "The runbook was tested against a real scenario"
+      ],
+      "selfAssessmentQuestions": [
+        "If something breaks tomorrow, do I know exactly where to look first?",
+        "Is my logging actually useful in production, or just noise?",
+        "What's the biggest observability gap I'd want to close next?"
+      ]
+    },
+    {
+      "dayNumber": 208,
+      "dayType": "review",
+      "topic": "Production Readiness Review and Week 4 Review",
+      "subtopic": "A final honest check before calling it done",
+      "objectives": [
+        "Run a full production readiness review against your deployed capstone",
+        "Review everything built in Week 4: tests, CI, Docker, deployment, observability",
+        "Identify any remaining risk before the final polish day"
+      ],
+      "concepts": [
+        "A production readiness checklist as a final quality gate",
+        "Separating 'nice to have' from 'must fix before calling this done'"
+      ],
+      "tasks": [
+        "Write a production readiness checklist covering tests, CI, security (secrets), deployment, and observability",
+        "Honestly check your capstone against every item on that checklist",
+        "Fix any 'must fix' item you find; note any 'nice to have' items for later",
+        "Re-run your full CI pipeline one more time to confirm everything is still green",
+        "Write a Week 4 (Phase 7) reflection: what you're proud of, what still worries you"
+      ],
+      "exercises": [
+        "Ask: if a stranger used this app right now, what's the most likely thing to go wrong?"
+      ],
+      "assignmentTitle": "Production Readiness Checklist",
+      "assignmentDescription": "Create and honestly complete a production readiness checklist for your capstone, fixing any must-fix issues found, and write a Week 4 reflection.",
+      "deliverable": "A completed production readiness checklist, any resulting fixes, and a written Week 4 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 207: Production observability"],
+      "resources": [],
+      "completionCriteria": [
+        "A real, specific production readiness checklist was created and completed",
+        "Any must-fix issues found were actually fixed",
+        "A genuine Week 4 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I feel comfortable sharing this live URL with a stranger right now?",
+        "What's the biggest risk I'm knowingly leaving unaddressed, and why is that OK for now?",
+        "How far have I come since Day 181?"
+      ]
+    },
+    {
+      "dayNumber": 209,
+      "dayType": "project",
+      "topic": "Project: Final Polish and Documentation",
+      "subtopic": "Making the project presentable and well-documented",
+      "objectives": [
+        "Polish the live application's user-facing details",
+        "Write complete project documentation",
+        "Prepare the project to be shown to others"
+      ],
+      "concepts": [
+        "Documentation as part of a professional deliverable, not an afterthought",
+        "What a good README covers: what it is, how to run it, how to test it, how it's deployed"
+      ],
+      "tasks": [
+        "Do a final visual/UX pass on the live application: fix any rough edges, broken styling, or confusing wording",
+        "Write a complete README: project description, tech stack, setup instructions, how to run tests, how it's deployed, live URL",
+        "Add screenshots of the application to the README",
+        "Make sure your GitHub repository looks professional: clear commit history, no leftover debug files, clean file structure",
+        "Ask yourself if you'd be comfortable linking this project in a job application, and fix anything that makes you hesitate"
+      ],
+      "exercises": [
+        "Have someone else (or yourself after a break) read your README cold and see if they could actually set up the project from it"
+      ],
+      "assignmentTitle": "Final Polish and Documentation",
+      "assignmentDescription": "Complete a final polish pass on your live capstone and write complete, professional documentation with setup instructions, test instructions, and screenshots.",
+      "deliverable": "A polished live application and a complete, professional README.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 208: Production readiness checklist"],
+      "resources": [],
+      "completionCriteria": [
+        "The live application has no obvious rough edges left unaddressed",
+        "The README is complete enough for a stranger to set up and run the project",
+        "The GitHub repository looks professional and organized"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I confidently share this project's link with a potential employer today?",
+        "Does my README actually make setup easy, or does it assume too much?",
+        "What am I most proud of in this project?"
+      ]
+    },
+    {
+      "dayNumber": 210,
+      "dayType": "assessment",
+      "topic": "Phase 7 Assessment and Reflection",
+      "subtopic": "Proving your testing and deployment skills, and preparing for Phase 8",
+      "objectives": [
+        "Demonstrate overall Phase 7 competence through a mixed assessment",
+        "Reflect honestly on the full journey from untested code to a deployed, monitored application",
+        "Prepare for Phase 8 (Computer Science and System Design)"
+      ],
+      "concepts": [
+        "Phase-gate assessment: proving readiness before moving to new material",
+        "Looking back at a full phase's growth, not just the final result"
+      ],
+      "tasks": [
+        "Complete a mixed Phase 7 assessment: write a unit test, a Playwright test, a Dockerfile snippet, and explain your CI/CD pipeline, all from memory without referring to old solutions",
+        "Grade your own assessment honestly against the grading bands, and note any topic that needs revision before Phase 8",
+        "Confirm your live deployment is still up and all 3 critical flows still work",
+        "Update your GitHub profile and portfolio notes with this capstone project front and center",
+        "Write a full Phase 7 reflection: what changed in how you think about 'finished' code, and what you're looking forward to in Phase 8 (computer science and system design)"
+      ],
+      "exercises": [
+        "Re-explain, out loud or in writing, the full journey of your capstone from Day 181 to today as if presenting it to a new team"
+      ],
+      "assignmentTitle": "Phase 7 Final Assessment and Reflection",
+      "assignmentDescription": "Complete the mixed assessment, self-grade honestly, confirm your live deployment still works, and write a full Phase 7 reflection covering what you learned and what's next.",
+      "deliverable": "4 solved assessment tasks, a self-graded score, a confirmed-working live deployment, and a written Phase 7 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 209: Final polish and documentation"],
+      "resources": [],
+      "completionCriteria": [
+        "All 4 mixed assessment tasks are attempted honestly",
+        "A self-graded score is given with genuine justification",
+        "The live deployment was reconfirmed working",
+        "A complete, honest Phase 7 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I rebuild this entire testing and deployment pipeline from scratch on a new project now?",
+        "What is the single biggest professional habit I've gained this phase?",
+        "Am I genuinely ready for system design and computer science fundamentals next?"
+      ]
+    }
+  ]
+}
