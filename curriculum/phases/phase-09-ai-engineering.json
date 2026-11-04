@@ -1,0 +1,1280 @@
+{
+  "phaseNumber": 9,
+  "title": "AI Engineering Foundations",
+  "focus": "LLM APIs, prompt engineering, and RAG",
+  "startDay": 241,
+  "endDay": 270,
+  "days": [
+    {
+      "dayNumber": 241,
+      "dayType": "learning",
+      "topic": "AI Fundamentals: What Is a Large Language Model?",
+      "subtopic": "How LLMs actually work, in simple terms",
+      "objectives": [
+        "Explain in plain English what a large language model is and isn't",
+        "Understand the difference between training a model and using one via an API",
+        "Recognize what LLMs are good at and where they commonly fail"
+      ],
+      "concepts": [
+        "An LLM predicts the next piece of text based on patterns learned from huge amounts of text",
+        "Training vs inference: you are not training a model, you are calling an already-trained one",
+        "LLMs don't 'know' facts the way a database does — they generate plausible text",
+        "Why the same prompt can produce slightly different answers"
+      ],
+      "tasks": [
+        "Write a one-paragraph explanation, in your own words, of what an LLM is — no jargon",
+        "List 5 tasks LLMs are genuinely good at and 5 tasks they are commonly bad at",
+        "Research (read, don't code) the difference between a 'base model' and a 'chat model'",
+        "Try the same simple question through an AI chat interface 3 times and compare the answers",
+        "Write a short note on why an LLM might confidently give a wrong answer"
+      ],
+      "exercises": [
+        "Explain an LLM to someone with zero technical background in 3 sentences or less",
+        "List 3 real products you use that are probably powered by an LLM behind the scenes"
+      ],
+      "assignmentTitle": "Plain-English AI Explainer",
+      "assignmentDescription": "Write day241.md (or a .js file with comments) containing your own-words explanation of what an LLM is, your list of 5 strengths and 5 weaknesses, and your note on confident wrong answers.",
+      "deliverable": "A short written explainer covering what an LLM is, its strengths/weaknesses, and why it can be confidently wrong.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "resources": [
+        { "title": "Anthropic: What is Claude?", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "The explanation avoids jargon and could be understood by a non-technical friend",
+        "At least 5 genuine strengths and 5 genuine weaknesses are listed",
+        "The note on wrong answers reflects real understanding, not a copied definition"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain what an LLM is to my family without using the word 'model'?",
+        "Do I understand why an LLM can sound confident while being wrong?"
+      ]
+    },
+    {
+      "dayNumber": 242,
+      "dayType": "learning",
+      "topic": "Tokens, Tokenization, and Context Windows",
+      "subtopic": "How text becomes numbers, and why there's a size limit",
+      "objectives": [
+        "Explain what a token is and how text is broken into tokens",
+        "Explain what a context window is and why it matters",
+        "Estimate roughly how many tokens a piece of text will use"
+      ],
+      "concepts": [
+        "Tokenization: splitting text into smaller pieces (not always whole words)",
+        "Context window: the maximum amount of text (input + output) a model can handle in one request",
+        "Why longer conversations eventually need to be summarized or trimmed",
+        "Tokens are the unit both cost and context limits are measured in"
+      ],
+      "tasks": [
+        "Count tokens in several short texts using a token-counting endpoint or tool, and compare to your own word-count guesses",
+        "Take a long document and estimate its token count before and after summarizing it",
+        "Read about what happens when a conversation exceeds the context window",
+        "Write a short note explaining why tokens, not characters or words, are the real unit of cost",
+        "List 3 practical implications of context window limits for an app you might build"
+      ],
+      "exercises": [
+        "Write a function that calls a token-counting endpoint and prints the token count for any given string",
+        "Compare the token count of the same sentence in English vs. a sentence with lots of code or symbols"
+      ],
+      "assignmentTitle": "Token Counter Script",
+      "assignmentDescription": "Write day242.js that calls a token-counting API for at least 5 different pieces of text (a short sentence, a paragraph, a code snippet, a long document, and one of your own choosing) and prints each one's token count with a short observation.",
+      "deliverable": "A day242.js script that counts and reports tokens for 5 different text samples.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 241: AI fundamentals"],
+      "resources": [
+        { "title": "Anthropic: Token counting", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "Token counts are correctly retrieved for all 5 samples",
+        "The observation notes show real understanding of what affects token count",
+        "The script runs without errors"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between a word, a character, and a token?",
+        "Do I understand why a context window limit matters for a long chat conversation?"
+      ]
+    },
+    {
+      "dayNumber": 243,
+      "dayType": "learning",
+      "topic": "Calling an LLM API for the First Time",
+      "subtopic": "Model APIs: requests, responses, and API keys",
+      "objectives": [
+        "Set up API credentials for an LLM provider safely (never hardcoded or committed)",
+        "Make your first successful API call to an LLM",
+        "Read and understand the structure of the response"
+      ],
+      "concepts": [
+        "API keys and why they must live in environment variables, never in committed code",
+        "The general request shape: a model name, a list of messages, a max output length",
+        "The general response shape: the generated content, a stop reason, and usage/token counts",
+        "System prompts vs user messages"
+      ],
+      "tasks": [
+        "Get an API key for an LLM provider and store it in your .env.local (never commit it)",
+        "Install the official SDK for your chosen provider (prefer the official SDK over raw HTTP)",
+        "Write a script that sends one simple question and prints the model's text response",
+        "Add a system prompt that changes the model's tone or role, and compare the output",
+        "Print the response's usage/token counts alongside the answer"
+      ],
+      "exercises": [
+        "Write a reusable askAI(question) function that returns just the text of the answer",
+        "Call your function with 3 different questions and print each result clearly labeled"
+      ],
+      "assignmentTitle": "First API Call",
+      "assignmentDescription": "Write day243.js with a reusable function that calls an LLM API, including a system prompt, and demonstrate it with 3 different questions, printing the answer and token usage for each.",
+      "deliverable": "A day243.js script making real, working LLM API calls with a reusable function.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 242: Tokens and context windows"],
+      "resources": [
+        { "title": "Anthropic API documentation", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "The API key is loaded from an environment variable, never hardcoded",
+        "At least 3 successful API calls are made and their answers printed",
+        "Token usage is correctly read from the response"
+      ],
+      "selfAssessmentQuestions": [
+        "Would my code accidentally leak my API key if I pushed it to GitHub right now?",
+        "Can I explain what a system prompt changes versus a user message?"
+      ]
+    },
+    {
+      "dayNumber": 244,
+      "dayType": "practice",
+      "topic": "Prompt Engineering Basics",
+      "subtopic": "Getting better answers by asking better questions",
+      "objectives": [
+        "Apply basic prompt engineering techniques to improve response quality",
+        "Compare vague vs specific prompts on the same task",
+        "Use examples (few-shot prompting) to guide output format"
+      ],
+      "concepts": [
+        "Being specific: clear instructions produce more reliable output",
+        "Giving the model a role or persona",
+        "Few-shot prompting: showing 1-2 examples of the format you want",
+        "Asking the model to think step by step for harder problems"
+      ],
+      "tasks": [
+        "Take a vague prompt and rewrite it 3 progressively more specific ways, comparing outputs",
+        "Write a prompt that uses a role/persona and observe how the tone changes",
+        "Write a few-shot prompt (with 2 examples) that gets a consistent output format",
+        "Try a 'think step by step' instruction on a reasoning problem and compare to a direct ask",
+        "Keep a short journal of which techniques actually improved results for you"
+      ],
+      "exercises": [
+        "Write a prompt that reliably extracts a person's name and date from messy text, tested on 3 different inputs",
+        "Write a few-shot prompt that reliably classifies a sentence as positive/negative/neutral"
+      ],
+      "assignmentTitle": "Prompt Engineering Practice Set",
+      "assignmentDescription": "Write day244.js demonstrating at least 4 prompt engineering techniques (specificity, role/persona, few-shot, step-by-step), each with a before/after comparison of the output quality.",
+      "deliverable": "A day244.js file with 4 documented prompt engineering experiments and their results.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 243: Calling an LLM API"],
+      "resources": [
+        { "title": "Anthropic: Prompt engineering overview", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "At least 4 distinct prompt techniques are demonstrated with real before/after comparisons",
+        "The journal notes reflect genuine observation, not assumptions",
+        "The classification and extraction exercises work correctly on their test inputs"
+      ],
+      "selfAssessmentQuestions": [
+        "Which prompt technique made the biggest difference for me today?",
+        "Could I now fix a bad prompt if I saw one, and explain why it was bad?"
+      ]
+    },
+    {
+      "dayNumber": 245,
+      "dayType": "learning",
+      "topic": "Structured Outputs: Getting JSON Back from an LLM",
+      "subtopic": "Making AI responses predictable enough to use in code",
+      "objectives": [
+        "Get an LLM to return data in a predictable, structured format",
+        "Validate the structured output against a schema in code",
+        "Understand why structured output matters for building real applications"
+      ],
+      "concepts": [
+        "The problem: free-form text is hard for code to reliably parse",
+        "Structured outputs: constraining the model's response to match a schema",
+        "Always validating AI output in code, even when it's 'structured'",
+        "Fallback handling when the model returns something unexpected"
+      ],
+      "tasks": [
+        "Ask a model to extract structured data (e.g. name, email, intent) from a messy message, requesting JSON",
+        "Define a schema for the expected output shape",
+        "Parse and validate the model's JSON response against your schema in code (reject if it doesn't match)",
+        "Deliberately send ambiguous input and see how the model/validation handles it",
+        "Write a fallback path for when the output fails validation"
+      ],
+      "exercises": [
+        "Build a function that extracts {name, amount, category} from a free-text expense description and returns a validated object",
+        "Test your function with 5 different messy inputs, including one that should fail validation gracefully"
+      ],
+      "assignmentTitle": "Structured Extraction Tool",
+      "assignmentDescription": "Write day245.js with a function that extracts structured, schema-validated data from free-text input using an LLM, tested against 5 inputs including at least one edge case that must fail gracefully.",
+      "deliverable": "A day245.js file with a working structured-extraction function, validated against a real schema.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 244: Prompt engineering basics"],
+      "resources": [
+        { "title": "Anthropic: Structured outputs", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "The extraction function returns schema-valid data for normal inputs",
+        "Invalid or unexpected output is caught and handled gracefully, not silently trusted",
+        "At least 5 test inputs are demonstrated"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand why I should never trust AI output without validating it in code?",
+        "Could I explain to a teammate why 'structured output' doesn't mean 'guaranteed correct'?"
+      ]
+    },
+    {
+      "dayNumber": 246,
+      "dayType": "practice",
+      "topic": "Streaming Responses",
+      "subtopic": "Showing AI answers as they're generated",
+      "objectives": [
+        "Use streaming to receive a response incrementally instead of all at once",
+        "Build a simple script that prints streamed text as it arrives",
+        "Understand when streaming matters (chat UIs, long responses) and when it doesn't"
+      ],
+      "concepts": [
+        "Streaming vs waiting for the full response",
+        "Why streaming improves perceived speed for users",
+        "Handling a stream in code: reading chunks as they arrive",
+        "Getting the final complete message after a stream finishes"
+      ],
+      "tasks": [
+        "Rewrite one of your earlier scripts to use streaming instead of a normal request",
+        "Print each chunk of text as it arrives, instead of waiting for the full answer",
+        "Measure and compare the time-to-first-text between streaming and non-streaming",
+        "Read about when NOT to bother with streaming (short answers, background jobs)",
+        "Write a note on how you'd show a streaming response in a simple command-line UI"
+      ],
+      "exercises": [
+        "Build a tiny command-line 'typing effect' chat script using streaming",
+        "Add a loading indicator that disappears the moment the first chunk of text arrives"
+      ],
+      "assignmentTitle": "Streaming Chat Script",
+      "assignmentDescription": "Write day246.js that streams a response from an LLM to the terminal, printing text as it arrives, with a comparison note on time-to-first-text versus a non-streaming call.",
+      "deliverable": "A day246.js script demonstrating a working streaming response with a timing comparison.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 243: Calling an LLM API"],
+      "resources": [
+        { "title": "Anthropic: Streaming messages", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "The script correctly streams and prints text incrementally",
+        "A real timing comparison between streaming and non-streaming is shown",
+        "No errors occur when the stream completes"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why streaming improves perceived speed even if total time is the same?",
+        "Would I use streaming for a background report generator? Why or why not?"
+      ]
+    },
+    {
+      "dayNumber": 247,
+      "dayType": "project",
+      "topic": "Project: Command-Line Chat Assistant (Part 1)",
+      "subtopic": "Combining system prompts, streaming, and conversation history",
+      "objectives": [
+        "Build a working multi-turn chat assistant in the terminal",
+        "Maintain conversation history correctly across turns",
+        "Apply streaming and a system prompt together"
+      ],
+      "concepts": [
+        "The API is stateless — you resend the full conversation history each time",
+        "Managing a growing messages array in your own code"
+      ],
+      "tasks": [
+        "Plan a command-line chat assistant with a clear personality (via system prompt)",
+        "Build a loop that accepts a new message, sends the full history, and streams the reply",
+        "Append both the user's message and the assistant's reply to your history array after each turn",
+        "Test a multi-turn conversation where the assistant correctly remembers earlier context",
+        "Add simple token-usage tracking that prints running totals after each turn"
+      ],
+      "exercises": [
+        "Add a command (e.g. typing 'reset') that clears the conversation history and starts fresh"
+      ],
+      "assignmentTitle": "Command-Line Chat Assistant (Part 1)",
+      "assignmentDescription": "Build project09.js: a working multi-turn command-line chat assistant with a system-prompt personality, streaming output, correct history management, and running token usage totals.",
+      "deliverable": "A working project09.js demonstrating a multi-turn conversation where context is correctly remembered.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 246: Streaming responses"],
+      "resources": [],
+      "completionCriteria": [
+        "The assistant correctly remembers information from earlier in the same conversation",
+        "Streaming output works correctly",
+        "Token usage is tracked across turns"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I understand why I have to resend the whole history every time, before building this?",
+        "What would happen to my app if the conversation got very long? (We'll address this properly later.)"
+      ]
+    },
+    {
+      "dayNumber": 248,
+      "dayType": "review",
+      "topic": "Project: Command-Line Chat Assistant (Part 2) + Review",
+      "subtopic": "Polishing the assistant and reviewing the first week",
+      "objectives": [
+        "Finish and polish the chat assistant",
+        "Review tokens, prompting, structured outputs, and streaming from this week"
+      ],
+      "concepts": [
+        "Basic cost awareness: printing an estimated dollar cost from token usage"
+      ],
+      "tasks": [
+        "Add an estimated-cost calculation based on token usage and your provider's pricing",
+        "Add basic error handling for API failures (rate limits, network errors) so the assistant doesn't crash",
+        "Push the chat assistant to GitHub with a clear commit message and a short README",
+        "Re-solve one earlier exercise (prompt engineering or structured extraction) from memory",
+        "Write a short reflection on this week: what clicked, what's still confusing"
+      ],
+      "exercises": [
+        "Add a simple 'system prompt switcher' so the assistant can take on 2-3 different personas"
+      ],
+      "assignmentTitle": "Week 1 Wrap-Up: AI Assistant Basics",
+      "assignmentDescription": "Finish and push project09.js with cost estimation and error handling, re-solve one earlier exercise from memory, and write a short reflection on the week.",
+      "deliverable": "A finished, pushed chat assistant with cost estimation, error handling, and a written reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 247: Command-line chat assistant"],
+      "resources": [],
+      "completionCriteria": [
+        "Cost estimation is calculated correctly from real token usage",
+        "The assistant handles at least one failure case (e.g. a bad request) without crashing",
+        "The project is pushed to GitHub with a README"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I estimate roughly how much a day of using my assistant would cost?",
+        "What's the one AI engineering idea from this week I'd explain first to a friend?"
+      ]
+    },
+    {
+      "dayNumber": 249,
+      "dayType": "learning",
+      "topic": "Function Calling and Tool Use Fundamentals",
+      "subtopic": "Letting the model call your code",
+      "objectives": [
+        "Define a tool the model can choose to call",
+        "Handle a tool-use response and execute the corresponding function",
+        "Return the tool's result back to the model to get a final answer"
+      ],
+      "concepts": [
+        "Tool/function definitions: name, description, and an input schema",
+        "The model deciding when and how to call a tool, based on the conversation",
+        "The loop: send request -> model requests a tool call -> you run it -> send the result back -> get final answer",
+        "Why tool descriptions matter — the model only knows what the description tells it"
+      ],
+      "tasks": [
+        "Define a simple tool (e.g. getCurrentTime or a basic calculator) with a clear description and input schema",
+        "Send a message that should trigger the model to use your tool",
+        "Detect the tool-use request in the response and actually run your function",
+        "Send the tool's result back to the model and print its final answer",
+        "Try a message that should NOT trigger the tool, and confirm the model answers directly instead"
+      ],
+      "exercises": [
+        "Add a second tool and confirm the model picks the correct one based on the question",
+        "Write a clear, specific tool description and compare results against a vague one"
+      ],
+      "assignmentTitle": "First Tool-Calling Script",
+      "assignmentDescription": "Write day249.js that defines at least 2 tools, correctly handles the full request-call-result-answer loop for each, and demonstrates the model choosing the right tool for different questions.",
+      "deliverable": "A day249.js script with 2 working tools and a correctly handled tool-use loop.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 245: Structured outputs"],
+      "resources": [
+        { "title": "Anthropic: Tool use", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "Both tools are correctly defined with clear descriptions and schemas",
+        "The full tool-use loop (call, execute, return result, final answer) works correctly",
+        "The model correctly chooses not to use a tool when one isn't needed"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain, step by step, what happens between sending a message and getting a tool-informed final answer?",
+        "Why does the tool's description matter as much as the code behind it?"
+      ]
+    },
+    {
+      "dayNumber": 250,
+      "dayType": "practice",
+      "topic": "Building a Single-Tool Agent Loop",
+      "subtopic": "Letting the model call a tool more than once in a row",
+      "objectives": [
+        "Build a loop that keeps running until the model is done calling tools",
+        "Handle multiple sequential tool calls in a single conversation",
+        "Add basic logging so you can see what the agent decided to do, and why"
+      ],
+      "concepts": [
+        "Looping until the stop reason indicates the model is finished, not just calling a tool",
+        "An 'agent' at its simplest: a loop around tool use",
+        "Logging intermediate steps for debugging and trust"
+      ],
+      "tasks": [
+        "Build a loop that keeps handling tool calls until the model gives a final text answer",
+        "Give the model a tool it might need to call more than once to answer a question",
+        "Add logging that prints each tool call and its result as the loop runs",
+        "Test with a question that requires 2+ sequential tool calls to answer correctly",
+        "Add a maximum iteration count as a safety net against runaway loops"
+      ],
+      "exercises": [
+        "Build a tiny 'unit converter agent' with one tool, that can chain multiple conversions in one request",
+        "Test what happens if your tool itself throws an error, and handle it gracefully"
+      ],
+      "assignmentTitle": "Looping Tool Agent",
+      "assignmentDescription": "Write day250.js with a loop-based agent that correctly handles multiple sequential tool calls for one question, includes step-by-step logging, and has a safety cap on iterations.",
+      "deliverable": "A day250.js script demonstrating a multi-step tool-calling loop with logging and a safety limit.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 249: Function calling fundamentals"],
+      "resources": [],
+      "completionCriteria": [
+        "The loop correctly continues until the model provides a final answer",
+        "A question requiring multiple tool calls is answered correctly",
+        "A maximum iteration safety net is in place and logging shows each step"
+      ],
+      "selfAssessmentQuestions": [
+        "What would happen without my maximum iteration safety net?",
+        "Is this still 'just an API call', or does it feel like something more now? Why?"
+      ]
+    },
+    {
+      "dayNumber": 251,
+      "dayType": "learning",
+      "topic": "AI Application Architecture",
+      "subtopic": "Where AI calls fit in a real app",
+      "objectives": [
+        "Understand common architecture patterns for AI-powered features",
+        "Decide where AI calls should happen: client, server, or background job",
+        "Plan for latency, failure, and cost in an AI feature's design"
+      ],
+      "concepts": [
+        "Never call an LLM API with a secret key directly from the browser — always go through your own backend",
+        "Synchronous AI calls (user waits) vs background/async AI jobs (user gets notified later)",
+        "Designing for AI call failures: timeouts, retries, and graceful fallbacks",
+        "Caching AI responses when the same input is likely to repeat"
+      ],
+      "tasks": [
+        "Sketch (diagram or written plan) the architecture for an AI feature added to your Phase 5/6 backend API",
+        "Identify which AI calls in your sketch should be synchronous vs background",
+        "Add a basic retry-with-backoff wrapper around an AI API call",
+        "Add a simple in-memory cache that avoids repeating an identical AI call twice in a row",
+        "Write a short note on what should happen if the AI API is down when a user needs it"
+      ],
+      "exercises": [
+        "Write a wrapper function callAIWithRetry(fn, maxRetries) that retries on transient failures with backoff",
+        "Identify one place in your own Phase 5/6 project where an AI feature would genuinely add value"
+      ],
+      "assignmentTitle": "AI Feature Architecture Plan",
+      "assignmentDescription": "Write day251.md (or similar) with your architecture sketch for adding an AI feature to a real backend, plus day251.js implementing the retry wrapper and a basic cache.",
+      "deliverable": "A written architecture plan plus a working retry/cache wrapper function.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 250: Agent loop"],
+      "resources": [],
+      "completionCriteria": [
+        "The architecture plan correctly keeps API keys server-side only",
+        "The retry wrapper correctly retries on failure with backoff",
+        "The cache correctly avoids a duplicate identical call"
+      ],
+      "selfAssessmentQuestions": [
+        "Would my architecture plan survive the AI provider being briefly down?",
+        "Have I ever seen an app expose an API key in client-side code? What would I tell that developer?"
+      ]
+    },
+    {
+      "dayNumber": 252,
+      "dayType": "learning",
+      "topic": "Embeddings: Turning Text into Numbers",
+      "subtopic": "Representing meaning as vectors",
+      "objectives": [
+        "Explain what an embedding is in simple terms",
+        "Generate embeddings for pieces of text",
+        "Understand why similar meanings produce similar embeddings"
+      ],
+      "concepts": [
+        "An embedding is a list of numbers that represents the 'meaning' of a piece of text",
+        "Similar meaning -> similar (close together) embeddings",
+        "Embeddings are generated by a separate kind of model call, not a chat completion",
+        "Embeddings are the foundation for search, recommendations, and RAG"
+      ],
+      "tasks": [
+        "Generate embeddings for 5 short sentences, including two with similar meaning and two unrelated",
+        "Print the length (dimension count) of an embedding vector",
+        "Write a function that calculates cosine similarity between two embeddings",
+        "Compare the similarity scores between your similar-meaning pair and your unrelated pair",
+        "Write a short note on what 'closer together' actually means for two vectors"
+      ],
+      "exercises": [
+        "Embed 10 short phrases and find, for a new phrase, which of the 10 is most similar",
+        "Try two sentences that mean the same thing but use completely different words, and check their similarity"
+      ],
+      "assignmentTitle": "Embeddings and Similarity Practice",
+      "assignmentDescription": "Write day252.js that generates embeddings for at least 10 phrases, implements cosine similarity, and finds the most similar phrase to a new query phrase.",
+      "deliverable": "A day252.js script that correctly ranks phrases by embedding similarity to a query.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 243: Calling an LLM API"],
+      "resources": [
+        { "title": "Anthropic documentation", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "Embeddings are correctly generated for all test phrases",
+        "Cosine similarity is correctly implemented and calculated",
+        "The most-similar-phrase result is correct and makes intuitive sense"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain embeddings to someone without saying the word 'vector' first?",
+        "Did the similarity scores match my own intuition about which phrases were alike?"
+      ]
+    },
+    {
+      "dayNumber": 253,
+      "dayType": "learning",
+      "topic": "Vector Databases and Similarity Search",
+      "subtopic": "Storing and searching embeddings at scale",
+      "objectives": [
+        "Understand why you need a vector database once you have many embeddings",
+        "Store embeddings in a vector-capable database",
+        "Run a similarity search query against stored embeddings"
+      ],
+      "concepts": [
+        "Comparing a query against thousands of embeddings by hand doesn't scale — a vector database does this efficiently",
+        "Using pgvector inside the Supabase Postgres database you already have running (Phase 6) rather than adding a new paid service",
+        "Nearest-neighbor search: finding the closest stored vectors to a query vector",
+        "Indexing considerations for vector search at a conceptual level"
+      ],
+      "tasks": [
+        "Enable the pgvector extension on your local Supabase Postgres database",
+        "Create a table with a vector column to store text + its embedding",
+        "Write a migration for this table, following the pattern from Phase 6",
+        "Insert embeddings for 10-20 pieces of text into the table",
+        "Write a SQL query that finds the N closest stored embeddings to a given query embedding"
+      ],
+      "exercises": [
+        "Build a small search function searchSimilar(query, n) that embeds the query and returns the top N matches from your table",
+        "Test your search function with a query that should clearly match one specific stored item"
+      ],
+      "assignmentTitle": "Vector Search in Supabase",
+      "assignmentDescription": "Write a migration + script (day253.js) that stores at least 15 embedded text entries in a pgvector-enabled Supabase table and correctly retrieves the most similar entries for a test query.",
+      "deliverable": "A working migration and script demonstrating real vector similarity search against your own database.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 252: Embeddings", "Day 167: Supabase introduction"],
+      "resources": [
+        { "title": "Supabase documentation", "type": "docs", "url": "https://supabase.com/docs" }
+      ],
+      "completionCriteria": [
+        "pgvector is correctly enabled and a vector column table is created via migration",
+        "Embeddings are correctly stored for at least 15 entries",
+        "The similarity search correctly returns the most relevant matches for test queries"
+      ],
+      "selfAssessmentQuestions": [
+        "Why did reusing Supabase for this make more sense than adding a brand-new service?",
+        "Can I explain, in my own words, what 'nearest neighbor' means for vectors?"
+      ]
+    },
+    {
+      "dayNumber": 254,
+      "dayType": "practice",
+      "topic": "Embeddings and Similarity Search Demo",
+      "subtopic": "Putting search and retrieval together",
+      "objectives": [
+        "Build a small end-to-end semantic search demo",
+        "Practice tuning how many results to retrieve and how to present them",
+        "Compare semantic search results to simple keyword search"
+      ],
+      "concepts": [
+        "Semantic search finds meaning-based matches, not just exact keyword matches",
+        "Keyword search still has a place — it's not always worse, just different"
+      ],
+      "tasks": [
+        "Take a small set of text snippets (your own notes, or article summaries) and embed them all",
+        "Build a simple search command that takes a query and prints the top 3 semantic matches",
+        "Build a basic keyword-match version of the same search for comparison",
+        "Run the same 5 queries through both and compare which results feel more correct",
+        "Write a short note on where keyword search 'won' and where semantic search clearly won"
+      ],
+      "exercises": [
+        "Try a query that uses completely different words than the matching document, and confirm semantic search still finds it",
+        "Try a query where an exact keyword match is actually the better answer, and note why"
+      ],
+      "assignmentTitle": "Semantic vs Keyword Search Comparison",
+      "assignmentDescription": "Write day254.js comparing semantic (embedding-based) search against simple keyword search on the same 5 queries over your own text snippets, with written observations on the differences.",
+      "deliverable": "A day254.js comparison script plus a short write-up of which approach won for which kinds of queries.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 253: Vector databases"],
+      "resources": [],
+      "completionCriteria": [
+        "Both search approaches are implemented and run on the same 5 queries",
+        "Results are compared with genuine, specific observations, not generic statements",
+        "At least one case favoring each approach is identified"
+      ],
+      "selfAssessmentQuestions": [
+        "Did anything about the comparison surprise me?",
+        "Could I decide, for a future project, whether it needs semantic search, keyword search, or both?"
+      ]
+    },
+    {
+      "dayNumber": 255,
+      "dayType": "project",
+      "topic": "Project: Semantic Search Tool (Part 1)",
+      "subtopic": "A real, reusable semantic search feature",
+      "objectives": [
+        "Build a semantic search tool over a real, personally meaningful set of documents",
+        "Apply ingestion, embedding, storage, and search together"
+      ],
+      "concepts": [
+        "This project is a smaller rehearsal for the RAG capstone coming later in this phase"
+      ],
+      "tasks": [
+        "Choose a real document set to search over (your own project READMEs, journal entries, or notes work well)",
+        "Write an ingestion script that reads each document and splits it into reasonably sized pieces",
+        "Embed and store each piece in your pgvector table, tagging it with its source document",
+        "Build a command-line search interface: type a query, get back the top matches with their source",
+        "Test it with at least 5 real questions you'd actually want answered from your documents"
+      ],
+      "exercises": [
+        "Add a simple relevance threshold so very poor matches are excluded from results"
+      ],
+      "assignmentTitle": "Semantic Search Tool (Part 1)",
+      "assignmentDescription": "Build project10.js: an ingestion + search tool over a real personal document set, returning relevant source-tagged matches for at least 5 real test queries.",
+      "deliverable": "A working project10.js that ingests real documents and returns relevant semantic search results.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 254: Semantic search demo"],
+      "resources": [],
+      "completionCriteria": [
+        "Documents are correctly ingested, split, embedded, and stored with source tags",
+        "Search results correctly identify their source document",
+        "At least 5 real test queries return sensible results"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I actually use this tool myself if it were finished?",
+        "What's missing between this and a true 'ask questions about my documents' assistant?"
+      ]
+    },
+    {
+      "dayNumber": 256,
+      "dayType": "assessment",
+      "topic": "Project: Semantic Search Tool (Part 2) + Week Assessment",
+      "subtopic": "Polishing the search tool and checking Phase 9 fundamentals",
+      "objectives": [
+        "Finish and polish the semantic search tool",
+        "Demonstrate fundamentals from Days 241-255 in a short self-assessment"
+      ],
+      "concepts": [
+        "This marks the halfway point of Phase 9 — the rest of the phase is one connected capstone"
+      ],
+      "tasks": [
+        "Add the relevance threshold and source-tagging polish if not finished on Day 255",
+        "Push the semantic search tool to GitHub with a clear README",
+        "Complete a self-assessment: generate embeddings, run a tool-calling loop, and explain RAG in your own words, all from memory",
+        "Grade yourself honestly against the grading bands and note anything to revisit before the capstone",
+        "Write a short note connecting today's tool to the bigger knowledge-assistant capstone ahead"
+      ],
+      "exercises": [
+        "Re-run your Day 249 tool-calling script from memory, without looking at your old code first"
+      ],
+      "assignmentTitle": "Phase 9 Midpoint Assessment",
+      "assignmentDescription": "Submit the finished, pushed semantic search tool, your 3-part self-assessment (embeddings, tool-calling, RAG explanation), and an honest self-graded score.",
+      "deliverable": "A finished search tool on GitHub, a completed self-assessment, and a self-graded score with justification.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 255: Semantic search tool"],
+      "resources": [],
+      "completionCriteria": [
+        "The search tool is polished, documented, and pushed to GitHub",
+        "All 3 self-assessment tasks are attempted honestly",
+        "A self-graded score is given with genuine justification"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I ready to build a full RAG assistant, or is there a gap I should close first?",
+        "What would I tell Day-241-me about what AI engineering actually involves?"
+      ]
+    },
+    {
+      "dayNumber": 257,
+      "dayType": "project",
+      "topic": "Capstone Kickoff: Plan the Knowledge Assistant + Document Ingestion",
+      "subtopic": "Starting the RAG-based knowledge assistant",
+      "objectives": [
+        "Plan a complete RAG-based knowledge assistant capstone",
+        "Build the document ingestion step for the capstone"
+      ],
+      "concepts": [
+        "Retrieval augmented generation (RAG): finding relevant source text first, then asking the model to answer using it",
+        "Why RAG reduces (but doesn't eliminate) hallucination"
+      ],
+      "tasks": [
+        "Choose the document set for your knowledge assistant (your own project docs, notes, or a small curated set)",
+        "Plan the full pipeline on paper: ingest -> chunk -> embed -> store -> retrieve -> generate with citations",
+        "Build the ingestion step: reading all source documents into your pipeline",
+        "Handle at least 2 different file types (e.g. markdown and plain text)",
+        "Write a short design note explaining your choices (why this document set, expected question types)"
+      ],
+      "exercises": [
+        "List 10 real questions you expect your assistant should be able to answer"
+      ],
+      "assignmentTitle": "Knowledge Assistant: Plan and Ingestion",
+      "assignmentDescription": "Write a design note for your RAG knowledge assistant capstone plus a working ingestion script that reads your chosen document set.",
+      "deliverable": "A design note and a working ingestion script, plus a list of 10 target questions.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 256: Phase 9 midpoint assessment"],
+      "resources": [],
+      "completionCriteria": [
+        "A clear design note exists covering the document set and pipeline plan",
+        "The ingestion script correctly reads all chosen documents",
+        "10 real target questions are written down before building further"
+      ],
+      "selfAssessmentQuestions": [
+        "Are my 10 target questions actually answerable from my chosen documents?",
+        "Did planning the full pipeline first change how I'm approaching the build?"
+      ]
+    },
+    {
+      "dayNumber": 258,
+      "dayType": "project",
+      "topic": "Capstone: Chunking Strategies",
+      "subtopic": "Splitting documents into retrievable pieces",
+      "objectives": [
+        "Implement a chunking strategy for the capstone's documents",
+        "Understand the tradeoffs between chunk size choices"
+      ],
+      "concepts": [
+        "Chunking: splitting long documents into smaller pieces so retrieval can be precise",
+        "Chunk size tradeoffs: too small loses context, too large hurts retrieval precision",
+        "Overlap between chunks to avoid cutting off important context at a boundary"
+      ],
+      "tasks": [
+        "Implement a chunking function with a configurable chunk size and overlap",
+        "Run your ingestion output through the chunker and inspect the resulting chunks",
+        "Try 2 different chunk sizes on the same document and compare the results",
+        "Add metadata to each chunk (source document, chunk position)",
+        "Write a short note justifying the chunk size and overlap you settled on"
+      ],
+      "exercises": [
+        "Find one real example where a chunk boundary awkwardly split an important sentence, and adjust your strategy to reduce this"
+      ],
+      "assignmentTitle": "Document Chunking Implementation",
+      "assignmentDescription": "Implement and test a chunking function for your knowledge assistant's documents, with metadata tagging and a justified choice of chunk size and overlap.",
+      "deliverable": "A working chunking function producing well-formed, metadata-tagged chunks from your document set.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 257: Capstone kickoff and ingestion"],
+      "resources": [],
+      "completionCriteria": [
+        "Chunks are produced with sensible size and overlap",
+        "Each chunk carries correct source metadata",
+        "The chunk size choice is justified with a real example, not just asserted"
+      ],
+      "selfAssessmentQuestions": [
+        "Did my first chunk size choice turn out to be the right one, or did I need to adjust it?",
+        "Can I explain why overlap helps, with a concrete example from my own documents?"
+      ]
+    },
+    {
+      "dayNumber": 259,
+      "dayType": "project",
+      "topic": "Capstone: Generating and Storing Embeddings",
+      "subtopic": "Embedding every chunk and storing it for retrieval",
+      "objectives": [
+        "Generate embeddings for every chunk in the capstone pipeline",
+        "Store embeddings efficiently, handling the full document set"
+      ],
+      "concepts": [
+        "Batch processing: embedding many chunks without hitting rate limits",
+        "Idempotent ingestion: re-running ingestion shouldn't create duplicate entries"
+      ],
+      "tasks": [
+        "Write a script that embeds every chunk from Day 258 and stores it in your pgvector table",
+        "Add rate-limit-aware batching so large document sets don't fail partway through",
+        "Add a way to avoid re-embedding chunks that haven't changed (idempotent re-ingestion)",
+        "Verify the total stored row count matches your expected chunk count",
+        "Time how long full ingestion takes and note it for later cost/performance discussion"
+      ],
+      "exercises": [
+        "Deliberately interrupt ingestion partway through and confirm re-running it doesn't create duplicates"
+      ],
+      "assignmentTitle": "Embedding Pipeline for the Capstone",
+      "assignmentDescription": "Build a complete embed-and-store pipeline for your knowledge assistant's chunks, with rate-limit-aware batching and idempotent re-ingestion, verified against your expected chunk count.",
+      "deliverable": "A working embedding pipeline that correctly and idempotently populates your vector table.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 258: Chunking strategies"],
+      "resources": [],
+      "completionCriteria": [
+        "All chunks are correctly embedded and stored",
+        "Re-running ingestion does not create duplicate rows",
+        "Batching correctly handles the full document set without rate-limit failures"
+      ],
+      "selfAssessmentQuestions": [
+        "What would happen to my app if ingestion failed halfway through a huge document set, before I added idempotency?",
+        "Is my ingestion fast enough that I'd actually re-run it when documents change?"
+      ]
+    },
+    {
+      "dayNumber": 260,
+      "dayType": "project",
+      "topic": "Capstone: Building the Retrieval Step",
+      "subtopic": "Finding the right chunks for a question",
+      "objectives": [
+        "Build the retrieval step that finds relevant chunks for a user's question",
+        "Tune how many chunks to retrieve and how to filter weak matches"
+      ],
+      "concepts": [
+        "Retrieval: embedding the user's question and searching for the closest stored chunks",
+        "Top-K retrieval and why more isn't always better"
+      ],
+      "tasks": [
+        "Write a retrieve(question) function that embeds the question and returns the top K matching chunks",
+        "Test retrieval against your 10 target questions from Day 257 and check the returned chunks make sense",
+        "Experiment with different K values (e.g. 3 vs 8) and note the effect on relevance",
+        "Add a minimum-similarity threshold to filter out clearly irrelevant chunks",
+        "Log retrieved chunk sources for every test question for later evaluation"
+      ],
+      "exercises": [
+        "Find a target question where retrieval initially fails, and adjust chunking or K to fix it"
+      ],
+      "assignmentTitle": "Retrieval Step Implementation",
+      "assignmentDescription": "Build and tune a retrieve(question) function for your knowledge assistant, tested against your 10 target questions with logged, relevant results.",
+      "deliverable": "A working, tuned retrieval function with logged test results for all 10 target questions.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 259: Embedding pipeline"],
+      "resources": [],
+      "completionCriteria": [
+        "Retrieval returns genuinely relevant chunks for most of the 10 target questions",
+        "A sensible K value and similarity threshold are chosen and justified",
+        "At least one initially-failing question was diagnosed and fixed"
+      ],
+      "selfAssessmentQuestions": [
+        "Which of my 10 target questions was hardest for retrieval, and why?",
+        "Do I understand the tradeoff between retrieving more chunks versus fewer?"
+      ]
+    },
+    {
+      "dayNumber": 261,
+      "dayType": "project",
+      "topic": "Capstone: Generation with Citations",
+      "subtopic": "Answering questions using retrieved chunks, with sources",
+      "objectives": [
+        "Combine retrieval with generation to answer real questions",
+        "Make the assistant cite which source document(s) it used"
+      ],
+      "concepts": [
+        "The 'augmented' part of RAG: putting retrieved chunks into the prompt as context",
+        "Instructing the model to answer only from the provided context, and to cite sources",
+        "Why citations build trust and let users verify answers"
+      ],
+      "tasks": [
+        "Write a prompt template that includes retrieved chunks as context plus clear instructions to answer only from them",
+        "Instruct the model to cite which source document(s) it used in its answer",
+        "Run all 10 target questions through the full retrieve-then-generate pipeline",
+        "Manually check each answer against the source documents for accuracy",
+        "Note any answer that wasn't properly grounded in the retrieved context"
+      ],
+      "exercises": [
+        "Ask a question that is NOT answerable from your documents, and check whether the assistant correctly says so instead of making something up"
+      ],
+      "assignmentTitle": "RAG Answer Generation with Citations",
+      "assignmentDescription": "Build the full retrieve-then-generate step for your knowledge assistant, producing cited, source-grounded answers for all 10 target questions, including one unanswerable question handled correctly.",
+      "deliverable": "A working RAG pipeline producing accurate, cited answers, tested against all 10 target questions plus one unanswerable one.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 260: Retrieval step"],
+      "resources": [],
+      "completionCriteria": [
+        "Answers correctly cite their source document(s)",
+        "Manual accuracy checks pass for the majority of the 10 target questions",
+        "The unanswerable question is correctly identified rather than answered with a guess"
+      ],
+      "selfAssessmentQuestions": [
+        "Did my assistant ever answer confidently from outside the provided context? What would I change to prevent that?",
+        "Would I trust this assistant's citations enough to actually check the source myself?"
+      ]
+    },
+    {
+      "dayNumber": 262,
+      "dayType": "review",
+      "topic": "Knowledge Assistant Mid-Point Review",
+      "subtopic": "Checking the knowledge assistant end-to-end before hardening it",
+      "objectives": [
+        "Review the full pipeline built so far for correctness and gaps",
+        "Plan the remaining hardening work for the second half of the capstone"
+      ],
+      "concepts": [
+        "Reviewing your own system end-to-end before adding more features"
+      ],
+      "tasks": [
+        "Run through all 10 target questions one more time and log pass/fail against your own judgment",
+        "Identify the weakest part of the current pipeline (ingestion, chunking, retrieval, or generation)",
+        "Refactor any messy or duplicated code accumulated over Days 257-261",
+        "Write a short plan for Days 263-269: evaluation, hallucination handling, safety, cost, rate limits, testing",
+        "Commit your current progress with a clear message describing the pipeline so far"
+      ],
+      "exercises": [
+        "Pick the single most embarrassing bug or rough edge in your current pipeline and fix it today"
+      ],
+      "assignmentTitle": "Capstone Mid-Point Review",
+      "assignmentDescription": "Write a short review document scoring your pipeline against all 10 target questions, identifying the weakest component, and planning the remaining capstone days.",
+      "deliverable": "A review document with pass/fail results, an identified weak point, and a plan for the rest of the capstone.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 261: Generation with citations"],
+      "resources": [],
+      "completionCriteria": [
+        "All 10 target questions are re-tested and honestly scored",
+        "A real weak point is identified with evidence, not guessed",
+        "A concrete plan exists for the remaining capstone days"
+      ],
+      "selfAssessmentQuestions": [
+        "If I had to ship this today, what would I be most nervous about?",
+        "Am I proud of this pipeline so far, independent of what's still missing?"
+      ]
+    },
+    {
+      "dayNumber": 263,
+      "dayType": "project",
+      "topic": "Capstone: Evaluating Retrieval Quality",
+      "subtopic": "Measuring whether retrieval is actually working",
+      "objectives": [
+        "Build a simple evaluation set for retrieval quality",
+        "Measure retrieval performance objectively, not just by feel"
+      ],
+      "concepts": [
+        "An evaluation set: a list of questions paired with the answer you'd expect to be retrieved",
+        "Why 'it felt right' isn't good enough once you start changing your pipeline",
+        "Simple retrieval metrics: did the correct chunk appear in the top K results?"
+      ],
+      "tasks": [
+        "Build an evaluation set: for each of your 10+ target questions, note which document should be retrieved",
+        "Write a script that runs retrieval for each question and checks if the expected source appears in the top K",
+        "Calculate a simple accuracy score (e.g. 7/10 questions retrieved the right source)",
+        "Try adjusting chunk size or K based on the evaluation results and re-measure",
+        "Write a short note on what the evaluation taught you that manual testing didn't"
+      ],
+      "exercises": [
+        "Add 5 new evaluation questions you haven't tested before and run the same measurement"
+      ],
+      "assignmentTitle": "Retrieval Evaluation Script",
+      "assignmentDescription": "Build an evaluation script that measures retrieval accuracy against a labeled question set of at least 15 questions, with before/after results from one tuning change.",
+      "deliverable": "A working evaluation script with a measured accuracy score and documented before/after tuning results.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 262: Mid-point review"],
+      "resources": [],
+      "completionCriteria": [
+        "An evaluation set of at least 15 labeled questions exists",
+        "A real accuracy score is calculated from the evaluation script",
+        "A tuning change is tested and its effect on the score is documented"
+      ],
+      "selfAssessmentQuestions": [
+        "Did evaluation reveal a weakness I hadn't noticed from manual testing?",
+        "Could I now defend my chunking/retrieval settings with numbers, not just a feeling?"
+      ]
+    },
+    {
+      "dayNumber": 264,
+      "dayType": "project",
+      "topic": "Capstone: Hallucination Handling and 'I Don't Know' Cases",
+      "subtopic": "Making the assistant honest about its limits",
+      "objectives": [
+        "Reduce hallucination by tightening prompts and retrieval",
+        "Make the assistant explicitly say when it doesn't know something"
+      ],
+      "concepts": [
+        "Hallucination: the model generating plausible-sounding but false or unsupported content",
+        "Grounding: forcing answers to come only from retrieved context",
+        "A similarity threshold below which the assistant should refuse to answer rather than guess"
+      ],
+      "tasks": [
+        "Test your assistant with 5 questions that are clearly outside your document set",
+        "Check whether it correctly says 'I don't know' or 'this isn't covered in my documents'",
+        "Tighten your prompt instructions to discourage answering beyond the provided context",
+        "Add a similarity-score threshold: below it, skip generation and return a clear 'not found' message",
+        "Re-test your out-of-scope questions and confirm the fix works"
+      ],
+      "exercises": [
+        "Find one subtle hallucination (a plausible but wrong detail) in an earlier test answer, and explain what in your pipeline allowed it"
+      ],
+      "assignmentTitle": "Hallucination Reduction Pass",
+      "assignmentDescription": "Harden your knowledge assistant against hallucination: test and fix its handling of at least 5 out-of-scope questions, with a documented before/after comparison.",
+      "deliverable": "A hardened assistant that correctly refuses to answer out-of-scope questions, with before/after test results.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 263: Evaluating retrieval quality"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 5 out-of-scope questions are correctly handled with an honest 'I don't know'",
+        "A similarity threshold is implemented and tested",
+        "One real hallucination example is documented with its root cause"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I trust this assistant not to embarrass me with a confident wrong answer now?",
+        "What's the tradeoff of setting the similarity threshold too high versus too low?"
+      ]
+    },
+    {
+      "dayNumber": 265,
+      "dayType": "project",
+      "topic": "Capstone: AI Safety Basics Applied to Your Assistant",
+      "subtopic": "Thinking about misuse and sensitive content",
+      "objectives": [
+        "Apply basic AI safety thinking to a real project",
+        "Add simple safeguards appropriate to your assistant's purpose"
+      ],
+      "concepts": [
+        "AI safety at an application level: preventing misuse, not just preventing wrong answers",
+        "Appropriate safeguards depend on what your app actually does and who uses it",
+        "Not over-engineering safety for a low-risk personal tool, while still being thoughtful"
+      ],
+      "tasks": [
+        "List realistic ways your specific assistant could be misused or give harmful advice, given its actual document set",
+        "Add any safeguards that are genuinely appropriate (e.g. refusing certain categories of request, if relevant)",
+        "Review your system prompt for anything that could encourage overconfident or unsafe answers",
+        "Write a short safety note describing what you considered and why you did or didn't add specific safeguards",
+        "Discuss (in writing) what would change if this assistant had many users instead of just you"
+      ],
+      "exercises": [
+        "Try one deliberately adversarial or edge-case prompt and evaluate how your assistant handled it"
+      ],
+      "assignmentTitle": "AI Safety Review",
+      "assignmentDescription": "Write a safety review note for your knowledge assistant covering realistic misuse scenarios, the safeguards you added (or deliberately didn't), and one adversarial test case.",
+      "deliverable": "A written safety review plus any safeguards implemented as a result.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 264: Hallucination handling"],
+      "resources": [
+        { "title": "Anthropic: Safety", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "Realistic misuse scenarios specific to this assistant are identified, not generic ones",
+        "Safeguard decisions are justified, whether or not safeguards were added",
+        "One adversarial test case is documented with its outcome"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I think about safety as 'a checkbox' or as a real design question? Be honest.",
+        "What would change about my safety approach if 1,000 strangers used this tomorrow?"
+      ]
+    },
+    {
+      "dayNumber": 266,
+      "dayType": "project",
+      "topic": "Capstone: Cost Management",
+      "subtopic": "Understanding and controlling what this actually costs",
+      "objectives": [
+        "Calculate the real cost of running the knowledge assistant",
+        "Identify ways to reduce cost without hurting quality"
+      ],
+      "concepts": [
+        "Every embedding call and every generation call costs tokens, which cost money",
+        "Caching repeated or similar questions to avoid recomputation",
+        "Choosing a smaller/cheaper model for simpler steps where it's good enough"
+      ],
+      "tasks": [
+        "Calculate the total token cost of your ingestion run (embedding every chunk)",
+        "Calculate the average cost per question asked (retrieval + generation)",
+        "Estimate monthly cost at a realistic usage level (e.g. 20 questions/day)",
+        "Identify one place you could cut cost (caching, shorter context, a cheaper model for a sub-task)",
+        "Implement that one cost optimization and re-measure"
+      ],
+      "exercises": [
+        "Compare the cost of your current context size per question against a version using fewer retrieved chunks"
+      ],
+      "assignmentTitle": "Cost Analysis and Optimization",
+      "assignmentDescription": "Write a cost report for your knowledge assistant (ingestion cost, per-question cost, monthly estimate) and implement one real cost optimization with before/after numbers.",
+      "deliverable": "A cost report with real numbers and one implemented, measured cost optimization.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 265: AI safety review"],
+      "resources": [],
+      "completionCriteria": [
+        "Ingestion and per-question costs are calculated from real token usage, not guesses",
+        "A monthly cost estimate is provided at a stated usage level",
+        "One cost optimization is implemented with a measured before/after difference"
+      ],
+      "selfAssessmentQuestions": [
+        "Was the actual cost higher or lower than I expected before calculating it?",
+        "Which cost lever gave the best savings for the least quality tradeoff?"
+      ]
+    },
+    {
+      "dayNumber": 267,
+      "dayType": "project",
+      "topic": "Capstone: Rate Limits and Retry Logic",
+      "subtopic": "Handling the API's limits gracefully",
+      "objectives": [
+        "Understand rate limits and why they exist",
+        "Add proper retry and backoff logic for rate-limited and transient failures"
+      ],
+      "concepts": [
+        "Rate limits: a cap on how many requests/tokens you can send in a given time window",
+        "Exponential backoff: waiting progressively longer between retries",
+        "Distinguishing retryable errors (rate limits, transient network issues) from non-retryable ones (bad request)"
+      ],
+      "tasks": [
+        "Read about your provider's rate limit error and how it's signaled in the response",
+        "Add retry-with-exponential-backoff logic to every AI API call in your assistant",
+        "Simulate a rate-limit scenario (or review provider docs) and confirm your retry logic handles it",
+        "Make sure non-retryable errors (like a malformed request) fail fast instead of retrying forever",
+        "Add a sensible maximum retry count and a clear final error message if all retries fail"
+      ],
+      "exercises": [
+        "Write a small test that forces one API call to fail twice before succeeding, and confirm your retry logic recovers correctly"
+      ],
+      "assignmentTitle": "Rate Limit and Retry Hardening",
+      "assignmentDescription": "Add robust retry-with-backoff logic across every AI API call in your knowledge assistant, correctly distinguishing retryable from non-retryable failures, with a test proving it works.",
+      "deliverable": "Hardened API call handling with correct retry/backoff behavior, verified by a real test.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 251: AI application architecture"],
+      "resources": [],
+      "completionCriteria": [
+        "Retry-with-backoff is correctly applied to all AI API calls",
+        "Non-retryable errors fail fast rather than retrying needlessly",
+        "A test demonstrates correct recovery from a simulated transient failure"
+      ],
+      "selfAssessmentQuestions": [
+        "What would have happened to a real user if my assistant hit a rate limit before today's work?",
+        "Do I understand the difference between an error worth retrying and one that never will succeed on retry?"
+      ]
+    },
+    {
+      "dayNumber": 268,
+      "dayType": "project",
+      "topic": "Capstone: Testing Non-Deterministic Systems",
+      "subtopic": "How do you test something that can answer differently each time?",
+      "objectives": [
+        "Design tests appropriate for an AI-powered feature",
+        "Separate what can be tested deterministically from what needs a different approach"
+      ],
+      "concepts": [
+        "Deterministic parts (chunking, retrieval logic, database queries) can be unit tested normally",
+        "Non-deterministic parts (the model's exact wording) need different checks: did it cite the right source? Did it avoid forbidden content? Is the answer roughly correct?",
+        "Using your Day 263 evaluation set as a form of regression test"
+      ],
+      "tasks": [
+        "Write normal unit tests for your deterministic pipeline pieces (chunking function, retrieval function)",
+        "Write 'property' style tests for generation: not exact text match, but checks like 'contains a citation' or 'does not claim X'",
+        "Re-run your Day 263 evaluation set as an automated regression test with a pass/fail threshold",
+        "Add this test suite to run easily with a single command",
+        "Write a short note on what you would and wouldn't trust an automated test to catch here"
+      ],
+      "exercises": [
+        "Deliberately break your retrieval function and confirm your test suite catches it"
+      ],
+      "assignmentTitle": "AI Feature Test Suite",
+      "assignmentDescription": "Build a test suite for your knowledge assistant covering deterministic unit tests, property-style checks on generated answers, and an automated regression run of your evaluation set.",
+      "deliverable": "A runnable test suite that correctly catches a deliberately introduced bug.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 263: Evaluating retrieval quality"],
+      "resources": [],
+      "completionCriteria": [
+        "Deterministic pipeline pieces have real unit tests",
+        "Property-style checks correctly validate generated answers without requiring exact text match",
+        "The test suite correctly catches a deliberately introduced bug"
+      ],
+      "selfAssessmentQuestions": [
+        "What part of my AI feature would I still not fully trust an automated test to catch?",
+        "Did building tests reveal any pipeline assumption I hadn't noticed before?"
+      ]
+    },
+    {
+      "dayNumber": 269,
+      "dayType": "project",
+      "topic": "Capstone: Final Polish and Documentation",
+      "subtopic": "Making the knowledge assistant presentable and usable",
+      "objectives": [
+        "Polish the knowledge assistant into something presentable",
+        "Write documentation someone else could follow to run it"
+      ],
+      "concepts": [
+        "Documentation as part of finishing a project, not an optional extra"
+      ],
+      "tasks": [
+        "Clean up the code: remove dead code, improve naming, add comments where genuinely needed",
+        "Write a README covering what the assistant does, how to set it up, and how to use it",
+        "Add a simple usage example or demo script that shows the assistant answering a real question",
+        "Run through your full test suite and evaluation set one final time",
+        "Push the finished capstone to GitHub"
+      ],
+      "exercises": [
+        "Ask someone (or imagine a stranger) reading only your README — could they actually get this running?"
+      ],
+      "assignmentTitle": "Capstone Final Polish",
+      "assignmentDescription": "Finish, document, and push the complete knowledge assistant capstone, with a README thorough enough for someone else to set it up and run it.",
+      "deliverable": "A polished, documented, pushed knowledge assistant with passing tests and evaluation.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 268: Testing non-deterministic systems"],
+      "resources": [],
+      "completionCriteria": [
+        "The README clearly explains setup and usage",
+        "The full test suite and evaluation set pass",
+        "The project is pushed to GitHub in a finished state"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I be comfortable sharing this project's link on LinkedIn right now?",
+        "What's the one feature I'd add next if I kept working on this?"
+      ]
+    },
+    {
+      "dayNumber": 270,
+      "dayType": "assessment",
+      "topic": "Phase 9 Assessment and Reflection",
+      "subtopic": "Proving AI engineering fundamentals and preparing for AI agents",
+      "objectives": [
+        "Demonstrate overall Phase 9 competence through a mixed assessment",
+        "Reflect honestly on building a real RAG application",
+        "Prepare for Phase 10's move into AI agents"
+      ],
+      "concepts": [
+        "Phase-gate assessment: proving readiness before moving into agentic AI",
+        "RAG as the foundation that agent tool-use (Phase 10) will build on"
+      ],
+      "tasks": [
+        "Complete a mixed Phase 9 assessment: explain tokens/embeddings, build a 2-tool agent loop from scratch, and design chunking for a new document set, all from memory",
+        "Grade your own assessment honestly against the grading bands, noting any topic to revisit before Phase 10",
+        "Review your knowledge assistant capstone one more time: is the README accurate, do the tests pass?",
+        "Draft your LinkedIn update for this phase, based only on what you actually built (the RAG knowledge assistant)",
+        "Write a full Phase 9 reflection: what you learned, what was hardest, what surprised you, and what you're looking forward to with AI agents in Phase 10"
+      ],
+      "exercises": [
+        "Explain RAG to a non-technical friend in under 2 minutes, then write down how it went"
+      ],
+      "assignmentTitle": "Phase 9 Final Assessment and Reflection",
+      "assignmentDescription": "Complete the mixed assessment, self-grade honestly, do a final check of your capstone, and write a full Phase 9 reflection covering what you learned and what's next.",
+      "deliverable": "Completed assessment tasks, a self-graded score, a verified capstone, and a written Phase 9 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 269: Final polish"],
+      "resources": [],
+      "completionCriteria": [
+        "All assessment tasks are attempted honestly from memory",
+        "A self-graded score is given with genuine justification",
+        "The capstone is confirmed working end-to-end one final time",
+        "A complete, honest Phase 9 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I build a basic RAG pipeline again from scratch, on a new document set, without this course open?",
+        "Am I excited or nervous about AI agents in Phase 10 — and why?"
+      ]
+    }
+  ]
+}

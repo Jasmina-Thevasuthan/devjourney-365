@@ -1,0 +1,1310 @@
+{
+  "phaseNumber": 8,
+  "title": "Computer Science & System Design",
+  "focus": "Data structures, algorithms, and scalable systems",
+  "startDay": 211,
+  "endDay": 240,
+  "days": [
+    {
+      "dayNumber": 211,
+      "dayType": "learning",
+      "topic": "Arrays and Big O Notation",
+      "subtopic": "Measuring how code performance scales",
+      "objectives": [
+        "Explain Big O notation in plain language",
+        "Analyze the time complexity of simple array operations",
+        "Recognize O(1), O(n), O(n^2), and O(log n) in real code"
+      ],
+      "concepts": [
+        "Big O as a way to describe how work grows as input grows",
+        "Array access is O(1); searching an unsorted array is O(n)",
+        "Nested loops over the same array are often O(n^2)",
+        "Why Big O ignores constants and focuses on growth rate"
+      ],
+      "tasks": [
+        "Write 3 functions operating on arrays (e.g. access by index, linear search, a nested-loop comparison) and label each with its Big O complexity",
+        "Time (using console.time) how each function performs on arrays of 1,000 vs 100,000 items",
+        "Compare your predicted complexity to the actual timing results",
+        "Rewrite the O(n^2) function to be O(n) if possible, and re-measure",
+        "Write 3 sentences explaining Big O to someone who has never heard of it"
+      ],
+      "exercises": [
+        "Given 5 short code snippets, label each with its Big O complexity before running any timing test"
+      ],
+      "assignmentTitle": "Big O in Practice",
+      "assignmentDescription": "Write day211.js with 3 labeled, timed array functions of different complexities, plus a comparison of predicted vs measured performance at two input sizes.",
+      "deliverable": "A day211.js file with 3 complexity-labeled functions and real timing measurements.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 15: Arrays"],
+      "resources": [
+        { "title": "MDN: Array", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" }
+      ],
+      "completionCriteria": [
+        "All 3 functions are correctly labeled with Big O complexity",
+        "Real timing measurements were taken at two input sizes",
+        "The O(n^2) function was successfully improved or explained why it couldn't be"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I estimate the Big O of a new function just by reading it?",
+        "Did the timing results match my predictions?",
+        "Why does Big O ignore constant factors?"
+      ]
+    },
+    {
+      "dayNumber": 212,
+      "dayType": "learning",
+      "topic": "Linked Lists",
+      "subtopic": "Building a data structure from scratch",
+      "objectives": [
+        "Explain what a linked list is and how it differs from an array",
+        "Implement a singly linked list from scratch",
+        "Add insert, delete, and traverse operations"
+      ],
+      "concepts": [
+        "Nodes and pointers (next references) instead of contiguous memory",
+        "Why linked lists have O(1) insertion at the head but O(n) search",
+        "Singly vs doubly linked lists (singly is enough for this exercise)"
+      ],
+      "tasks": [
+        "Implement a Node class/object with a value and a next pointer",
+        "Implement a LinkedList class with insertAtHead, insertAtTail, and toArray methods",
+        "Implement a delete(value) method that removes the first matching node",
+        "Implement a find(value) method and analyze its Big O complexity",
+        "Write a comparison note: when would you choose a linked list over an array?"
+      ],
+      "exercises": [
+        "Implement a method that reverses the linked list in place"
+      ],
+      "assignmentTitle": "Linked List From Scratch",
+      "assignmentDescription": "Build a working singly linked list class with insert, delete, find, and reverse operations, tested with at least 5 operations in sequence.",
+      "deliverable": "A working LinkedList implementation with a test script exercising all operations.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 211: Big O notation"],
+      "resources": [],
+      "completionCriteria": [
+        "The linked list correctly supports insert, delete, and find",
+        "The reverse operation correctly reverses the list in place",
+        "The array-vs-linked-list comparison note is accurate"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I draw a linked list's node structure on paper without looking it up?",
+        "Do I understand why reversing a linked list is trickier than reversing an array?",
+        "When would I actually reach for a linked list in real code?"
+      ]
+    },
+    {
+      "dayNumber": 213,
+      "dayType": "learning",
+      "topic": "Stacks and Queues",
+      "subtopic": "Last-in-first-out and first-in-first-out structures",
+      "objectives": [
+        "Implement a stack (LIFO) and a queue (FIFO) from scratch",
+        "Recognize real-world problems that map to stacks or queues",
+        "Use a stack to solve a balanced-parentheses style problem"
+      ],
+      "concepts": [
+        "Stack: push/pop, last-in-first-out",
+        "Queue: enqueue/dequeue, first-in-first-out",
+        "Real examples: undo history (stack), task processing order (queue)"
+      ],
+      "tasks": [
+        "Implement a Stack class with push, pop, peek, and isEmpty",
+        "Implement a Queue class with enqueue, dequeue, peek, and isEmpty",
+        "Use your Stack to solve: check if a string's parentheses/brackets are balanced",
+        "Use your Queue to simulate a simple task-processing order (print tasks in the order they arrive)",
+        "Write a note on one real feature (in any app you use) that's probably backed by a stack or queue"
+      ],
+      "exercises": [
+        "Implement a stack using only an array's push/pop (no new data structure), and compare the two implementations"
+      ],
+      "assignmentTitle": "Stacks and Queues in Practice",
+      "assignmentDescription": "Build working Stack and Queue classes, then use the Stack to solve the balanced-parentheses problem and the Queue to simulate ordered task processing.",
+      "deliverable": "Working Stack and Queue classes plus both solved practice problems.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 212: Linked lists"],
+      "resources": [],
+      "completionCriteria": [
+        "The balanced-parentheses checker correctly handles at least 5 test strings",
+        "The queue simulation processes tasks in correct first-in-first-out order",
+        "Both data structures correctly implement their core operations"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain the parentheses-checking algorithm to someone step by step?",
+        "Can I name 3 real features that are probably stacks or queues under the hood?",
+        "Which was more intuitive for me: stacks or queues?"
+      ]
+    },
+    {
+      "dayNumber": 214,
+      "dayType": "practice",
+      "topic": "Data Structure Practice",
+      "subtopic": "Solving problems with stacks, queues, and linked lists",
+      "objectives": [
+        "Apply stacks, queues, and linked lists to solve unfamiliar problems",
+        "Choose the right data structure for a given problem",
+        "Practice reasoning about complexity before coding"
+      ],
+      "concepts": [
+        "Recognizing problem shapes that suggest a particular data structure",
+        "Trade-offs between array, linked list, stack, and queue for a given task"
+      ],
+      "tasks": [
+        "Solve: implement a function that reverses a queue using only a stack",
+        "Solve: given a string, use a stack to check if it's a palindrome",
+        "Solve: simulate a simple 'browser history' with back/forward using two stacks",
+        "For each solution, write one sentence justifying why you picked that data structure",
+        "Review your Day 211-213 work and identify the structure you're least confident with"
+      ],
+      "exercises": [
+        "Re-implement one of today's solutions using a different data structure than your first attempt, and compare"
+      ],
+      "assignmentTitle": "Data Structure Problem Set",
+      "assignmentDescription": "Solve all 3 practice problems (queue reversal, palindrome check, browser history simulation) with a one-sentence justification for each data structure choice.",
+      "deliverable": "3 solved problems with data-structure-choice justifications.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 213: Stacks and queues"],
+      "resources": [],
+      "completionCriteria": [
+        "All 3 problems are solved correctly",
+        "Each solution includes a clear justification for its data structure choice",
+        "The least-confident structure was identified honestly"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I picking data structures faster than I was 3 days ago?",
+        "Which structure do I still want more practice with?",
+        "Did comparing two implementations of the same problem teach me anything?"
+      ]
+    },
+    {
+      "dayNumber": 215,
+      "dayType": "learning",
+      "topic": "Hash Maps",
+      "subtopic": "Fast lookups using key-value storage",
+      "objectives": [
+        "Explain how a hash map achieves close to O(1) lookup",
+        "Use JavaScript's Map and plain objects as hash maps",
+        "Recognize problems that become much faster with a hash map"
+      ],
+      "concepts": [
+        "Hashing: converting a key into an array index",
+        "Collisions and how they're handled (conceptually, not implementation detail)",
+        "Average O(1) lookup, insert, and delete",
+        "When a hash map beats a linear search through an array"
+      ],
+      "tasks": [
+        "Rewrite a Day 211 O(n) linear-search function to use a hash map instead, and compare performance",
+        "Solve: find the first non-repeating character in a string using a hash map in a single pass",
+        "Solve: given two arrays, find all common elements using a hash map (better than nested loops)",
+        "Compare the Big O of your hash-map solution to a brute-force nested-loop solution for the same problem",
+        "Write a note on the tradeoff a hash map makes (speed) versus an array (memory, ordering)"
+      ],
+      "exercises": [
+        "Solve the classic 'two sum' problem (find two numbers in an array that add up to a target) using a hash map in one pass"
+      ],
+      "assignmentTitle": "Hash Map Speed-Ups",
+      "assignmentDescription": "Write day215.js solving 3 problems (non-repeating character, common elements, two sum) using hash maps, each compared against a brute-force alternative's Big O.",
+      "deliverable": "A day215.js file with 3 hash-map-based solutions and Big O comparisons.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 214: Data structure practice"],
+      "resources": [
+        { "title": "MDN: Map", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map" }
+      ],
+      "completionCriteria": [
+        "All 3 problems are solved correctly using a hash map",
+        "Each solution includes a Big O comparison to a brute-force approach",
+        "The speed/memory/ordering tradeoff note is accurate"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain, in simple terms, why hash map lookup is close to O(1)?",
+        "Do I now reach for a hash map when I see a 'find pairs' or 'count occurrences' problem?",
+        "What's one real feature in an app I use that's probably backed by a hash map?"
+      ]
+    },
+    {
+      "dayNumber": 216,
+      "dayType": "project",
+      "topic": "Project: Implement a Hash Map From Scratch (Part 1)",
+      "subtopic": "Building your own hash map instead of using Map",
+      "objectives": [
+        "Implement a basic hash map from scratch, including your own hash function",
+        "Handle collisions using a simple strategy",
+        "Understand hash maps at a deeper level than just using the built-in Map"
+      ],
+      "concepts": [
+        "Writing a simple hash function (e.g. summing character codes, modulo bucket count)",
+        "Handling collisions with chaining (an array or linked list per bucket)"
+      ],
+      "tasks": [
+        "Plan a HashMap class with a fixed number of buckets (an array of arrays)",
+        "Write a simple hash function that converts a string key into a bucket index",
+        "Implement set(key, value) that handles collisions by chaining (storing multiple entries per bucket)",
+        "Implement get(key) that correctly finds a value even when its bucket has collisions",
+        "Test your hash map with at least 10 keys, including at least one deliberate collision"
+      ],
+      "exercises": [
+        "Count how many collisions occurred with your test keys and your current bucket count"
+      ],
+      "assignmentTitle": "Hash Map From Scratch (Part 1)",
+      "assignmentDescription": "Implement a working HashMap class from scratch with your own hash function and chaining-based collision handling, tested with at least 10 keys.",
+      "deliverable": "A working from-scratch HashMap with set/get, tested against at least one real collision.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 215: Hash maps"],
+      "resources": [],
+      "completionCriteria": [
+        "set and get work correctly, including when collisions occur",
+        "The hash function distributes keys reasonably across buckets",
+        "At least one real collision was tested and handled correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand hash maps more deeply now than when I was just using Map?",
+        "Is my hash function reasonably well-distributed, or do most keys collide?",
+        "What would happen to performance if I kept adding keys without growing the bucket count?"
+      ]
+    },
+    {
+      "dayNumber": 217,
+      "dayType": "review",
+      "topic": "Project: Hash Map From Scratch (Part 2) + Week 1 Review",
+      "subtopic": "Finishing the hash map and reviewing linear data structures",
+      "objectives": [
+        "Add a delete operation and resizing to the hash map",
+        "Review stacks, queues, linked lists, and hash maps from Week 1",
+        "Reflect honestly on which data structure feels most and least natural"
+      ],
+      "concepts": [
+        "Resizing a hash map (growing the bucket count) to keep lookups fast as it fills up",
+        "Load factor as a simple signal for when to resize"
+      ],
+      "tasks": [
+        "Implement a delete(key) method on your hash map",
+        "Implement a simple resize: when the hash map gets too full (e.g. more entries than buckets), double the bucket count and re-insert all entries",
+        "Test that get still works correctly for all existing keys after a resize",
+        "Re-solve one Day 213 or Day 215 problem from memory to check retention",
+        "Write a Week 1 (Phase 8) reflection: which data structure clicked fastest, which needs more practice"
+      ],
+      "exercises": [
+        "Measure how many collisions occur before vs after a resize, using the same test keys from Day 216"
+      ],
+      "assignmentTitle": "Week 1 Data Structures Wrap-Up",
+      "assignmentDescription": "Add delete and resizing to your from-scratch hash map, verify correctness after resizing, and write a Week 1 reflection on all four data structures covered.",
+      "deliverable": "A complete from-scratch hash map with delete and resizing, plus a written Week 1 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 216: Hash map from scratch (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "delete correctly removes keys without breaking other entries",
+        "Resizing correctly preserves all existing key-value pairs",
+        "A genuine Week 1 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Did resizing reduce collisions the way I expected?",
+        "Which of the 4 data structures this week do I understand most deeply now?",
+        "Am I ready to move from linear structures into trees and graphs?"
+      ]
+    },
+    {
+      "dayNumber": 218,
+      "dayType": "learning",
+      "topic": "Trees and Binary Search Trees",
+      "subtopic": "Hierarchical data and fast ordered lookups",
+      "objectives": [
+        "Explain what a tree is and how a binary search tree keeps itself ordered",
+        "Implement a binary search tree with insert and search",
+        "Understand why BST operations are typically O(log n)"
+      ],
+      "concepts": [
+        "Trees: nodes with children, root, leaves",
+        "Binary search tree rule: left child smaller, right child larger",
+        "Why a balanced BST gives O(log n) search, and why an unbalanced one can degrade to O(n)"
+      ],
+      "tasks": [
+        "Implement a TreeNode and a BinarySearchTree class with an insert(value) method",
+        "Implement a search(value) method that returns true/false",
+        "Insert at least 10 values and manually verify the tree's shape makes sense",
+        "Insert values in already-sorted order and observe how the tree becomes unbalanced (a line, not a tree)",
+        "Write a note explaining why that unbalanced case loses the O(log n) advantage"
+      ],
+      "exercises": [
+        "Implement a method that returns the minimum and maximum values in the tree"
+      ],
+      "assignmentTitle": "Binary Search Tree From Scratch",
+      "assignmentDescription": "Implement a working binary search tree with insert, search, and min/max operations, including a demonstration of the unbalanced worst case.",
+      "deliverable": "A working BST implementation plus a demonstrated and explained unbalanced-tree example.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 217: Week 1 data structures wrap-up"],
+      "resources": [],
+      "completionCriteria": [
+        "insert and search both work correctly",
+        "min/max correctly find the extreme values",
+        "The unbalanced worst case is demonstrated and correctly explained"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I draw a binary search tree on paper after inserting 7 values?",
+        "Do I understand why sorted-order insertion is the worst case for a BST?",
+        "What real-world data might naturally form a tree shape?"
+      ]
+    },
+    {
+      "dayNumber": 219,
+      "dayType": "practice",
+      "topic": "Tree Traversal Practice",
+      "subtopic": "Visiting every node in different orders",
+      "objectives": [
+        "Implement in-order, pre-order, and post-order tree traversal",
+        "Use traversal to solve a real problem (e.g. printing a sorted list from a BST)",
+        "Practice recursive thinking on a tree structure"
+      ],
+      "concepts": [
+        "In-order, pre-order, and post-order traversal, and what each is useful for",
+        "Recursion as the natural way to process tree structures",
+        "In-order traversal of a BST visits values in sorted order"
+      ],
+      "tasks": [
+        "Implement inOrder(), preOrder(), and postOrder() traversal methods on your Day 218 BST",
+        "Confirm that in-order traversal of your BST returns values in sorted order",
+        "Use in-order traversal to implement a toSortedArray() method",
+        "Implement a height(node) method that returns the tree's height recursively",
+        "Trace through one traversal by hand on paper before running the code, then compare"
+      ],
+      "exercises": [
+        "Implement a method that counts the total number of nodes in the tree recursively"
+      ],
+      "assignmentTitle": "Tree Traversal Practice",
+      "assignmentDescription": "Implement all 3 traversal orders plus height and node-count methods on your BST, with evidence that in-order traversal produces a sorted array.",
+      "deliverable": "A BST with working traversal, height, and count methods, including a sorted-array demonstration.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 218: Binary search trees"],
+      "resources": [],
+      "completionCriteria": [
+        "All 3 traversal orders are implemented correctly",
+        "In-order traversal correctly produces a sorted array",
+        "height and node-count are correctly implemented recursively"
+      ],
+      "selfAssessmentQuestions": [
+        "Did tracing the traversal by hand match what the code actually did?",
+        "Am I getting more comfortable writing recursive functions?",
+        "Which traversal order would I use to delete an entire tree safely, and why?"
+      ]
+    },
+    {
+      "dayNumber": 220,
+      "dayType": "learning",
+      "topic": "Graphs",
+      "subtopic": "Modeling connections and relationships",
+      "objectives": [
+        "Explain what a graph is and how it generalizes trees",
+        "Represent a graph using an adjacency list",
+        "Implement breadth-first search (BFS) and depth-first search (DFS)"
+      ],
+      "concepts": [
+        "Graphs: nodes (vertices) and connections (edges), directed or undirected",
+        "Adjacency list representation",
+        "BFS explores level by level (using a queue); DFS explores deeply first (using a stack or recursion)"
+      ],
+      "tasks": [
+        "Represent a small social-network-style graph (people and friendships) as an adjacency list",
+        "Implement breadthFirstSearch(start) that returns nodes in BFS order",
+        "Implement depthFirstSearch(start) that returns nodes in DFS order",
+        "Use BFS to find the shortest path (fewest connections) between two people in your graph",
+        "Write a note on one real feature (e.g. 'people you may know', route finding) that likely uses BFS or DFS"
+      ],
+      "exercises": [
+        "Add a feature to detect whether your graph has a cycle, using DFS"
+      ],
+      "assignmentTitle": "Graph Traversal Practice",
+      "assignmentDescription": "Build an adjacency-list graph with working BFS and DFS, use BFS to find a shortest path between two nodes, and implement cycle detection.",
+      "deliverable": "A graph implementation with BFS, DFS, shortest-path, and cycle-detection all working.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 219: Tree traversal practice"],
+      "resources": [],
+      "completionCriteria": [
+        "BFS and DFS both correctly traverse the graph",
+        "The shortest-path result using BFS is correct",
+        "Cycle detection correctly identifies cycles in a test graph"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain, without notes, why BFS finds the shortest path in an unweighted graph?",
+        "Do I understand the difference between a tree and a graph now?",
+        "What's a real system I use that's probably modeled as a graph?"
+      ]
+    },
+    {
+      "dayNumber": 221,
+      "dayType": "learning",
+      "topic": "Searching Algorithms",
+      "subtopic": "Linear search vs binary search",
+      "objectives": [
+        "Implement linear search and binary search",
+        "Explain why binary search requires sorted data",
+        "Compare their Big O complexities with real measurements"
+      ],
+      "concepts": [
+        "Linear search: O(n), checks each item in order",
+        "Binary search: O(log n), repeatedly halves a sorted search space",
+        "Why binary search fails silently (gives wrong answers) on unsorted data"
+      ],
+      "tasks": [
+        "Implement linearSearch(array, target) and binarySearch(sortedArray, target)",
+        "Test both on the same sorted array of 10,000 numbers and time each with console.time",
+        "Deliberately run binary search on unsorted data and observe the incorrect result",
+        "Implement binary search recursively as well as iteratively, and compare the two versions",
+        "Write a note explaining when linear search is still the right choice despite being slower"
+      ],
+      "exercises": [
+        "Use binary search to solve a 'find the first occurrence of a value in a sorted array with duplicates' problem"
+      ],
+      "assignmentTitle": "Search Algorithm Comparison",
+      "assignmentDescription": "Implement linear and binary search (both iterative and recursive binary search), with real timing comparisons and a demonstrated binary-search failure on unsorted data.",
+      "deliverable": "Working search implementations with timing comparisons and the unsorted-data failure case documented.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 211: Big O notation"],
+      "resources": [],
+      "completionCriteria": [
+        "Both search algorithms are implemented correctly",
+        "Real timing measurements show binary search is meaningfully faster on large sorted data",
+        "The unsorted-data failure case is demonstrated and explained"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain binary search's halving strategy without looking at my code?",
+        "Do I understand why sorting first can still be worth it if you'll search many times?",
+        "Which version (iterative or recursive) did I find clearer to write?"
+      ]
+    },
+    {
+      "dayNumber": 222,
+      "dayType": "learning",
+      "topic": "Sorting Algorithms",
+      "subtopic": "Bubble sort, merge sort, and quicksort",
+      "objectives": [
+        "Implement bubble sort, merge sort, and quicksort from scratch",
+        "Compare their Big O complexities and real-world performance",
+        "Understand why JavaScript's built-in sort is usually the right practical choice"
+      ],
+      "concepts": [
+        "Bubble sort: simple but O(n^2)",
+        "Merge sort: divide and conquer, reliably O(n log n)",
+        "Quicksort: usually fast in practice, O(n log n) average case",
+        "Why you'd use the built-in Array.prototype.sort in real projects, but understanding these matters for interviews and reasoning about performance"
+      ],
+      "tasks": [
+        "Implement bubbleSort(array) and verify it correctly sorts a small array",
+        "Implement mergeSort(array) using the divide-and-conquer approach",
+        "Implement quickSort(array) using a pivot-based partition approach",
+        "Time all three (plus the built-in sort) on arrays of 100, 1,000, and 10,000 items",
+        "Write a short comparison table of your results and what it confirms about Big O"
+      ],
+      "exercises": [
+        "Test all three algorithms on an already-sorted array and an array sorted in reverse, noting any surprising performance differences"
+      ],
+      "assignmentTitle": "Sorting Algorithm Showdown",
+      "assignmentDescription": "Implement bubble sort, merge sort, and quicksort, then time all three plus the built-in sort across 3 input sizes, with a written comparison of the results.",
+      "deliverable": "3 working sort implementations with a timing comparison table against the built-in sort.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 221: Searching algorithms"],
+      "resources": [
+        { "title": "MDN: Array.prototype.sort", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort" }
+      ],
+      "completionCriteria": [
+        "All 3 sorting algorithms correctly sort test arrays",
+        "Timing results were collected across 3 input sizes",
+        "The written comparison correctly relates results to Big O"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain merge sort's divide-and-conquer approach to someone else?",
+        "Did any result surprise me compared to what Big O alone would predict?",
+        "Why might I still use the built-in sort in a real project despite building these myself?"
+      ]
+    },
+    {
+      "dayNumber": 223,
+      "dayType": "learning",
+      "topic": "Recursion and Problem-Solving Patterns",
+      "subtopic": "Two pointers, sliding window, and thinking recursively",
+      "objectives": [
+        "Solve problems recursively with a clear base case and recursive case",
+        "Apply the two-pointer pattern to an array problem",
+        "Apply the sliding-window pattern to a substring/subarray problem"
+      ],
+      "concepts": [
+        "Recursion: a function calling itself with a smaller version of the problem",
+        "Base case vs recursive case, and why a missing base case causes a stack overflow",
+        "Two-pointer pattern: moving two indices toward or away from each other",
+        "Sliding-window pattern: maintaining a moving range over an array or string"
+      ],
+      "tasks": [
+        "Write a recursive factorial and a recursive Fibonacci function, with clear base cases",
+        "Solve a two-pointer problem: given a sorted array, find two numbers that add up to a target",
+        "Solve a sliding-window problem: find the longest substring without repeating characters",
+        "Deliberately remove a base case from one recursive function and observe the stack overflow, then fix it",
+        "Write a note on how to recognize when a problem fits the two-pointer or sliding-window pattern"
+      ],
+      "exercises": [
+        "Solve one more sliding-window problem: find the maximum sum of any contiguous subarray of a fixed size k"
+      ],
+      "assignmentTitle": "Recursion and Pattern Practice",
+      "assignmentDescription": "Write day223.js with recursive factorial/Fibonacci, a two-pointer solution, and two sliding-window solutions, including a demonstrated and fixed stack overflow.",
+      "deliverable": "A day223.js file with all 5 problems solved and the stack overflow bug demonstrated and fixed.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 222: Sorting algorithms"],
+      "resources": [],
+      "completionCriteria": [
+        "Recursive functions have correct base cases and produce correct results",
+        "The two-pointer and sliding-window problems are solved correctly",
+        "The stack overflow demonstration and fix are both present"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I spot a missing base case just by reading recursive code now?",
+        "Do I recognize two-pointer and sliding-window problems faster than when I started today?",
+        "Which pattern (two-pointer or sliding-window) do I want more practice with?"
+      ]
+    },
+    {
+      "dayNumber": 224,
+      "dayType": "assessment",
+      "topic": "Algorithm Problem Set and Week 2 Assessment",
+      "subtopic": "Proving your data structures and algorithms skills",
+      "objectives": [
+        "Solve a mixed set of new data structure and algorithm problems under realistic conditions",
+        "Review Week 2's trees, graphs, searching, sorting, and recursion skills",
+        "Identify gaps to revisit before moving into systems topics"
+      ],
+      "concepts": [
+        "Mixed problem-solving as the real test of understanding, more than memorizing definitions"
+      ],
+      "tasks": [
+        "Solve 5 new problems without referring to past solutions: one tree problem, one graph problem, one searching/sorting problem, one recursion problem, and one hash map problem",
+        "Grade yourself honestly against the grading bands, noting any topic that needs revision",
+        "Re-read your Week 1 and Week 2 code and note which implementation you're most proud of",
+        "Push all of this week's data structure and algorithm implementations to GitHub in an organized folder",
+        "Write a Week 2 (Phase 8) reflection on your algorithmic thinking growth"
+      ],
+      "exercises": [
+        "Pick your weakest-feeling topic from this week and solve one more problem on it as reinforcement"
+      ],
+      "assignmentTitle": "Week 2 Assessment: Data Structures and Algorithms",
+      "assignmentDescription": "Solve 5 new mixed problems (tree, graph, search/sort, recursion, hash map), self-grade honestly, organize your GitHub repository, and write a Week 2 reflection.",
+      "deliverable": "5 solved assessment problems, a self-graded score, an organized GitHub repository, and a written reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 223: Recursion and problem-solving patterns"],
+      "resources": [],
+      "completionCriteria": [
+        "All 5 assessment problems are attempted honestly",
+        "A self-graded score is given with genuine justification",
+        "This week's work is organized and pushed to GitHub"
+      ],
+      "selfAssessmentQuestions": [
+        "Which data structure or algorithm would I now feel comfortable explaining in a technical interview?",
+        "What's the one topic from these two weeks I'd want to revisit before an interview?",
+        "Am I ready to shift from algorithms into systems and architecture?"
+      ]
+    },
+    {
+      "dayNumber": 225,
+      "dayType": "learning",
+      "topic": "Memory Fundamentals",
+      "subtopic": "How programs use memory",
+      "objectives": [
+        "Explain the difference between the stack and the heap at a practical level",
+        "Understand how JavaScript's garbage collector frees unused memory",
+        "Recognize a simple memory leak pattern"
+      ],
+      "concepts": [
+        "The call stack: where function calls and local variables live",
+        "The heap: where objects and arrays are allocated",
+        "Garbage collection: automatically freeing memory nothing references anymore",
+        "A simple memory leak: references that are never cleared (e.g. a growing array nothing ever removes from)"
+      ],
+      "tasks": [
+        "Write a deeply recursive function without a base case and observe the 'stack size exceeded' error — relate it to the call stack",
+        "Write a script that creates many objects, and use your browser or Node's memory tools to observe memory usage change",
+        "Create a deliberate memory leak pattern (e.g. an ever-growing array that something keeps referencing) and explain why it leaks",
+        "Fix the leak by removing the lingering reference, and re-observe memory behavior",
+        "Write 3 sentences in your own words explaining stack vs heap"
+      ],
+      "exercises": [
+        "Read about how closures can accidentally keep large objects alive longer than expected, and write one example"
+      ],
+      "assignmentTitle": "Memory Fundamentals Practice",
+      "assignmentDescription": "Demonstrate a stack overflow, observe memory growth from object creation, and create and fix a deliberate memory leak, all documented with your observations.",
+      "deliverable": "A day225.js file demonstrating all 3 scenarios with written observations.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 223: Recursion"],
+      "resources": [],
+      "completionCriteria": [
+        "The stack overflow example correctly relates to the call stack",
+        "The memory leak was correctly created, observed, and fixed",
+        "The stack vs heap explanation is accurate"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain to a teammate why a certain pattern might leak memory?",
+        "Do I understand what the garbage collector is actually doing?",
+        "Where in my own past projects might I have accidentally written a memory leak?"
+      ]
+    },
+    {
+      "dayNumber": 226,
+      "dayType": "learning",
+      "topic": "Operating System Basics",
+      "subtopic": "Processes, threads, and concurrency at a conceptual level",
+      "objectives": [
+        "Explain the difference between a process and a thread",
+        "Understand JavaScript's single-threaded, event-loop concurrency model",
+        "Relate this to why async/await doesn't create new threads"
+      ],
+      "concepts": [
+        "A process: an independent running program with its own memory",
+        "A thread: a unit of execution within a process; multiple threads can share memory",
+        "JavaScript's event loop: single-threaded, but handles concurrency via callbacks/microtasks",
+        "Why a long synchronous loop blocks everything else in JavaScript"
+      ],
+      "tasks": [
+        "Write a script with a deliberately long synchronous loop and observe that nothing else (e.g. a setTimeout) runs until it finishes",
+        "Break that same work into smaller async chunks (e.g. using setTimeout or an async loop) so other code can run in between",
+        "Research how Node.js handles I/O (like file or network operations) without blocking the main thread",
+        "Write 3 sentences explaining, in your own words, why 'JavaScript is single-threaded but non-blocking for I/O' isn't a contradiction",
+        "List 2 real bugs you might hit in a web app if you didn't understand the event loop"
+      ],
+      "exercises": [
+        "Use console.log with timestamps to visualize the order synchronous code, setTimeout, and Promises actually execute in"
+      ],
+      "assignmentTitle": "Event Loop Investigation",
+      "assignmentDescription": "Demonstrate a blocking synchronous loop, then fix it to be non-blocking, and document the execution order of sync code, setTimeout, and Promises with timestamps.",
+      "deliverable": "A day226.js file demonstrating blocking vs non-blocking behavior with timestamped execution order observations.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 225: Memory fundamentals"],
+      "resources": [
+        { "title": "MDN: Concurrency model and the event loop", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model" }
+      ],
+      "completionCriteria": [
+        "The blocking example correctly demonstrates the problem",
+        "The fixed version no longer blocks other code",
+        "The execution order observations correctly show sync-then-microtask-then-macrotask ordering"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why a Promise callback runs before a setTimeout callback, even with a 0ms delay?",
+        "Have I ever accidentally blocked a UI with synchronous work?",
+        "Does this change how I'd write a function that processes a huge array?"
+      ]
+    },
+    {
+      "dayNumber": 227,
+      "dayType": "learning",
+      "topic": "Networking Fundamentals and TCP/IP",
+      "subtopic": "How data actually travels between computers",
+      "objectives": [
+        "Explain what an IP address and a port are",
+        "Describe the basic steps of a TCP connection",
+        "Understand where HTTP fits on top of TCP/IP"
+      ],
+      "concepts": [
+        "IP addresses identify a machine; ports identify a specific service on that machine",
+        "TCP: a reliable, ordered connection between two machines (the 'three-way handshake', at a conceptual level)",
+        "UDP as a faster but unreliable alternative (briefly, for contrast)",
+        "HTTP as a protocol built on top of TCP"
+      ],
+      "tasks": [
+        "Use your terminal to run a basic network command (e.g. ping) against a few domains and note the results",
+        "Diagram (in a comment or simple drawing) the layers: your app -> HTTP -> TCP -> IP -> network",
+        "Research what a port number is and check which ports your local Supabase/Next.js setup use",
+        "Write 3 sentences explaining, in plain English, what happens when you type a URL and press enter (just the networking layer, not DNS yet — that's tomorrow)",
+        "Write a note on why TCP's reliability (resending lost packets) matters for something like loading a webpage"
+      ],
+      "exercises": [
+        "List the port numbers your own DevJourney-365-style local dev stack uses, and what each one is for"
+      ],
+      "assignmentTitle": "Networking Fundamentals Explainer",
+      "assignmentDescription": "Run basic network commands, diagram the networking layers from app to IP, and write a clear explanation of what a port is and why TCP's reliability matters.",
+      "deliverable": "A written networking explainer with a layer diagram and real local port examples.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 226: Operating system basics"],
+      "resources": [
+        { "title": "MDN: How does the Internet work?", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Networking/How_does_the_Internet_work" }
+      ],
+      "completionCriteria": [
+        "The layer diagram correctly orders app, HTTP, TCP, and IP",
+        "Real local port numbers are identified and explained correctly",
+        "The explanation is accurate and in simple English"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I now explain to a beginner what a port number is for?",
+        "Do I understand why TCP is a better fit than UDP for loading a webpage?",
+        "What part of networking still feels like a black box to me?"
+      ]
+    },
+    {
+      "dayNumber": 228,
+      "dayType": "learning",
+      "topic": "DNS and HTTP vs HTTPS",
+      "subtopic": "Turning domain names into addresses, and securing the connection",
+      "objectives": [
+        "Explain what DNS does and why it's needed",
+        "Explain the difference between HTTP and HTTPS",
+        "Understand, at a practical level, what a TLS certificate provides"
+      ],
+      "concepts": [
+        "DNS: translating a human-readable domain name into an IP address",
+        "DNS records (A, CNAME) at a basic level",
+        "HTTPS: HTTP encrypted with TLS, protecting data in transit",
+        "What a TLS certificate proves (identity + enables encryption), and what it doesn't prove (that a site is trustworthy content-wise)"
+      ],
+      "tasks": [
+        "Use a terminal DNS lookup command (e.g. nslookup or dig, if available) to resolve a few domains to IP addresses",
+        "Compare an http:// and https:// version of the same site in your browser and inspect the certificate information",
+        "Write out, step by step, what happens from typing a URL to seeing a page: DNS lookup, TCP connection, TLS handshake (if HTTPS), HTTP request, HTTP response",
+        "Research why your local development setup can use plain HTTP safely but a real production site should not",
+        "Write 3 sentences explaining why HTTPS matters even for a site with 'nothing sensitive' on it"
+      ],
+      "exercises": [
+        "Look up what HSTS is in one sentence, just enough to know it exists and roughly why it helps"
+      ],
+      "assignmentTitle": "DNS and HTTPS Explainer",
+      "assignmentDescription": "Perform real DNS lookups, compare HTTP and HTTPS versions of a site, and write a complete step-by-step explanation of what happens from typing a URL to seeing a page.",
+      "deliverable": "A written explainer covering DNS lookup and the full HTTP(S) request/response journey.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 227: Networking fundamentals"],
+      "resources": [
+        { "title": "MDN: What is a URL?", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/URL" }
+      ],
+      "completionCriteria": [
+        "Real DNS lookups were performed and their results correctly interpreted",
+        "The step-by-step URL-to-page explanation is complete and accurate",
+        "The HTTPS importance explanation goes beyond 'because security'"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain DNS using the phone-book analogy or a better one of my own?",
+        "Do I understand what a TLS certificate does and doesn't guarantee?",
+        "Why does my local dev environment get away with plain HTTP?"
+      ]
+    },
+    {
+      "dayNumber": 229,
+      "dayType": "learning",
+      "topic": "Caching Strategies",
+      "subtopic": "Making systems faster by remembering results",
+      "objectives": [
+        "Explain what caching is and why it improves performance",
+        "Implement a simple in-memory cache with a time-to-live (TTL)",
+        "Recognize cache invalidation as a genuinely hard problem"
+      ],
+      "concepts": [
+        "Caching: storing a result so a future request doesn't redo the same work",
+        "Cache hit vs cache miss",
+        "Time-to-live (TTL): how long a cached value stays valid",
+        "Cache invalidation: knowing when a cached value is now wrong"
+      ],
+      "tasks": [
+        "Write a slow function (e.g. one with an artificial delay) that simulates an expensive operation",
+        "Wrap it with a simple in-memory cache: if called again with the same input within a TTL, return the cached result instantly",
+        "Measure and compare the time for a cache miss vs a cache hit",
+        "Add cache invalidation: a way to manually clear a specific cached value when the underlying data changes",
+        "Write a note on a real caching bug risk: showing a user stale data because the cache wasn't invalidated correctly"
+      ],
+      "exercises": [
+        "Add a maximum cache size with a simple eviction rule (e.g. remove the oldest entry when full)"
+      ],
+      "assignmentTitle": "In-Memory Cache Implementation",
+      "assignmentDescription": "Build a simple in-memory cache with TTL, manual invalidation, and a size-based eviction rule, with measured before/after timing for cache hits.",
+      "deliverable": "A working cache implementation with TTL, invalidation, eviction, and real timing measurements.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 228: DNS and HTTPS"],
+      "resources": [],
+      "completionCriteria": [
+        "Cache hits are measurably faster than cache misses",
+        "TTL expiry and manual invalidation both work correctly",
+        "Eviction correctly removes entries when the cache is full"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain cache invalidation being 'hard' with a concrete example, not just the famous quote?",
+        "Where in my Phase 6/7 capstone project could a cache genuinely help?",
+        "What's the risk of caching something for too long versus not caching it at all?"
+      ]
+    },
+    {
+      "dayNumber": 230,
+      "dayType": "learning",
+      "topic": "Database Performance: Indexes and Query Optimization",
+      "subtopic": "Making SQL queries fast at scale",
+      "objectives": [
+        "Explain what a database index is and why it speeds up queries",
+        "Use EXPLAIN to see how Postgres executes a query",
+        "Add an index and measure the before/after performance difference"
+      ],
+      "concepts": [
+        "An index as a sorted lookup structure, similar in spirit to this week's trees/hash maps, built on a column",
+        "Sequential scan vs index scan",
+        "EXPLAIN (and EXPLAIN ANALYZE) showing the real query plan and cost",
+        "Indexes aren't free: they speed up reads but slow down writes and use storage"
+      ],
+      "tasks": [
+        "Using your Phase 6 database (or a fresh practice table with a few thousand rows), run EXPLAIN ANALYZE on a query filtering by an unindexed column",
+        "Note the query plan: is it a sequential scan? How long does it take?",
+        "Add an index on that column and re-run EXPLAIN ANALYZE",
+        "Compare the before/after query plans and timings",
+        "Write a note on why you wouldn't just index every column in every table"
+      ],
+      "exercises": [
+        "Find one real query in your Phase 6/7 capstone project that could benefit from an index, and apply it"
+      ],
+      "assignmentTitle": "Index and Query Optimization Practice",
+      "assignmentDescription": "Use EXPLAIN ANALYZE to measure a query before and after adding an index, applied to a real table, with a written comparison and a note on indexing tradeoffs.",
+      "deliverable": "Before/after EXPLAIN ANALYZE output showing a real performance improvement from an index.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 165: Indexes (Phase 6)", "Day 229: Caching strategies"],
+      "resources": [
+        { "title": "PostgreSQL: Using EXPLAIN", "type": "docs", "url": "https://www.postgresql.org/docs/current/using-explain.html" }
+      ],
+      "completionCriteria": [
+        "EXPLAIN ANALYZE was correctly run before and after adding the index",
+        "A real, measurable performance improvement is documented",
+        "The tradeoffs-of-indexing note is accurate"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I read a basic EXPLAIN ANALYZE output and identify whether an index is being used?",
+        "Did I find a genuinely useful index to add to my own capstone project?",
+        "What would happen to write performance if I indexed every column?"
+      ]
+    },
+    {
+      "dayNumber": 231,
+      "dayType": "review",
+      "topic": "Systems Practice and Week 3 Review",
+      "subtopic": "Reviewing memory, networking, and database performance",
+      "objectives": [
+        "Review memory, OS basics, networking, DNS/HTTPS, caching, and database performance from Week 3",
+        "Connect these systems concepts back to your own capstone project",
+        "Prepare for system design concepts next week"
+      ],
+      "concepts": [
+        "Systems thinking: how memory, network, and database performance all affect a user's experience of 'speed'"
+      ],
+      "tasks": [
+        "Re-explain, in writing, how a single request to your Phase 6/7 capstone travels: DNS, TCP/TLS, HTTP request, server processing, database query, response",
+        "Identify the slowest real step in that journey for your actual project, with evidence (timing or EXPLAIN output)",
+        "Re-solve one Week 3 concept from memory (e.g. explain caching or indexing out loud or in writing)",
+        "List 2 systems-level improvements you'd make to your capstone if you had more time",
+        "Write a Week 3 (Phase 8) reflection on what 'performance' means to you now versus before this week"
+      ],
+      "exercises": [
+        "Pick the single most impactful systems-level improvement from your list and actually implement it if time allows"
+      ],
+      "assignmentTitle": "Week 3 Systems Review",
+      "assignmentDescription": "Document your capstone's full request journey, identify its slowest real step with evidence, and write a Week 3 reflection on performance and systems thinking.",
+      "deliverable": "A documented request journey with real evidence of the slowest step, plus a written reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 230: Index and query optimization practice"],
+      "resources": [],
+      "completionCriteria": [
+        "The request journey description is accurate and specific to the real project",
+        "The slowest step is identified with real evidence, not a guess",
+        "A genuine Week 3 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Did mapping out the full request journey reveal anything surprising?",
+        "Do I now think about 'speed' in terms of specific bottlenecks instead of vague feelings?",
+        "Which systems topic from this week do I want to understand more deeply?"
+      ]
+    },
+    {
+      "dayNumber": 232,
+      "dayType": "learning",
+      "topic": "System Design Fundamentals",
+      "subtopic": "Load balancing and horizontal vs vertical scaling",
+      "objectives": [
+        "Explain the difference between scaling up (vertical) and scaling out (horizontal)",
+        "Explain what a load balancer does and why it's needed for horizontal scaling",
+        "Read and sketch a simple system design diagram"
+      ],
+      "concepts": [
+        "Vertical scaling: a bigger server; horizontal scaling: more servers",
+        "A load balancer distributing requests across multiple servers",
+        "Why horizontal scaling requires servers to be stateless (or share state externally, e.g. in a database)",
+        "Simple system design diagram notation: boxes for services, arrows for requests"
+      ],
+      "tasks": [
+        "Draw a simple diagram of a single-server setup for your capstone project (client -> server -> database)",
+        "Redraw it as a horizontally-scaled setup: client -> load balancer -> multiple servers -> database",
+        "Write a note on what would break in your actual capstone project if you ran 3 copies of it behind a load balancer right now (e.g. in-memory session state, your Day 229 in-memory cache)",
+        "Research how your Supabase/Postgres setup already handles being a shared, external data store that multiple server instances could safely use",
+        "Write 3 sentences explaining vertical vs horizontal scaling in your own words"
+      ],
+      "exercises": [
+        "List 2 real products you use daily that almost certainly run on many servers behind a load balancer"
+      ],
+      "assignmentTitle": "Scaling and Load Balancing Explainer",
+      "assignmentDescription": "Diagram your capstone project as single-server and horizontally-scaled setups, and identify what would actually break if you scaled it out right now.",
+      "deliverable": "Two system diagrams (single-server and scaled-out) plus a written list of real blockers to scaling your project.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 231: Week 3 systems review"],
+      "resources": [],
+      "completionCriteria": [
+        "Both diagrams are clear and correctly structured",
+        "At least one real, specific blocker to horizontal scaling is identified in the actual project",
+        "The vertical vs horizontal explanation is accurate"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I draw this diagram on a whiteboard in an interview without hesitating?",
+        "Did I find a real statefulness problem in my own project I hadn't considered?",
+        "Why does a shared database help make horizontal scaling possible?"
+      ]
+    },
+    {
+      "dayNumber": 233,
+      "dayType": "learning",
+      "topic": "Scalability and Reliability",
+      "subtopic": "Designing systems that stay up and handle growth",
+      "objectives": [
+        "Explain scalability and reliability as distinct (but related) system qualities",
+        "Identify single points of failure in a simple architecture",
+        "Understand basic reliability techniques: redundancy, retries, timeouts"
+      ],
+      "concepts": [
+        "Scalability: handling more load gracefully",
+        "Reliability: staying correct and available even when parts fail",
+        "Single point of failure: one component whose failure takes down the whole system",
+        "Redundancy, retries with backoff, and timeouts as basic reliability tools"
+      ],
+      "tasks": [
+        "Look at your Day 232 scaled-out diagram and identify every remaining single point of failure (e.g. one load balancer, one database)",
+        "Research, at a conceptual level, how a managed service like Supabase provides database redundancy without you managing it yourself",
+        "Add a retry-with-backoff wrapper around one real network call in your capstone project (e.g. a fetch to an external API)",
+        "Add a timeout to a request that currently has none, so it fails fast instead of hanging forever",
+        "Write a note on the tradeoff between retrying too little (fragile) and too much (wasteful, or making things worse during an outage)"
+      ],
+      "exercises": [
+        "Simulate a failure (e.g. temporarily point a request at a wrong URL) and confirm your retry/timeout logic behaves as expected"
+      ],
+      "assignmentTitle": "Reliability Improvements",
+      "assignmentDescription": "Identify single points of failure in your scaled architecture, then add real retry-with-backoff and timeout logic to one network call in your capstone, tested against a simulated failure.",
+      "deliverable": "A documented single-point-of-failure analysis plus real retry/timeout code tested against a simulated failure.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 232: Scaling and load balancing"],
+      "resources": [],
+      "completionCriteria": [
+        "Single points of failure are correctly identified in the diagram",
+        "Retry-with-backoff and timeout logic are correctly implemented and tested",
+        "The retry tradeoff note shows genuine understanding"
+      ],
+      "selfAssessmentQuestions": [
+        "Did simulating a failure reveal a gap in my error handling I hadn't noticed?",
+        "Can I explain why 'retry forever' is sometimes worse than 'fail fast'?",
+        "Which single point of failure in my diagram worries me the most?"
+      ]
+    },
+    {
+      "dayNumber": 234,
+      "dayType": "learning",
+      "topic": "Systems Security Fundamentals",
+      "subtopic": "Network and infrastructure-level security basics",
+      "objectives": [
+        "Explain basic network-level security concepts: firewalls, HTTPS everywhere, least privilege",
+        "Understand why database credentials and service-role keys must never be exposed to the client",
+        "Audit your own project for a systems-level security mistake"
+      ],
+      "concepts": [
+        "Least privilege: giving each part of a system only the access it truly needs",
+        "Why a public-facing server should never hold unrestricted database credentials client-side",
+        "Firewalls and network segmentation, at a conceptual level",
+        "Rate limiting as both a reliability and a security tool (distinct from Phase 5's app-level validation)"
+      ],
+      "tasks": [
+        "Audit your capstone project: confirm your Supabase service-role key (or equivalent admin credential) is never sent to the browser",
+        "Check that your RLS policies (from Phase 6) genuinely enforce least privilege, not just 'authenticated users can do anything'",
+        "Add basic rate limiting to one public API route if it doesn't have any yet",
+        "Research what a firewall does at a conceptual level and how a platform like Supabase or Vercel handles this for you",
+        "Write a short systems-security checklist for your own future projects"
+      ],
+      "exercises": [
+        "Try (safely, on your own project) to call a protected API route without authentication, and confirm it's correctly rejected"
+      ],
+      "assignmentTitle": "Systems Security Audit",
+      "assignmentDescription": "Audit your capstone for credential exposure and RLS least-privilege, add rate limiting to one route, and write a personal systems-security checklist.",
+      "deliverable": "A completed security audit with fixes applied, rate limiting added, and a written checklist.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 233: Scalability and reliability", "Day 174: Row Level Security (Phase 6)"],
+      "resources": [],
+      "completionCriteria": [
+        "No admin/service-role credentials are exposed client-side",
+        "RLS policies were reviewed and tightened if needed",
+        "Rate limiting is correctly applied to at least one public route"
+      ],
+      "selfAssessmentQuestions": [
+        "Did this audit find a real issue I hadn't noticed before?",
+        "Do I understand why 'authenticated' isn't the same as 'authorized to do this specific thing'?",
+        "Is my systems-security checklist something I'd actually use on my next project?"
+      ]
+    },
+    {
+      "dayNumber": 235,
+      "dayType": "project",
+      "topic": "Project: Design a Scalable Architecture",
+      "subtopic": "Putting the whole phase's systems thinking into one design",
+      "objectives": [
+        "Produce a complete system design diagram and written design doc for a scalable version of your capstone project",
+        "Justify each design decision using this phase's concepts",
+        "Decide what to actually implement versus what to leave as a documented future improvement"
+      ],
+      "concepts": [
+        "A design doc as a professional artifact: problem, constraints, design, tradeoffs",
+        "Not every design decision needs to be implemented immediately — documenting intent has real value"
+      ],
+      "tasks": [
+        "Write a short design doc for your capstone: current state, expected growth/load, and a target scalable architecture",
+        "Produce a full diagram: client, load balancer, app servers, cache layer, database (with read replicas or indexes noted), and any external services",
+        "For each major component, write 1-2 sentences justifying the choice using concepts from this phase (scaling, caching, reliability, security)",
+        "Decide which 1-2 improvements from the design you will actually implement over the next 2 days, and why those specifically",
+        "Share (or imagine sharing) this design doc with a technical reviewer — would it hold up to questions?"
+      ],
+      "exercises": [
+        "List 2 questions a skeptical senior engineer might ask about your design, and write your honest answers"
+      ],
+      "assignmentTitle": "Scalable Architecture Design Doc",
+      "assignmentDescription": "Produce a complete design doc and diagram for a scalable version of your capstone, with justified decisions and a clear plan for what you'll actually implement next.",
+      "deliverable": "A written design doc with diagram, component justifications, and an implementation plan for the next 2 days.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 234: Systems security audit"],
+      "resources": [],
+      "completionCriteria": [
+        "The design doc includes a clear diagram and justified component choices",
+        "At least one caching, one reliability, and one security decision are addressed",
+        "A specific, realistic implementation plan for the next 2 days exists"
+      ],
+      "selfAssessmentQuestions": [
+        "Would this design doc survive real questions from a skeptical engineer?",
+        "Did writing it down reveal a weak spot in my thinking I hadn't noticed?",
+        "Am I choosing the right 1-2 things to actually implement, versus the easiest?"
+      ]
+    },
+    {
+      "dayNumber": 236,
+      "dayType": "project",
+      "topic": "Project: Implement a Caching Layer",
+      "subtopic": "Turning the design into a real improvement",
+      "objectives": [
+        "Implement a real caching layer in your capstone project based on your Day 235 design",
+        "Measure the real performance improvement",
+        "Handle cache invalidation correctly for the data you're caching"
+      ],
+      "concepts": [
+        "Applying Day 229's caching concepts to a real, user-facing part of the application"
+      ],
+      "tasks": [
+        "Identify the single most expensive, frequently-requested piece of data in your capstone (e.g. a dashboard summary, a list page)",
+        "Implement caching for it, using an in-memory cache (or a simple persistent cache if appropriate) with a sensible TTL",
+        "Measure real response time before and after caching",
+        "Implement correct invalidation: when the underlying data changes, the cache must update or clear",
+        "Test that a user never sees incorrect stale data after making a change"
+      ],
+      "exercises": [
+        "Add a simple cache-hit/cache-miss log so you can see the cache working in real usage"
+      ],
+      "assignmentTitle": "Real Caching Implementation",
+      "assignmentDescription": "Implement a real caching layer for your capstone's most expensive frequent operation, with measured performance improvement and correct invalidation.",
+      "deliverable": "A working cache implementation with before/after timing and verified correct invalidation.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 235: Scalable architecture design doc"],
+      "resources": [],
+      "completionCriteria": [
+        "The cache produces a real, measured performance improvement",
+        "Invalidation correctly prevents stale data from being shown after a change",
+        "Cache hits/misses are observable (e.g. via logging)"
+      ],
+      "selfAssessmentQuestions": [
+        "Is the performance improvement big enough to matter to a real user?",
+        "Did I correctly handle every way the underlying data could change?",
+        "What would happen if I cached this data for too long by mistake?"
+      ]
+    },
+    {
+      "dayNumber": 237,
+      "dayType": "project",
+      "topic": "Project: Implement and Measure a Database Optimization",
+      "subtopic": "Applying real database performance improvements",
+      "objectives": [
+        "Implement a real database-level optimization in your capstone (index, query rewrite, or pagination)",
+        "Measure the real before/after performance difference",
+        "Document the change for future reference"
+      ],
+      "concepts": [
+        "Applying Day 230's indexing and query optimization concepts to a real, currently-slow query"
+      ],
+      "tasks": [
+        "Identify your capstone's slowest or most frequently-run real database query",
+        "Run EXPLAIN ANALYZE on it to understand its current query plan",
+        "Apply a real optimization: add an index, rewrite the query, or add proper pagination if it's currently fetching too much data",
+        "Re-run EXPLAIN ANALYZE and compare the before/after results",
+        "Document the optimization and its measured impact in your project's README or a short design note"
+      ],
+      "exercises": [
+        "Check whether any other query in your project would benefit from the same kind of fix, and note it even if you don't implement it today"
+      ],
+      "assignmentTitle": "Real Database Optimization",
+      "assignmentDescription": "Identify, optimize, and measure a real slow query in your capstone project using EXPLAIN ANALYZE, with the before/after results documented.",
+      "deliverable": "A documented database optimization with before/after EXPLAIN ANALYZE evidence.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 236: Real caching implementation", "Day 230: Index and query optimization practice"],
+      "resources": [],
+      "completionCriteria": [
+        "A real, currently-used query was optimized, not a toy example",
+        "EXPLAIN ANALYZE evidence shows a genuine improvement",
+        "The optimization is documented for future reference"
+      ],
+      "selfAssessmentQuestions": [
+        "How much faster is the query now, in real numbers?",
+        "Did I choose the right fix (index vs query rewrite vs pagination) for this specific problem?",
+        "What's the next slowest query I'd tackle if I kept going?"
+      ]
+    },
+    {
+      "dayNumber": 238,
+      "dayType": "review",
+      "topic": "Project: Reliability and Security Pass + Week 4 Review",
+      "subtopic": "Final hardening pass on the scalable architecture work",
+      "objectives": [
+        "Apply one more reliability or security improvement from your Day 235 design",
+        "Review Week 4's system design, scalability, reliability, and security work",
+        "Confirm the capstone project still works correctly after all these changes"
+      ],
+      "concepts": [
+        "Final integration review: confirming multiple changes still work together correctly"
+      ],
+      "tasks": [
+        "Pick one more improvement from your Day 235 design doc (reliability or security) and implement it",
+        "Run your full capstone test suite (from Phase 7) to confirm nothing broke from this week's changes",
+        "Manually re-test your 3 critical flows from Phase 7 to confirm they still work correctly",
+        "Update your Day 235 design doc to mark which improvements were actually implemented versus left for later",
+        "Write a Week 4 (Phase 8) reflection: how your view of 'a finished app' has changed since starting this phase"
+      ],
+      "exercises": [
+        "Re-measure your cache and database optimization results one more time to confirm they're still holding up after today's changes"
+      ],
+      "assignmentTitle": "Week 4 Hardening Review",
+      "assignmentDescription": "Implement one more reliability/security improvement, confirm all tests and critical flows still pass, update your design doc status, and write a Week 4 reflection.",
+      "deliverable": "One more implemented improvement, a passing test suite, an updated design doc, and a written reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 237: Real database optimization"],
+      "resources": [],
+      "completionCriteria": [
+        "A real reliability or security improvement was implemented",
+        "The full test suite and critical flows still pass",
+        "A genuine Week 4 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my capstone project genuinely feel more production-ready than it did at the start of this phase?",
+        "What would I tell a past version of myself about system design, now that I've done this?",
+        "What's the biggest remaining gap between my project and a truly production-scale system?"
+      ]
+    },
+    {
+      "dayNumber": 239,
+      "dayType": "project",
+      "topic": "Project: Final System Design Review and Documentation",
+      "subtopic": "Finishing the design doc and preparing to present it",
+      "objectives": [
+        "Finalize the design doc into a polished, shareable document",
+        "Prepare to explain your system design decisions clearly to someone else",
+        "Connect this phase's work back to your overall portfolio"
+      ],
+      "concepts": [
+        "A polished design doc as a real portfolio artifact, alongside the code itself"
+      ],
+      "tasks": [
+        "Polish your Day 235 design doc into its final form: clear diagram, clear tradeoffs, clear 'what was implemented vs what's future work'",
+        "Add this phase's real performance numbers (cache improvement, query optimization improvement) as evidence, not just claims",
+        "Practice explaining your design out loud in under 3 minutes, as if presenting to a hiring manager",
+        "Add a link to this design doc in your project's README",
+        "Update your GitHub profile notes to mention this system design work alongside your Phase 6/7 capstone"
+      ],
+      "exercises": [
+        "Write down the single hardest system design tradeoff you made this phase, and your honest reasoning for it"
+      ],
+      "assignmentTitle": "Polished Design Documentation",
+      "assignmentDescription": "Finalize your system design doc with real evidence and a 3-minute explanation you can confidently give, linked from your project's README.",
+      "deliverable": "A polished, evidence-backed design doc linked from your capstone's README.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 238: Week 4 hardening review"],
+      "resources": [],
+      "completionCriteria": [
+        "The design doc is polished and includes real measured evidence, not just claims",
+        "A clear, practiced 3-minute explanation exists",
+        "The design doc is linked from the project's README"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I confidently present this design doc to a hiring manager right now?",
+        "Does the evidence in my design doc actually back up my claims?",
+        "What's the hardest tradeoff I made, and am I still comfortable with that decision?"
+      ]
+    },
+    {
+      "dayNumber": 240,
+      "dayType": "assessment",
+      "topic": "Phase 8 Assessment and Reflection",
+      "subtopic": "Proving your systems thinking and preparing for Phase 9",
+      "objectives": [
+        "Demonstrate overall Phase 8 competence through a mixed assessment",
+        "Reflect honestly on your growth from pure coding into systems and architecture thinking",
+        "Prepare for Phase 9 (AI Engineering Foundations)"
+      ],
+      "concepts": [
+        "Phase-gate assessment: proving readiness before moving to new material",
+        "Systems thinking as a skill that compounds with every future project"
+      ],
+      "tasks": [
+        "Complete a mixed Phase 8 assessment: solve one data structure problem, one algorithm problem, and explain (in writing) a system design decision from memory, all without referring to old solutions",
+        "Grade your own assessment honestly against the grading bands, and note any topic that needs revision before Phase 9",
+        "Confirm your capstone project (with this phase's caching, optimization, and reliability work) still runs correctly end to end",
+        "Update your portfolio/GitHub with this phase's design doc and improvements clearly visible",
+        "Write a full Phase 8 reflection: what changed in how you think about scale and performance, and what you're looking forward to in Phase 9 (AI engineering)"
+      ],
+      "exercises": [
+        "Re-explain your Week 1 hash-map-from-scratch implementation from memory, as a quick confidence check on retention"
+      ],
+      "assignmentTitle": "Phase 8 Final Assessment and Reflection",
+      "assignmentDescription": "Complete the mixed assessment, self-grade honestly, confirm your capstone still works end to end, and write a full Phase 8 reflection covering what you learned and what's next.",
+      "deliverable": "3 solved assessment tasks, a self-graded score, a confirmed-working capstone, and a written Phase 8 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 239: Polished design documentation"],
+      "resources": [],
+      "completionCriteria": [
+        "All 3 mixed assessment tasks are attempted honestly",
+        "A self-graded score is given with genuine justification",
+        "The capstone project was reconfirmed working end to end",
+        "A complete, honest Phase 8 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I walk into a system design interview today and hold my own?",
+        "What is the single biggest mental shift from this phase?",
+        "Am I genuinely ready to start AI engineering next?"
+      ]
+    }
+  ]
+}

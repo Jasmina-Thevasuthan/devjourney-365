@@ -1,0 +1,1270 @@
+{
+  "phaseNumber": 10,
+  "title": "AI Agents & Advanced AI Applications",
+  "focus": "Tool-using agents and AI product design",
+  "startDay": 271,
+  "endDay": 300,
+  "days": [
+    {
+      "dayNumber": 271,
+      "dayType": "learning",
+      "topic": "What Makes Something an \"Agent\"",
+      "subtopic": "Single calls, workflows, and agents compared",
+      "objectives": [
+        "Explain the difference between a single LLM call, a fixed workflow, and a true agent",
+        "Identify which category your Phase 9 knowledge assistant falls into",
+        "Decide, with real criteria, whether a given task actually needs an agent"
+      ],
+      "concepts": [
+        "A single call answers one question; a workflow is a fixed sequence of calls you control; an agent decides its own next step using tools, in a loop, until the task is done",
+        "The four-question test: is the task complex, is the value worth the extra cost/latency, is the model capable enough, and can errors be caught and recovered from",
+        "Agents trade predictability for flexibility — that tradeoff is a design decision, not free"
+      ],
+      "tasks": [
+        "Write a one-page comparison (in your journal) of your Phase 9 knowledge assistant: was it a workflow or an agent, honestly?",
+        "List 3 everyday tasks from your own life and classify each as single-call, workflow, or agent-shaped",
+        "Read about the agent loop at a conceptual level: request -> model decides to use a tool -> you run the tool -> you send the result back -> repeat until the model stops asking for tools",
+        "Sketch (in a comment block or on paper) what tools a 'read my notes and answer questions' agent would need versus a 'read my notes and reorganize them' agent",
+        "Write down, in your own words, the four-question test and apply it to one task idea for your Phase 10 capstone"
+      ],
+      "exercises": [
+        "For 3 app ideas, write one sentence each on whether a single call, a workflow, or a real agent fits best, and why",
+        "Identify one task from a past project (Phase 5-9) that you solved with a fixed workflow where a real agent probably wasn't needed — justify your original choice"
+      ],
+      "assignmentTitle": "Agent or Not? Decision Journal",
+      "assignmentDescription": "Write day271.md (or .js with comments) applying the four-question test to 5 task ideas, concluding clearly for each whether it needs a single call, a workflow, or a real agent, with one sentence of reasoning per idea.",
+      "deliverable": "A decision journal covering 5 tasks, each correctly classified with reasoning.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 257: Capstone planning (Phase 9 knowledge assistant)"],
+      "resources": [
+        { "title": "Anthropic: Building agents with the Claude API", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "All 5 tasks are classified with a clear, correct justification",
+        "The four-question test is stated accurately in your own words",
+        "Your Phase 9 project is honestly re-classified"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain to a non-technical friend why an 'agent' is different from a chatbot?",
+        "Do I understand what makes agents more expensive and slower than a single call?",
+        "What's my instinct telling me about my Phase 10 capstone idea — agent-shaped or not?"
+      ]
+    },
+    {
+      "dayNumber": 272,
+      "dayType": "learning",
+      "topic": "Tool Use for Agents, Revisited",
+      "subtopic": "Multiple tools, parallel calls, and tool_result handling",
+      "objectives": [
+        "Define more than one tool for a single agent and let the model choose between them",
+        "Handle parallel tool calls correctly, returning all results together",
+        "Handle a failed tool call without crashing the agent"
+      ],
+      "concepts": [
+        "A tool definition: name, description, and an input schema the model fills in",
+        "The model can request multiple tools in one turn — all of their results must be returned together in a single next message, not split across several",
+        "A failed tool call should still get a tool_result, marked as an error, so the model can react instead of the whole loop crashing",
+        "Tool descriptions are part of your prompt — vague descriptions cause the model to pick the wrong tool"
+      ],
+      "tasks": [
+        "Define 3 simple tools (e.g. getWeather, getTime, searchNotes — can be fake/stubbed data) with clear descriptions and input schemas",
+        "Send one user message that naturally requires two of the three tools and confirm the model requests both in one turn",
+        "Return both tool results together and confirm the model uses both correctly in its final answer",
+        "Deliberately make one tool throw an error, return it as an error tool_result, and observe how the model responds",
+        "Rewrite one tool's description to be intentionally vague, and see the model misuse or ignore it — then fix the description"
+      ],
+      "exercises": [
+        "Add a 4th tool that depends on the result of a different tool (e.g. convertCurrency needs an amount from another tool) and trace through how the agent would chain them",
+        "Write a short note on what you'd do differently if two tools had overlapping purposes (e.g. two different 'search' tools)"
+      ],
+      "assignmentTitle": "Multi-Tool Practice",
+      "assignmentDescription": "Write day272.js/ts defining 3+ tools, demonstrating a parallel multi-tool call handled correctly, and one deliberately failed tool call handled gracefully with an error tool_result.",
+      "deliverable": "A script showing correct parallel tool handling and graceful error handling for a failed tool call.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 251: Function calling / tool calling basics"],
+      "resources": [
+        { "title": "Anthropic: Tool use with Claude", "type": "docs", "url": "https://docs.anthropic.com" }
+      ],
+      "completionCriteria": [
+        "At least 3 tools are defined with clear descriptions",
+        "A parallel multi-tool call is correctly handled with all results returned together",
+        "A failed tool call returns an error tool_result instead of crashing"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand why splitting tool results across multiple messages would confuse the model?",
+        "Could I write a tool description clear enough that the model picks it correctly every time?",
+        "What's the difference between a tool failing and the model picking the wrong tool?"
+      ]
+    },
+    {
+      "dayNumber": 273,
+      "dayType": "practice",
+      "topic": "Your First Agent Loop",
+      "subtopic": "Think, act, observe — coded end to end",
+      "objectives": [
+        "Write a complete agent loop: call the model, check if it wants a tool, run the tool, send the result back, repeat",
+        "Correctly detect when the agent is finished (no more tool requests) and stop the loop",
+        "Add a hard iteration limit so the loop can never run forever"
+      ],
+      "concepts": [
+        "The stop condition: when the model's response contains no tool request, the loop ends and you show the final answer",
+        "A max-iteration safety limit protects against a model stuck in a tool-call cycle",
+        "Logging each loop iteration (what tool, what input, what result) is essential for debugging agents"
+      ],
+      "tasks": [
+        "Write a single-tool agent loop (e.g. a calculator tool) from scratch: call model, check for tool use, run tool, append result, repeat",
+        "Add a hard limit of 5-8 iterations and a clear message if the limit is hit",
+        "Add console logging that prints each iteration's tool name, input, and result",
+        "Test the loop with a question that takes 1 tool call and one that takes 3+ chained tool calls",
+        "Deliberately make the tool always return an unhelpful result and observe how many iterations the agent tries before giving up or looping"
+      ],
+      "exercises": [
+        "Add a second tool and confirm your loop handles the model switching between tools across iterations",
+        "Measure and print the total number of iterations and tool calls used for 3 different questions"
+      ],
+      "assignmentTitle": "Basic Agent Loop",
+      "assignmentDescription": "Build day273.js/ts: a working single-tool (then two-tool) agent loop with a hard iteration limit and per-iteration logging, tested against at least 3 questions of varying complexity.",
+      "deliverable": "A working agent loop script with logs showing at least 3 complete runs of varying length.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 272: Tool use for agents, revisited"],
+      "resources": [],
+      "completionCriteria": [
+        "The loop correctly stops when the model gives a final answer with no tool request",
+        "The hard iteration limit works and is tested",
+        "Logs clearly show each iteration's tool call and result"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain my loop's stop condition to someone who's never seen one?",
+        "What would happen to my app right now if I hadn't added the iteration limit?",
+        "Which part of the loop was trickiest to get right?"
+      ]
+    },
+    {
+      "dayNumber": 274,
+      "dayType": "learning",
+      "topic": "Multi-Step Reasoning Workflows",
+      "subtopic": "Planning before acting, and breaking a goal into sub-tasks",
+      "objectives": [
+        "Design an agent that plans its approach before making tool calls",
+        "Break a complex user request into smaller sub-tasks the agent can tackle one at a time",
+        "Recognize when a task is too ambiguous for the agent to reason through safely"
+      ],
+      "concepts": [
+        "Plan-then-act: asking the model to outline its approach before executing can improve reliability on harder tasks",
+        "Decomposition: a complex request ('plan my week and email the highlights') is really several smaller tool-using tasks chained together",
+        "Ambiguity is a signal to ask a clarifying question, not guess — a good agent knows when it doesn't have enough information"
+      ],
+      "tasks": [
+        "Take your Day 273 agent and add a 'plan first' step: ask the model to briefly state its plan before the first tool call",
+        "Give the agent a genuinely multi-step request (e.g. 'find X, then do Y with it') and observe whether it decomposes it correctly",
+        "Write a prompt instruction that tells the agent to ask a clarifying question instead of guessing when a request is ambiguous",
+        "Test the agent with a deliberately ambiguous request and confirm it asks for clarification instead of guessing",
+        "Compare the agent's behavior with and without the 'plan first' instruction on the same hard request"
+      ],
+      "exercises": [
+        "Write 3 example user requests of increasing ambiguity and predict, before testing, whether your agent will ask a clarifying question for each"
+      ],
+      "assignmentTitle": "Plan-First Agent",
+      "assignmentDescription": "Write day274.js/ts upgrading your agent loop to state a short plan before acting, and to ask a clarifying question on ambiguous requests instead of guessing, tested against both a clear and an ambiguous request.",
+      "deliverable": "A day274 script demonstrating plan-first behavior and a correct clarifying-question response to ambiguity.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 273: Your first agent loop"],
+      "resources": [],
+      "completionCriteria": [
+        "The agent states a short plan before its first tool call on a complex request",
+        "The agent asks a clarifying question on a genuinely ambiguous request instead of guessing",
+        "Behavior differences between plan-first and plain prompting are documented"
+      ],
+      "selfAssessmentQuestions": [
+        "Did adding a planning step change the agent's final answer quality, or just its transparency?",
+        "How do I decide where the line is between 'ambiguous, ask' and 'unclear but reasonable to guess'?",
+        "Would a real user find my clarifying questions helpful or annoying?"
+      ]
+    },
+    {
+      "dayNumber": 275,
+      "dayType": "project",
+      "topic": "Project: Multi-Tool Agent (Part 1)",
+      "subtopic": "Building a small but genuinely useful agent",
+      "objectives": [
+        "Design and start building an agent with 3+ real tools solving one coherent problem",
+        "Apply the full loop, plan-first behavior, and clarifying questions together"
+      ],
+      "concepts": [
+        "Picking a narrow, well-defined problem makes a small agent genuinely useful, versus a vague 'do anything' agent that's useful at nothing"
+      ],
+      "tasks": [
+        "Pick one small, real problem for this project (e.g. a trip-budget helper, a reading-list assistant, a simple research helper) with 3+ natural tools",
+        "Define all 3+ tools with clear descriptions and schemas",
+        "Build the agent loop with plan-first behavior and clarifying questions from Day 274",
+        "Test it with at least 5 varied requests, logging each run",
+        "Note any tool description or prompt wording that caused confusion, and fix it"
+      ],
+      "exercises": [
+        "Add one tool that can fail realistically (e.g. a lookup that sometimes finds nothing) and confirm the agent handles the empty/failure case gracefully"
+      ],
+      "assignmentTitle": "Multi-Tool Agent (Part 1)",
+      "assignmentDescription": "Build project10a.js/ts: a working multi-tool agent (3+ tools) for one real, narrow problem, with plan-first reasoning and clarifying questions, tested against 5+ requests.",
+      "deliverable": "A working multi-tool agent tested against 5+ varied requests with logs.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 274: Multi-step reasoning workflows"],
+      "resources": [],
+      "completionCriteria": [
+        "The agent has 3+ well-scoped tools solving one coherent problem",
+        "Plan-first behavior and clarifying questions both work correctly",
+        "At least 5 varied test requests are logged and reviewed"
+      ],
+      "selfAssessmentQuestions": [
+        "Is my chosen problem actually narrow enough to be useful, or still too vague?",
+        "Which of my 5 test requests revealed the most about my agent's weaknesses?",
+        "What would make this agent feel trustworthy to a real user?"
+      ]
+    },
+    {
+      "dayNumber": 276,
+      "dayType": "review",
+      "topic": "Project: Multi-Tool Agent (Part 2) + Review",
+      "subtopic": "Polishing the agent and reviewing agent fundamentals",
+      "objectives": [
+        "Finish and polish the multi-tool agent",
+        "Review agent fundamentals, tool use, loops, and reasoning workflows from this block"
+      ],
+      "concepts": [
+        "Polish for an agent means better tool descriptions, clearer final answers, and fewer wasted iterations — not more features"
+      ],
+      "tasks": [
+        "Review your Day 275 test logs and tighten any tool description that caused a wrong tool choice",
+        "Reduce wasted iterations where possible (e.g. combine two tools that are almost always called together)",
+        "Push the agent to GitHub with a short README explaining its purpose and tools",
+        "Re-run your Day 271 four-question test on this finished agent — did building it change your answer?",
+        "Write a short reflection: what was hardest about getting multi-tool behavior right?"
+      ],
+      "exercises": [
+        "Re-implement your Day 273 iteration-limit safeguard if you hadn't carried it into this project, and confirm it still works"
+      ],
+      "assignmentTitle": "Multi-Tool Agent (Part 2) + Review",
+      "assignmentDescription": "Finish, polish, and push project10a to GitHub with a README, plus a written reflection on what you learned building your first real multi-tool agent.",
+      "deliverable": "A polished, pushed multi-tool agent with README and reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 275: Multi-tool agent (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "The agent is polished, documented, and pushed to GitHub",
+        "At least one real improvement was made based on test logs",
+        "A genuine reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I trust this agent with a task that actually mattered to me?",
+        "What's the single biggest risk if this agent misbehaved?",
+        "Am I ready to add memory and human approval next, or do I need more practice first?"
+      ]
+    },
+    {
+      "dayNumber": 277,
+      "dayType": "learning",
+      "topic": "State and Memory for Agents",
+      "subtopic": "Conversation history, short-term state, and long-term memory",
+      "objectives": [
+        "Distinguish short-term state (this conversation) from long-term memory (persists across sessions)",
+        "Add conversation history so the agent remembers earlier turns in the same session",
+        "Design a simple long-term memory using a database table you already know how to build"
+      ],
+      "concepts": [
+        "Short-term state: the message history you resend every request (the API itself is stateless)",
+        "Long-term memory: facts worth keeping across sessions (preferences, past decisions), stored outside the conversation, usually in a database",
+        "Not everything should be remembered forever — memory needs a retention/relevance strategy, not infinite storage",
+        "Memory retrieval is its own mini-RAG problem: you still have to decide what's relevant to surface to the current request"
+      ],
+      "tasks": [
+        "Add proper conversation history to your Day 273/275 agent so a second message can reference the first",
+        "Design a simple 'memory' table (in your Phase 6 Postgres database) for storing a handful of durable facts per user",
+        "Write a function that saves a new fact to memory and one that retrieves relevant facts for a new request",
+        "Test: tell the agent something in one session, start a fresh session, and confirm it recalls the fact from long-term memory",
+        "Write a short note on what you would NOT want an agent to remember long-term, and why"
+      ],
+      "exercises": [
+        "Add a simple 'forget this' command that deletes a specific memory, and test it"
+      ],
+      "assignmentTitle": "Agent Memory",
+      "assignmentDescription": "Write day277.js/ts adding conversation history and a simple database-backed long-term memory (save + retrieve) to your agent, tested across two separate sessions.",
+      "deliverable": "A day277 script demonstrating memory persisting correctly across two separate sessions.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 167: Supabase intro (Phase 6)", "Day 276: Multi-tool agent review"],
+      "resources": [],
+      "completionCriteria": [
+        "Conversation history correctly lets the agent reference earlier turns in the same session",
+        "A fact saved in one session is correctly recalled in a new session",
+        "A 'forget' mechanism works correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why the API itself has no memory of its own?",
+        "What's my rule of thumb for what's worth remembering long-term versus not?",
+        "How would too much irrelevant memory hurt my agent's answers?"
+      ]
+    },
+    {
+      "dayNumber": 278,
+      "dayType": "learning",
+      "topic": "Agent Orchestration and Human-in-the-Loop Approval",
+      "subtopic": "Coordinating steps and pausing for a human",
+      "objectives": [
+        "Understand orchestration as managing which step runs next, in what order, with what inputs",
+        "Add a human-approval pause before a risky or irreversible action",
+        "Design what 'risky' means for your own agent's specific tools"
+      ],
+      "concepts": [
+        "Orchestration: deciding sequencing, retries, and handoffs between steps — simple for a single agent, more involved with several",
+        "Human-in-the-loop: pausing the loop to show the human what the agent wants to do, and waiting for approval before running it",
+        "Not every action needs approval — classify tools as safe (run automatically) vs risky (needs a human yes)"
+      ],
+      "tasks": [
+        "Classify each tool in your Day 275 project as 'safe' or 'risky' and write down why",
+        "Add a pause-for-approval step before any risky tool call: show the proposed action, wait for a yes/no, only run it on yes",
+        "Test the full flow: agent proposes a risky action, you deny it, confirm the agent handles the denial gracefully (not by crashing or retrying blindly)",
+        "Test the approval flow again, this time approving it, and confirm it executes correctly",
+        "Write a short note on how you'd design this approval step in a real UI (not just the terminal)"
+      ],
+      "exercises": [
+        "Add a rule that some actions are always safe (e.g. read-only tools) and should never need approval, and confirm your classification logic respects that"
+      ],
+      "assignmentTitle": "Human Approval Gate",
+      "assignmentDescription": "Write day278.js/ts classifying your agent's tools as safe/risky and adding a working approve/deny pause before any risky tool call, tested with both an approval and a denial.",
+      "deliverable": "A day278 script demonstrating a correct approve and a correct deny flow for a risky tool call.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 277: Agent memory"],
+      "resources": [],
+      "completionCriteria": [
+        "Tools are correctly classified as safe or risky with justification",
+        "A risky action correctly pauses for approval before running",
+        "Both approve and deny paths are tested and behave correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Would my safe/risky classification hold up if someone else used this agent?",
+        "What's the worst thing that could happen if I got this classification wrong?",
+        "How would a non-technical user want this approval moment to look and feel?"
+      ]
+    },
+    {
+      "dayNumber": 279,
+      "dayType": "project",
+      "topic": "Project: Add Memory and a Human-Approval Gate (Part 1)",
+      "subtopic": "Upgrading your multi-tool agent",
+      "objectives": [
+        "Combine memory and human-approval into your Day 275/276 multi-tool agent",
+        "Keep the agent's behavior predictable as its capabilities grow"
+      ],
+      "concepts": [
+        "Adding capabilities increases the surface area for things to go wrong — each addition needs its own testing, not just a quick check"
+      ],
+      "tasks": [
+        "Add your Day 277 memory system into the Day 275/276 multi-tool agent",
+        "Classify the project's tools as safe/risky and add the Day 278 approval gate for risky ones",
+        "Test the combined agent: a request that uses memory, and a separate request that triggers an approval pause",
+        "Log everything (tool calls, memory reads/writes, approval decisions) for one full test run",
+        "Note any place where memory and approval interacted in a way you didn't expect"
+      ],
+      "exercises": [
+        "Try a request that should use a remembered fact to decide whether an action needs approval (e.g. a remembered spending limit) and confirm it works correctly"
+      ],
+      "assignmentTitle": "Memory + Approval Gate (Part 1)",
+      "assignmentDescription": "Upgrade project10a with memory and a human-approval gate, fully logged for one complete test run covering both features together.",
+      "deliverable": "An upgraded agent with memory and approval working together, with a full logged test run.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 278: Human approval gate"],
+      "resources": [],
+      "completionCriteria": [
+        "Memory and approval both work correctly in the upgraded agent",
+        "A test run exercising both features is fully logged",
+        "Any unexpected interaction between the two features is documented"
+      ],
+      "selfAssessmentQuestions": [
+        "Did combining features reveal a bug neither feature had on its own?",
+        "Is my logging good enough that I could debug a problem from it a week from now?",
+        "What's left before this feels like a genuinely trustworthy assistant?"
+      ]
+    },
+    {
+      "dayNumber": 280,
+      "dayType": "assessment",
+      "topic": "Project: Add Memory and a Human-Approval Gate (Part 2) + Fundamentals Assessment",
+      "subtopic": "Polishing and testing your agent fundamentals",
+      "objectives": [
+        "Finish and polish the memory + approval agent",
+        "Demonstrate agent fundamentals (loops, tool use, memory, approval) in a self-assessment"
+      ],
+      "concepts": [
+        "Honest self-assessment before building something bigger prevents compounding weak fundamentals into the capstone"
+      ],
+      "tasks": [
+        "Clean up logging, error handling, and tool descriptions across the whole agent",
+        "Push the finished agent to GitHub with an updated README covering memory and approval",
+        "Complete a self-assessment: build a tiny new single-tool agent from scratch, from memory, without referring to Day 273's code",
+        "Grade yourself honestly against the grading bands and note anything to revisit before the capstone",
+        "Write a short reflection on the fundamentals block (Days 271-280): what's solid, what's shaky"
+      ],
+      "exercises": [
+        "Time how long the from-scratch agent took you — compare it mentally to how long Day 273 took"
+      ],
+      "assignmentTitle": "Fundamentals Assessment: Memory + Approval Agent",
+      "assignmentDescription": "Submit the finished, pushed memory+approval agent, your from-scratch mini-agent self-assessment, and an honest self-graded score with justification.",
+      "deliverable": "A finished agent on GitHub, a from-scratch assessment agent, and a self-graded score.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 279: Memory + approval gate (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "The agent is fully polished, documented, and pushed to GitHub",
+        "The from-scratch assessment agent works correctly",
+        "A self-graded score is given with genuine justification"
+      ],
+      "selfAssessmentQuestions": [
+        "Did building the from-scratch agent feel noticeably easier than Day 273?",
+        "What's the one fundamental I'd want to review again before the capstone?",
+        "Am I genuinely ready to design a real capstone assistant?"
+      ]
+    },
+    {
+      "dayNumber": 281,
+      "dayType": "project",
+      "topic": "Capstone Planning: Choose Your Assistant's Job and Tools",
+      "subtopic": "Scoping an AI assistant that performs useful tasks with controlled tools",
+      "objectives": [
+        "Choose a specific, narrow, genuinely useful job for your capstone AI assistant",
+        "Design 2-4 well-scoped tools for it",
+        "Decide upfront which tools are safe versus risky"
+      ],
+      "concepts": [
+        "A narrow, well-scoped assistant beats a vague 'do everything' one — this is the single biggest predictor of whether a capstone succeeds"
+      ],
+      "tasks": [
+        "Choose your capstone's job: e.g. search your own notes, manage a simple task list, summarize text, or fetch data from your Phase 5/6 backend API — pick 2-4 tools total",
+        "Write a one-page plan: the assistant's job, its tools, what each tool does, and which are safe vs risky",
+        "Sketch what a 'done well' conversation with this assistant looks like (a few example exchanges)",
+        "Identify the single biggest way this assistant could go wrong, and one safeguard for it",
+        "Set up a fresh project folder/repo for the capstone, separate from your Day 271-280 practice code"
+      ],
+      "exercises": [
+        "Write 3 test requests you'll use throughout the capstone to check progress at every milestone"
+      ],
+      "assignmentTitle": "Capstone Plan: Controlled-Tools AI Assistant",
+      "assignmentDescription": "Write a one-page capstone plan naming your assistant's job, its 2-4 tools (safe/risky classified), your 3 standing test requests, and the single biggest risk with its safeguard.",
+      "deliverable": "A written capstone plan and a fresh project repo ready for Day 282 onward.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 280: Fundamentals assessment"],
+      "resources": [],
+      "completionCriteria": [
+        "The assistant's job is specific and narrow, not vague",
+        "2-4 tools are defined with a safe/risky classification",
+        "3 standing test requests and one named risk + safeguard are written down"
+      ],
+      "selfAssessmentQuestions": [
+        "If I showed this plan to someone else, would they understand the assistant's job in one sentence?",
+        "Am I excited to build this, or did I pick it just because it was easy to scope?",
+        "What's the realistic chance I finish all 20 capstone days — is the scope right-sized?"
+      ]
+    },
+    {
+      "dayNumber": 282,
+      "dayType": "project",
+      "topic": "Tool Permissions and Scoping",
+      "subtopic": "Applying least-privilege thinking to your capstone's tools",
+      "objectives": [
+        "Apply the principle of least privilege to each capstone tool",
+        "Scope each tool's access as narrowly as the task allows",
+        "Build the first working version of your capstone's tools"
+      ],
+      "concepts": [
+        "Least privilege: a tool should be able to do exactly what it needs and nothing more (e.g. a 'read notes' tool shouldn't also be able to delete them)",
+        "Scoping by parameter: restricting what values a tool accepts (e.g. a date range, a maximum amount) is a form of permission control too"
+      ],
+      "tasks": [
+        "Implement all 2-4 tools from your Day 281 plan with real (not fake) logic where possible",
+        "For each tool, write down exactly what it can and cannot do, and add input validation that enforces the narrower scope",
+        "Review each tool for unnecessary privilege (e.g. does a 'summarize' tool really need write access to anything?) and narrow it if so",
+        "Test each tool individually, outside the full agent loop, with both valid and invalid inputs",
+        "Update your safe/risky classification from Day 281 now that the tools are real"
+      ],
+      "exercises": [
+        "Pick your riskiest tool and write one additional guardrail specifically for it (e.g. a maximum amount, a confirmation phrase)"
+      ],
+      "assignmentTitle": "Capstone Tools, Scoped",
+      "assignmentDescription": "Implement and individually test all capstone tools with least-privilege scoping and input validation, plus an updated safe/risky classification.",
+      "deliverable": "All capstone tools implemented, individually tested, and classified.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 281: Capstone planning"],
+      "resources": [],
+      "completionCriteria": [
+        "Every tool enforces least-privilege scoping with real input validation",
+        "Each tool is tested individually with valid and invalid inputs",
+        "The safe/risky classification is accurate for the real implementation"
+      ],
+      "selfAssessmentQuestions": [
+        "Did implementing the tools for real change my risk classification from Day 281?",
+        "Is there any tool doing more than its one job?",
+        "What's the narrowest version of each tool I could ship and still be useful?"
+      ]
+    },
+    {
+      "dayNumber": 283,
+      "dayType": "project",
+      "topic": "Agent Evaluation: Is It Actually Useful?",
+      "subtopic": "Building simple evaluation checks for your capstone",
+      "objectives": [
+        "Write a small set of evaluation checks for your capstone assistant",
+        "Distinguish 'the agent ran without crashing' from 'the agent was actually helpful'",
+        "Wire the capstone's agent loop into the project for the first time"
+      ],
+      "concepts": [
+        "Evaluation for agents is harder than unit testing: outputs vary, so checks often look for 'did it call the right tool' and 'is the final answer reasonable' rather than exact string matches",
+        "A tiny evaluation set (5-10 real example requests with expected behavior) catches regressions as you keep building"
+      ],
+      "tasks": [
+        "Wire your Day 282 tools into a full agent loop (reusing your Day 273/275 loop code as a base)",
+        "Write 5-10 example requests with the expected tool(s) and a rough expectation for the final answer",
+        "Write a small script that runs all examples and reports which ones picked the right tool(s)",
+        "Run your 3 standing test requests from Day 281 through the full loop for the first time and record the results",
+        "Fix at least one real problem the evaluation set reveals"
+      ],
+      "exercises": [
+        "Add one deliberately tricky example to your evaluation set that's easy to get wrong, and see if your agent handles it"
+      ],
+      "assignmentTitle": "Capstone Evaluation Set",
+      "assignmentDescription": "Wire your capstone tools into a full agent loop and build a 5-10 example evaluation script that checks correct tool selection, fixing at least one real issue it finds.",
+      "deliverable": "A working capstone agent loop plus an evaluation script with results.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 282: Tool permissions and scoping"],
+      "resources": [],
+      "completionCriteria": [
+        "The full agent loop runs correctly with the capstone's real tools",
+        "An evaluation script checks 5-10 example requests for correct tool selection",
+        "At least one real problem found by evaluation is fixed"
+      ],
+      "selfAssessmentQuestions": [
+        "What does 'useful' mean for my specific assistant, concretely?",
+        "Did my evaluation set catch something I wouldn't have noticed by manual testing alone?",
+        "How will I know if a future change breaks something, without re-testing everything by hand?"
+      ]
+    },
+    {
+      "dayNumber": 284,
+      "dayType": "project",
+      "topic": "Reliability: Handling Failures and Retries",
+      "subtopic": "Making your capstone agent fail gracefully",
+      "objectives": [
+        "Add retry logic for transient failures (network errors, rate limits)",
+        "Handle permanent failures (bad input, missing data) without retrying forever",
+        "Make the agent's failure messages genuinely helpful to the user"
+      ],
+      "concepts": [
+        "Transient vs permanent failures need different handling: retry with backoff for transient, fail fast and explain clearly for permanent",
+        "A rate limit error isn't your fault and isn't the user's fault — it should be retried, not surfaced as a scary error",
+        "A good failure message tells the user what happened and what they can do about it, not just 'Error: undefined'"
+      ],
+      "tasks": [
+        "Add retry-with-backoff for transient errors (e.g. rate limits, network blips) in your capstone's API calls",
+        "Add a cap on retries so a persistent failure doesn't retry forever",
+        "Write clear, specific failure messages for your top 3 most likely failure modes",
+        "Test by simulating a rate-limit-style error and confirming the retry logic works, then stops retrying past the cap",
+        "Re-run your evaluation set from Day 283 and confirm reliability changes didn't break anything"
+      ],
+      "exercises": [
+        "Add a timeout for any tool that could hang (e.g. a slow external API call) so the agent never gets stuck forever"
+      ],
+      "assignmentTitle": "Reliable Capstone Agent",
+      "assignmentDescription": "Add retry-with-backoff, a retry cap, timeouts, and clear failure messages to your capstone agent, verified against simulated failures and your Day 283 evaluation set.",
+      "deliverable": "A capstone agent that handles simulated failures gracefully with clear messages.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 283: Agent evaluation"],
+      "resources": [],
+      "completionCriteria": [
+        "Transient failures are retried with a backoff and a cap",
+        "Permanent failures fail fast with a clear, specific message",
+        "No tool call can hang indefinitely"
+      ],
+      "selfAssessmentQuestions": [
+        "Would a real user understand what went wrong from my failure messages?",
+        "What's still the weakest link in my agent's reliability?",
+        "Did adding reliability code make the agent noticeably more complex — was it worth it?"
+      ]
+    },
+    {
+      "dayNumber": 285,
+      "dayType": "project",
+      "topic": "Guardrails",
+      "subtopic": "Hard limits on what your capstone agent can do",
+      "objectives": [
+        "Add explicit guardrails beyond the Day 278 approval gate",
+        "Prevent the agent from taking actions outside its intended scope, even if asked",
+        "Decide what the agent should refuse to do, and respond clearly when it does"
+      ],
+      "concepts": [
+        "A guardrail is a hard rule enforced in your code, not a hopeful instruction to the model — the model can be persuaded by a clever prompt, your code cannot",
+        "Guardrails and the Day 278 approval gate work together: approval asks a human; guardrails make some things impossible regardless"
+      ],
+      "tasks": [
+        "List 2-3 things your capstone agent should never do, regardless of what it's asked, and enforce each one in code (not just in a prompt instruction)",
+        "Add a maximum-impact guardrail to your riskiest tool (e.g. a hard cap on a quantity, a restricted set of allowed targets)",
+        "Test by deliberately asking the agent to do a disallowed thing and confirming the guardrail blocks it with a clear response",
+        "Test that a prompt-injection-style request (e.g. text that tries to trick the agent into ignoring its rules) is still blocked by your code-level guardrail",
+        "Document your guardrails in the project README so they're easy to audit later"
+      ],
+      "exercises": [
+        "Try to think of one creative way a user might try to get around your guardrail, and confirm it still holds"
+      ],
+      "assignmentTitle": "Capstone Guardrails",
+      "assignmentDescription": "Add 2-3 code-enforced guardrails to your capstone agent (not prompt-only rules), tested against both a direct disallowed request and a prompt-injection-style attempt.",
+      "deliverable": "Documented, code-enforced guardrails that hold under direct and indirect test attempts.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 284: Reliability"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 2-3 guardrails are enforced in code, not just prompt instructions",
+        "Both a direct and an indirect (prompt-injection-style) bypass attempt are correctly blocked",
+        "Guardrails are documented in the README"
+      ],
+      "selfAssessmentQuestions": [
+        "Would my guardrails survive someone actively trying to break them?",
+        "Is there a meaningful difference in how I built this versus just trusting the system prompt?",
+        "What's one guardrail I almost forgot that could have mattered a lot?"
+      ]
+    },
+    {
+      "dayNumber": 286,
+      "dayType": "review",
+      "topic": "Mid-Capstone Review",
+      "subtopic": "Checking progress before adding observability and integrations",
+      "objectives": [
+        "Review the capstone's progress against the Day 281 plan",
+        "Fix the most important rough edges before adding more features"
+      ],
+      "concepts": [
+        "Pausing to review mid-build catches drift from the original plan before it compounds"
+      ],
+      "tasks": [
+        "Re-run your 3 standing test requests from Day 281 and your Day 283 evaluation set, and note any regressions",
+        "Compare your current build against the Day 281 plan — what changed, and was the change a good one?",
+        "Fix the single most annoying rough edge in the current build",
+        "Push the current state to GitHub with a clear commit message",
+        "Write a short note on what's left before this feels 'real': observability, MCP/integrations, background jobs, UX"
+      ],
+      "exercises": [
+        "Ask a friend or family member to try one request with your agent (even just reading the plan and a transcript) and note their first reaction"
+      ],
+      "assignmentTitle": "Mid-Capstone Review",
+      "assignmentDescription": "Re-test against your evaluation set and standing requests, fix the top rough edge, and write a short progress note comparing the build to your original plan.",
+      "deliverable": "An updated, pushed capstone build and a written progress note.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 285: Guardrails"],
+      "resources": [],
+      "completionCriteria": [
+        "The evaluation set and standing requests are re-tested with results noted",
+        "At least one real rough edge is fixed",
+        "A genuine progress note is written comparing plan vs reality"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I still excited about this project, or did the scope drift somewhere uncomfortable?",
+        "What's the most important remaining risk before I'd trust this agent?",
+        "Is the remaining 14 days of capstone time realistic for what's left?"
+      ]
+    },
+    {
+      "dayNumber": 287,
+      "dayType": "learning",
+      "topic": "AI Observability: Logging What the Agent Did and Why",
+      "subtopic": "Making your agent's behavior inspectable after the fact",
+      "objectives": [
+        "Design a structured log format for every agent decision: tool chosen, input, result, and timing",
+        "Add observability logging to the capstone agent",
+        "Use the logs to answer a real question about the agent's behavior"
+      ],
+      "concepts": [
+        "Observability for agents means being able to answer 'why did it do that?' after the fact, not just 'did it crash?'",
+        "A structured log (consistent fields, not free-text) is far more useful than scattered console.log statements",
+        "Logging should capture enough to debug a bad outcome without logging sensitive data unnecessarily"
+      ],
+      "tasks": [
+        "Design a structured log entry: timestamp, request, plan (if any), each tool call + input + result, final answer, total iterations",
+        "Add this structured logging throughout your capstone's agent loop",
+        "Store logs somewhere queryable (a database table, or at minimum a structured JSON log file)",
+        "Use the logs to answer a real question: e.g. 'which tool gets called most often?' or 'what's the average number of iterations per request?'",
+        "Review one logged run end-to-end and confirm you could fully explain the agent's behavior from the log alone"
+      ],
+      "exercises": [
+        "Add a way to flag a logged run as 'this went wrong' so you can build a small list of bad examples over time"
+      ],
+      "assignmentTitle": "Capstone Observability",
+      "assignmentDescription": "Add structured, queryable logging to your capstone agent covering every decision point, and use the logs to answer one real question about its behavior.",
+      "deliverable": "Structured logging wired into the capstone, plus a written answer to a real question derived from the logs.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 286: Mid-capstone review"],
+      "resources": [],
+      "completionCriteria": [
+        "Every agent decision point is logged in a consistent, structured format",
+        "Logs are stored somewhere queryable, not just scattered console output",
+        "A real question about agent behavior is answered using the logs"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I debug a bad outcome a week from now using only these logs?",
+        "Am I logging anything I shouldn't be (sensitive data) unnecessarily?",
+        "What did the logs teach me about my agent that I didn't already know?"
+      ]
+    },
+    {
+      "dayNumber": 288,
+      "dayType": "learning",
+      "topic": "MCP Fundamentals",
+      "subtopic": "The Model Context Protocol, conceptually and in practice",
+      "objectives": [
+        "Explain what MCP is and what problem it solves (a standard way to connect tools/data to AI applications)",
+        "Understand the client/server relationship in MCP at a conceptual level",
+        "Connect one simple MCP server to your capstone agent, or design how you would"
+      ],
+      "concepts": [
+        "MCP standardizes how an AI application discovers and calls external tools/data sources, instead of every app inventing its own integration format",
+        "An MCP server exposes tools/resources; an MCP client (your app) connects to it and can call what it exposes",
+        "This is the same idea as your hand-written tool definitions, but in a shared, interoperable format other tools and apps can also use"
+      ],
+      "tasks": [
+        "Read the official introduction to MCP and summarize it in your own words (what problem does it solve, in one paragraph?)",
+        "Find or set up one simple, well-documented MCP server (or a minimal example server) and inspect what tools/resources it exposes",
+        "Connect your capstone agent to that MCP server as a client, or if that's not practical in your current stack, write a detailed design doc for how you would",
+        "Compare one of your hand-written Day 282 tools to the equivalent idea as an MCP tool — what's the same, what's different?",
+        "Write a short note on when you'd reach for MCP versus just writing your own tool definitions directly"
+      ],
+      "exercises": [
+        "Sketch what an MCP server exposing your own capstone's tools would look like, even if you don't build it"
+      ],
+      "assignmentTitle": "MCP Exploration",
+      "assignmentDescription": "Write up your MCP exploration: a summary of what MCP solves, your experience connecting to (or designing a connection to) one MCP server, and a comparison to your own hand-written tools.",
+      "deliverable": "A written MCP exploration with a working or designed connection, plus a comparison note.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 272: Tool use for agents, revisited"],
+      "resources": [
+        { "title": "Model Context Protocol documentation", "type": "docs", "url": "https://modelcontextprotocol.io" }
+      ],
+      "completionCriteria": [
+        "MCP's purpose is explained accurately in your own words",
+        "You connected to, or produced a detailed design for connecting to, one MCP server",
+        "A clear comparison is made between MCP tools and your own hand-written tools"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain MCP to another developer in under a minute?",
+        "Would MCP have saved me time on my Day 282 tools, or was hand-writing them the right call?",
+        "What's one thing about MCP I still find confusing?"
+      ]
+    },
+    {
+      "dayNumber": 289,
+      "dayType": "project",
+      "topic": "AI Integrations: Connecting to a Real External API",
+      "subtopic": "Wiring your capstone agent to your own Phase 5/6 backend",
+      "objectives": [
+        "Connect the capstone agent to a real external API you control (your Phase 5 backend or Phase 6 full-stack app)",
+        "Handle authentication to that API correctly from within a tool",
+        "Treat a real integration's failure modes seriously (not just happy-path testing)"
+      ],
+      "concepts": [
+        "A real integration brings real failure modes: auth expiring, the other service being down, schema drift between what you expect and what it returns",
+        "Credentials used by a tool should never be hardcoded or exposed to the model — only your tool's code should see them"
+      ],
+      "tasks": [
+        "Add a new tool that calls your own Phase 5/6 backend API for real data (e.g. your notes, tasks, or another resource you built)",
+        "Handle authentication to that API correctly and securely (environment variables, not hardcoded secrets, and never passed to the model)",
+        "Test the integration with the backend running normally, then test what happens if the backend is unreachable",
+        "Add this new tool to your safe/risky classification and guardrails from Days 282 and 285",
+        "Re-run your evaluation set, adding at least one new example that exercises this integration"
+      ],
+      "exercises": [
+        "Add caching for a read-only integration call that doesn't need to be refetched every single time, and measure the difference"
+      ],
+      "assignmentTitle": "Real Backend Integration",
+      "assignmentDescription": "Add a real, authenticated integration tool connecting your capstone agent to your own Phase 5/6 backend, with secure credential handling and tested failure behavior.",
+      "deliverable": "A working, secure backend integration tool with a tested failure case and an updated evaluation set.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 288: MCP fundamentals", "Day 137: Backend API capstone (Phase 5)"],
+      "resources": [],
+      "completionCriteria": [
+        "The integration correctly authenticates and fetches real data",
+        "Credentials are never hardcoded or exposed to the model",
+        "A backend-unreachable scenario is tested and handled gracefully"
+      ],
+      "selfAssessmentQuestions": [
+        "Did connecting to my own real backend reveal anything I'd designed badly back in Phase 5/6?",
+        "Is my credential handling something I'd be comfortable showing in a code review?",
+        "What's the next most valuable integration I could add after this one?"
+      ]
+    },
+    {
+      "dayNumber": 290,
+      "dayType": "project",
+      "topic": "Background Jobs for Long-Running Agent Tasks",
+      "subtopic": "Not every agent task fits inside one request-response cycle",
+      "objectives": [
+        "Identify a capstone task that genuinely takes too long for a single synchronous request",
+        "Design a background-job pattern: kick off the task, return immediately, let the user check back later",
+        "Implement one background job for your capstone, even in a simplified form"
+      ],
+      "concepts": [
+        "Some agent tasks (processing many documents, a long multi-step research task) don't fit a typical request-response cycle without timing out",
+        "Pattern: start the job and return a job ID immediately; the user (or UI) polls or gets notified when it's done; store progress/results somewhere durable"
+      ],
+      "tasks": [
+        "Identify one capstone task that would benefit from running in the background rather than blocking a request (real or hypothetical if your capstone is small)",
+        "Design the job record: status (pending/running/done/failed), progress info, and final result, stored in your database",
+        "Implement a simplified version: kick off the task asynchronously, update its status as it progresses, and expose a way to check status",
+        "Test by starting a job, checking its status while it's still running, and again once it's done",
+        "Write a note on how you'd notify a real user when a background job finishes (email, in-app notification, etc.) even if you don't build the notification itself"
+      ],
+      "exercises": [
+        "Add a way to cancel a running background job, and test it"
+      ],
+      "assignmentTitle": "Background Job for the Capstone",
+      "assignmentDescription": "Design and implement one background-job pattern for a capstone task, with status tracking tested from pending through completion.",
+      "deliverable": "A working (simplified) background job with status tracking, tested end to end.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 289: Real backend integration"],
+      "resources": [],
+      "completionCriteria": [
+        "A genuine long-running task is identified and justified",
+        "The job record correctly tracks status from pending to done/failed",
+        "Status can be checked mid-run and after completion"
+      ],
+      "selfAssessmentQuestions": [
+        "Did my capstone actually need this, or was it a good exercise more than a real requirement?",
+        "What would break if two background jobs ran at the same time?",
+        "How would this pattern change if I had real users relying on it?"
+      ]
+    },
+    {
+      "dayNumber": 291,
+      "dayType": "project",
+      "topic": "Workflow Automation",
+      "subtopic": "Chaining agent steps with non-agent steps",
+      "objectives": [
+        "Design a workflow that combines agent reasoning with fixed, non-agent steps",
+        "Recognize when a fixed step is more reliable than letting the agent decide",
+        "Implement one such hybrid workflow for the capstone"
+      ],
+      "concepts": [
+        "Not every step needs the model to decide — a fixed step (e.g. always save the result, always send a confirmation) is simpler and more reliable than asking the agent to remember to do it",
+        "Hybrid workflows: agent decides WHAT to do, fixed code reliably handles HOW certain steps always happen afterward"
+      ],
+      "tasks": [
+        "Identify one place in your capstone where a fixed, guaranteed step should happen after the agent acts (e.g. always logging a risky action, always saving a result to the database)",
+        "Implement that step as fixed code that runs automatically after the relevant agent action, not as something the agent decides to do",
+        "Test that the fixed step runs every time, even if the agent's own output is slightly different each run",
+        "Write a short comparison: what would happen if you asked the agent to remember to do this step itself instead?",
+        "Review your capstone for any other place a fixed step would improve reliability"
+      ],
+      "exercises": [
+        "Chain two fixed steps together after one agent decision (e.g. save then notify) and confirm both run reliably"
+      ],
+      "assignmentTitle": "Hybrid Workflow Automation",
+      "assignmentDescription": "Implement at least one fixed, guaranteed step that runs automatically after an agent decision in your capstone, with a written comparison to leaving it up to the agent.",
+      "deliverable": "A working hybrid workflow step plus a written reliability comparison.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 290: Background jobs"],
+      "resources": [],
+      "completionCriteria": [
+        "A fixed step runs reliably every time after the relevant agent action",
+        "The step is not left up to the agent's own judgment to remember",
+        "A clear comparison is written explaining the reliability tradeoff"
+      ],
+      "selfAssessmentQuestions": [
+        "Which of my capstone's steps genuinely need the agent's judgment, and which don't?",
+        "Did moving a step out of the agent's hands make the system feel more or less flexible?",
+        "Is there a step I'm still trusting the agent to remember that I shouldn't be?"
+      ]
+    },
+    {
+      "dayNumber": 292,
+      "dayType": "project",
+      "topic": "Multi-Agent Concepts",
+      "subtopic": "A second, simpler agent for a sub-task",
+      "objectives": [
+        "Understand when splitting work across two agents helps versus adds needless complexity",
+        "Design a simple second agent (or sub-task) for one part of the capstone",
+        "Keep the multi-agent design simple and well-justified"
+      ],
+      "concepts": [
+        "Multi-agent systems split work: a coordinating agent might hand off a well-defined sub-task to a second, more specialized (often smaller/cheaper) agent",
+        "This adds real complexity (coordination, more moving parts) — it should solve a real problem, not be added for its own sake"
+      ],
+      "tasks": [
+        "Identify one well-defined sub-task in your capstone that could be handled by a separate, simpler agent (e.g. a 'summarize and tag' helper agent)",
+        "Design how the main agent would hand off to this sub-agent and receive its result back",
+        "Implement a minimal version: the main agent calls the sub-agent (even as a simple function call to a second small agent loop) for that one sub-task",
+        "Test the full flow and compare it honestly to just doing that sub-task with a regular tool — was the extra complexity worth it?",
+        "Write a short note on your honest conclusion: did multi-agent help here, or was it overkill?"
+      ],
+      "exercises": [
+        "Sketch (without necessarily building) one additional sub-agent you could imagine adding later, and why"
+      ],
+      "assignmentTitle": "Multi-Agent Experiment",
+      "assignmentDescription": "Implement one minimal multi-agent handoff for a well-defined capstone sub-task, with an honest written conclusion on whether it was worth the added complexity.",
+      "deliverable": "A working multi-agent handoff and a written honest verdict on its value.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 291: Hybrid workflow automation"],
+      "resources": [],
+      "completionCriteria": [
+        "A real sub-task is identified and handed off to a second agent",
+        "The handoff and result-return both work correctly",
+        "An honest, reasoned verdict is written on whether the complexity was worth it"
+      ],
+      "selfAssessmentQuestions": [
+        "Was I honest with myself about whether this needed a second agent at all?",
+        "What would make multi-agent clearly worth it for a bigger version of this project?",
+        "Did coordinating two agents teach me something tool use alone hadn't?"
+      ]
+    },
+    {
+      "dayNumber": 293,
+      "dayType": "learning",
+      "topic": "AI Product Design",
+      "subtopic": "Designing your assistant's scope, tone, and limits on purpose",
+      "objectives": [
+        "Define your capstone assistant's personality, tone, and explicit limits as a deliberate design choice",
+        "Write a short 'product spec' for the assistant as if presenting it to a stakeholder",
+        "Identify what the assistant should explicitly refuse to help with, and say so clearly"
+      ],
+      "concepts": [
+        "AI product design means deciding on purpose what the assistant is for, how it talks, and where its boundaries are — not leaving it to accident",
+        "Clearly communicated limits ('I can help with X and Y, but not Z') build more trust than an assistant that vaguely tries everything"
+      ],
+      "tasks": [
+        "Write a short product spec for your capstone: its name, its job in one sentence, its tone, and 3 things it explicitly will not do",
+        "Update your system prompt to reflect this spec clearly (tone, scope, and stated limits)",
+        "Test that the assistant correctly declines a request that's outside its stated scope, pointing the user to what it CAN do instead",
+        "Review your tool set one more time against the product spec — does every tool serve the stated job?",
+        "Share the product spec with a classmate, mentor, or community member for one round of feedback if possible, and note what they said"
+      ],
+      "exercises": [
+        "Write the exact words the assistant should say when asked to do something outside its scope — test it against the real behavior"
+      ],
+      "assignmentTitle": "Capstone Product Spec",
+      "assignmentDescription": "Write a one-page product spec for your capstone assistant (job, tone, explicit limits) and update its system prompt and behavior to match it, tested against an out-of-scope request.",
+      "deliverable": "A written product spec plus an updated system prompt matching it, tested for correct scope refusal.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 281: Capstone planning"],
+      "resources": [],
+      "completionCriteria": [
+        "A clear product spec exists with job, tone, and explicit limits",
+        "The system prompt and real behavior match the spec",
+        "An out-of-scope request is correctly and politely declined with a helpful redirect"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my assistant feel like it has a clear identity, or still like a generic chatbot?",
+        "Would I be comfortable if a stranger read my product spec and then tried the assistant?",
+        "What's the hardest limit to enforce consistently — scope, tone, or something else?"
+      ]
+    },
+    {
+      "dayNumber": 294,
+      "dayType": "learning",
+      "topic": "AI User Experience",
+      "subtopic": "Designing for something non-deterministic and sometimes slow",
+      "objectives": [
+        "Design loading/progress states for an interface where responses take variable time",
+        "Show the user what the agent is doing (not just a spinner) where it builds trust",
+        "Design the approval-gate UI from Day 278/285 properly instead of as a bare console prompt"
+      ],
+      "concepts": [
+        "AI responses are slower and more variable than typical API calls — a plain spinner with no context feels broken after a few seconds",
+        "Showing intermediate steps ('searching your notes...', 'checking with you before doing X...') turns waiting into visible progress",
+        "A good approval UI shows exactly what will happen, in plain language, before asking for a yes/no"
+      ],
+      "tasks": [
+        "Sketch (wireframe-level, doesn't need to be polished) a simple UI for your capstone assistant: a chat view with visible intermediate status",
+        "Implement a basic UI (reusing your Next.js/React skills from Phases 3-4) showing live status as the agent works through its loop",
+        "Design and implement a clear approval UI for risky actions: plain-language description of the action, approve/deny buttons",
+        "Add a visible way to show the user why an action was blocked (guardrail) or needs a decision (approval), not a silent failure",
+        "Test the full UI with one real end-to-end request requiring at least one tool call and one approval decision"
+      ],
+      "exercises": [
+        "Add a 'what happened' summary at the end of a run, in plain language, separate from the raw logs"
+      ],
+      "assignmentTitle": "Capstone UI",
+      "assignmentDescription": "Build a basic UI for your capstone assistant showing live progress and a clear plain-language approval flow, tested end to end with a real request.",
+      "deliverable": "A working basic UI with visible progress and a working approval flow.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 293: AI product design", "Day 105: Authentication UI (Phase 4)"],
+      "resources": [],
+      "completionCriteria": [
+        "The UI shows visible progress rather than a bare spinner during agent work",
+        "The approval flow is clear, plain-language, and functional",
+        "A full end-to-end request including an approval decision works through the UI"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I trust this UI if I were a brand-new user with no idea how it works internally?",
+        "Does the approval moment feel reassuring or confusing?",
+        "What's the single UX improvement that would matter most if I had one more day?"
+      ]
+    },
+    {
+      "dayNumber": 295,
+      "dayType": "project",
+      "topic": "Full Capstone Integration (Part 1)",
+      "subtopic": "Wiring every piece together",
+      "objectives": [
+        "Integrate memory, approval, guardrails, observability, integrations, and UI into one coherent system",
+        "Find and fix the seams where pieces built on different days don't quite fit together yet"
+      ],
+      "concepts": [
+        "Integration work surfaces assumptions each piece made in isolation that don't hold once everything runs together"
+      ],
+      "tasks": [
+        "Assemble memory (Day 277), approval (Day 278/285), guardrails (Day 285), observability (Day 287), and the backend integration (Day 289) into one running system behind the Day 294 UI",
+        "Run your full evaluation set (Day 283) end to end through the integrated system and record results",
+        "Fix at least 2 integration bugs (mismatched data shapes, missed logging, a guardrail that didn't carry over, etc.)",
+        "Re-test your 3 standing requests from Day 281 through the fully integrated system",
+        "Commit progress with a clear message describing the integration milestone"
+      ],
+      "exercises": [
+        "List any feature from Days 271-294 you decided NOT to carry into the final integration, and why"
+      ],
+      "assignmentTitle": "Full Integration (Part 1)",
+      "assignmentDescription": "Integrate all major capstone features into one running system, fix at least 2 real integration bugs, and re-run your evaluation set and standing requests against it.",
+      "deliverable": "A fully integrated capstone system passing its evaluation set and standing requests.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 294: Capstone UI"],
+      "resources": [],
+      "completionCriteria": [
+        "All major features (memory, approval, guardrails, observability, integration, UI) run together",
+        "At least 2 real integration bugs are found and fixed",
+        "The evaluation set and standing requests pass against the integrated system"
+      ],
+      "selfAssessmentQuestions": [
+        "What surprised me most about getting everything to work together?",
+        "Is there a feature that, now integrated, feels less valuable than it did in isolation?",
+        "What's the riskiest remaining gap before this feels finished?"
+      ]
+    },
+    {
+      "dayNumber": 296,
+      "dayType": "project",
+      "topic": "Full Capstone Integration (Part 2)",
+      "subtopic": "Closing remaining gaps",
+      "objectives": [
+        "Close any remaining integration gaps from Day 295",
+        "Stress-test the integrated system with unusual or edge-case requests"
+      ],
+      "concepts": [
+        "Edge cases found late are cheaper to fix now than after you consider the project 'done'"
+      ],
+      "tasks": [
+        "Close out remaining issues noted on Day 295",
+        "Write and run 5 new edge-case test requests you haven't tried before (empty input, a request combining multiple tools in an unusual order, a repeated approval denial, etc.)",
+        "Fix any new issues these edge cases reveal",
+        "Review all guardrails one more time now that the full system is wired together, confirming none were weakened by integration",
+        "Update your evaluation set to include the new edge cases permanently"
+      ],
+      "exercises": [
+        "Ask someone else to try to 'break' your assistant with a request you haven't thought of, and record what happens"
+      ],
+      "assignmentTitle": "Full Integration (Part 2) + Edge Cases",
+      "assignmentDescription": "Close remaining integration gaps, run and fix issues from 5 new edge-case tests, and permanently add them to your evaluation set.",
+      "deliverable": "A hardened, fully integrated capstone system with an expanded evaluation set.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 295: Full integration (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "Remaining integration issues from Day 295 are resolved",
+        "5 new edge cases are tested, fixed where needed, and added to the evaluation set",
+        "All guardrails are confirmed intact after integration"
+      ],
+      "selfAssessmentQuestions": [
+        "Did someone else's attempt to break my assistant reveal something I'd missed?",
+        "Which edge case was the most important one I almost shipped without testing?",
+        "Do I feel confident calling this system 'done' for a capstone, or is there a real gap left?"
+      ]
+    },
+    {
+      "dayNumber": 297,
+      "dayType": "project",
+      "topic": "Testing and Hardening the Agent",
+      "subtopic": "Treating the capstone like a real piece of software",
+      "objectives": [
+        "Add automated tests (unit tests for tools, at minimum) rather than relying only on manual runs",
+        "Review security basics: credential handling, input validation, guardrail coverage one final time",
+        "Fix anything that wouldn't survive a code review"
+      ],
+      "concepts": [
+        "An agent's tools are regular functions and deserve regular unit tests, even if the agent loop itself is harder to test deterministically"
+      ],
+      "tasks": [
+        "Write unit tests for each of your capstone's tools (valid input, invalid input, at least one edge case per tool)",
+        "Review credential handling one more time: nothing hardcoded, nothing ever sent to the model",
+        "Review every guardrail and confirm each still has a passing test case",
+        "Run your full test suite plus your evaluation set together and fix any failures",
+        "Write a short security/reliability checklist in your README for future-you (or anyone else) to verify before changes"
+      ],
+      "exercises": [
+        "Add one test specifically for the scenario where two tools are needed together, to confirm the integration didn't silently break single-tool correctness"
+      ],
+      "assignmentTitle": "Capstone Testing and Hardening",
+      "assignmentDescription": "Write unit tests for all capstone tools, re-verify guardrails and credential handling, and document a security/reliability checklist in the README.",
+      "deliverable": "A tested, hardened capstone with a documented checklist and a passing test suite.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 296: Full integration (Part 2) + edge cases"],
+      "resources": [],
+      "completionCriteria": [
+        "Every tool has at least one unit test covering valid, invalid, and edge-case input",
+        "Credential handling and guardrails are re-verified and documented",
+        "The full test suite and evaluation set both pass"
+      ],
+      "selfAssessmentQuestions": [
+        "Would this codebase survive a real code review from a strict reviewer?",
+        "What's the test I'm most glad I wrote, because it caught something real?",
+        "Is there a corner I cut here that I should be honest with myself about?"
+      ]
+    },
+    {
+      "dayNumber": 298,
+      "dayType": "project",
+      "topic": "Documentation and Demo Prep",
+      "subtopic": "Making the capstone understandable to someone who's never seen it",
+      "objectives": [
+        "Write complete documentation: what it does, how to run it, its architecture, its limits",
+        "Prepare a short demo script covering the assistant's best, most illustrative capabilities",
+        "Record or plan a walkthrough suitable for a portfolio or LinkedIn post"
+      ],
+      "concepts": [
+        "Documentation and a demo are part of the deliverable, not an afterthought — this is how anyone else (including future-you) understands what you built"
+      ],
+      "tasks": [
+        "Write a complete README: purpose, architecture diagram or description, setup instructions, tool list, known limits, and safety/guardrail notes",
+        "Write a short demo script: 3-4 example requests that best show off the assistant's capabilities, approval flow, and guardrails",
+        "Record a short screen-capture walkthrough (or take clear screenshots) following the demo script",
+        "Review the whole README and demo as if you were a stranger seeing this project for the first time",
+        "Prepare one sentence describing this project for your LinkedIn Studio draft (see LinkedIn Studio) based only on what you actually built"
+      ],
+      "exercises": [
+        "Ask someone unfamiliar with the project to read only your README and tell you what they think it does — compare to your intent"
+      ],
+      "assignmentTitle": "Capstone Documentation and Demo",
+      "assignmentDescription": "Write a complete README and demo script for your capstone, and produce a screen recording or screenshots walking through its best capabilities.",
+      "deliverable": "A complete README, a demo script, and a recorded or screenshotted walkthrough.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 297: Testing and hardening"],
+      "resources": [],
+      "completionCriteria": [
+        "The README fully covers purpose, architecture, setup, tools, limits, and safety notes",
+        "A demo script and walkthrough exist showing the assistant's best capabilities",
+        "A stranger reading the README understands the project correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Would someone who's never seen this project understand it from my README alone?",
+        "Does my demo honestly represent what the assistant can do, including its limits?",
+        "Am I proud enough of this to want to show it to someone outside this course?"
+      ]
+    },
+    {
+      "dayNumber": 299,
+      "dayType": "review",
+      "topic": "Final Polish",
+      "subtopic": "Last pass before the Phase 10 assessment",
+      "objectives": [
+        "Make final small improvements based on everything learned while documenting and demoing",
+        "Ensure the project is in a genuinely finished, presentable state"
+      ],
+      "concepts": [
+        "The last polish pass is about small, high-leverage fixes, not new features"
+      ],
+      "tasks": [
+        "Fix any small rough edges noticed while writing documentation or recording the demo on Day 298",
+        "Re-run the full evaluation set, standing requests, and test suite one final time",
+        "Double-check all guardrails and credential handling one last time",
+        "Make sure the repository is clean: no leftover debug code, no committed secrets, a clear commit history",
+        "Write a short 'what I'd do next' section in the README for a hypothetical Phase 10.5"
+      ],
+      "exercises": [
+        "Time a fresh clone-and-run of your own project from scratch, following only your README, and fix anything that doesn't work smoothly"
+      ],
+      "assignmentTitle": "Final Capstone Polish",
+      "assignmentDescription": "Make final fixes, re-verify all tests/evaluations/guardrails one last time, clean the repository, and confirm a fresh clone-and-run works from the README alone.",
+      "deliverable": "A fully polished, clean capstone repository that runs correctly from a fresh clone.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 298: Documentation and demo prep"],
+      "resources": [],
+      "completionCriteria": [
+        "A fresh clone-and-run following only the README works correctly",
+        "No committed secrets or leftover debug code remain",
+        "All tests, evaluations, and guardrails pass one final time"
+      ],
+      "selfAssessmentQuestions": [
+        "Did the fresh clone-and-run test reveal anything I'd missed?",
+        "Looking at the whole capstone now, what am I most proud of?",
+        "What would 'Phase 10.5' on this project actually look like?"
+      ]
+    },
+    {
+      "dayNumber": 300,
+      "dayType": "assessment",
+      "topic": "Phase 10 Assessment and Reflection",
+      "subtopic": "Proving agent-building competence and reflecting on 30 days of AI engineering",
+      "objectives": [
+        "Demonstrate Phase 10 competence through a mixed assessment",
+        "Reflect honestly on the agents phase and prepare for Phase 11 (Startup Discovery and MVP)"
+      ],
+      "concepts": [
+        "Phase-gate assessment: proving genuine understanding of agent fundamentals, not just that one capstone happened to work"
+      ],
+      "tasks": [
+        "Complete a mixed Phase 10 assessment: without referring to old code, explain the agent loop, design a guardrail for a new scenario, and identify whether a new task idea needs a single call, workflow, or agent",
+        "Grade yourself honestly against the grading bands and note any topic needing revision before Phase 11",
+        "Finalize your capstone's GitHub repository: clean README, working demo materials, tagged release if you're comfortable with git tags",
+        "Draft your Phase 10 LinkedIn post (see LinkedIn Studio) highlighting your AI assistant, based only on what you actually built",
+        "Write a full Phase 10 reflection: what was hardest about agents specifically, what surprised you, and how this changes how you'll think about using AI tools going forward (including in your own work on future phases)"
+      ],
+      "exercises": [
+        "Re-explain, completely from memory, the four-question test from Day 271 and check it against your original notes"
+      ],
+      "assignmentTitle": "Phase 10 Final Assessment and Reflection",
+      "assignmentDescription": "Complete the mixed assessment, self-grade honestly, finalize your capstone's GitHub presentation, and write a full Phase 10 reflection covering what you learned and what's next in Phase 11.",
+      "deliverable": "A completed assessment, a self-graded score, a finalized capstone repository, and a written Phase 10 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 299: Final capstone polish"],
+      "resources": [],
+      "completionCriteria": [
+        "The mixed assessment is completed honestly without referring to old code",
+        "A self-graded score is given with genuine justification",
+        "The capstone repository is finalized and presentable",
+        "A complete, honest Phase 10 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I build a new, different agent from scratch next week without this curriculum's guidance?",
+        "What's the single biggest shift in how I think about AI tools after this phase?",
+        "Am I genuinely ready for Phase 11's shift from engineering to startup discovery?"
+      ]
+    }
+  ]
+}
