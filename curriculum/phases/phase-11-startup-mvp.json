@@ -1,0 +1,1326 @@
+{
+  "phaseNumber": 11,
+  "title": "Startup Discovery & MVP",
+  "focus": "Finding a problem and shipping an MVP",
+  "startDay": 301,
+  "endDay": 330,
+  "days": [
+    {
+      "dayNumber": 301,
+      "dayType": "learning",
+      "topic": "Founder Mindset and Choosing a Problem Worth Solving",
+      "subtopic": "Thinking like a founder instead of just a developer",
+      "objectives": [
+        "Explain the difference between 'I want to build an app' and 'I want to solve a problem'",
+        "List at least 5 real problems from your own life or work that you personally understand well",
+        "Pick one problem to carry through the rest of this phase",
+        "Understand why founders start with a problem, not a feature list"
+      ],
+      "concepts": [
+        "Founder mindset: curiosity, bias toward talking to real people, comfort with being wrong early",
+        "Why 'a problem you understand' beats 'an idea that sounds cool'",
+        "The difference between a symptom and a root problem",
+        "Why most failed products are solutions looking for a problem"
+      ],
+      "tasks": [
+        "Write down 10 annoyances, inefficiencies, or recurring frustrations from your own life, work, or hobbies",
+        "For each one, write one sentence on who else likely has this problem besides you",
+        "Narrow your list to 3 candidates you could realistically learn more about in the next two weeks",
+        "For each of the 3, write down why YOU are a reasonable person to work on it",
+        "Pick one problem as your working focus for this phase and write a one-paragraph problem statement"
+      ],
+      "exercises": [
+        "Rewrite your chosen problem statement 3 different ways, each time making it more specific and less vague",
+        "Ask one person outside your own head (a friend, family member, colleague) if your problem statement makes sense to them, and note their reaction"
+      ],
+      "assignmentTitle": "Problem Statement v1",
+      "assignmentDescription": "Write a one-paragraph problem statement describing the problem you will explore for the rest of this phase: who has it, how you know, and why it matters enough to spend time on.",
+      "deliverable": "A written problem statement document (problem-statement.md) with your chosen problem and your rejected alternatives.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "resources": [],
+      "completionCriteria": [
+        "A specific, non-vague problem statement has been written",
+        "At least 10 candidate problems were considered before narrowing down",
+        "The chosen problem is something the learner can realistically research further"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I excited to learn more about this problem, or did I just pick the easiest one?",
+        "Do I actually know people who have this problem, or am I guessing?",
+        "Could I explain this problem to a stranger in one sentence?"
+      ]
+    },
+    {
+      "dayNumber": 302,
+      "dayType": "learning",
+      "topic": "Problem Discovery and Personal Problem Audits",
+      "subtopic": "Going deeper before building anything",
+      "objectives": [
+        "Break your chosen problem down into its root causes",
+        "Identify who is most affected by this problem and how often",
+        "Distinguish between a 'nice to have' fix and a problem people would change behavior to solve",
+        "Draft your first assumptions list"
+      ],
+      "concepts": [
+        "The '5 whys' technique for finding a root cause",
+        "Problem frequency and severity as signals of real demand",
+        "Assumptions vs facts: what you believe but haven't verified yet",
+        "Why writing assumptions down makes them easier to test"
+      ],
+      "tasks": [
+        "Apply the 5 whys technique to your problem statement from Day 301 to find its root cause",
+        "Describe the specific type of person most affected by this problem (not 'everyone')",
+        "Estimate how often this person runs into the problem (daily, weekly, rarely)",
+        "Write a list of at least 8 assumptions you are making about this problem and the people who have it",
+        "Mark each assumption as 'risky' (could be very wrong) or 'safe' (fairly confident)"
+      ],
+      "exercises": [
+        "For your 3 riskiest assumptions, write one question you could ask a real person to test each one",
+        "Search online for any existing discussion (forums, reviews, social posts) of people complaining about this exact problem, and save 2-3 examples"
+      ],
+      "assignmentTitle": "Problem Audit and Assumptions List",
+      "assignmentDescription": "Write a problem-audit.md file containing your root-cause analysis, your target person description, and a full list of assumptions marked risky or safe.",
+      "deliverable": "A problem-audit.md document with root cause analysis and a labeled assumptions list.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 301: Founder Mindset and Choosing a Problem"],
+      "resources": [],
+      "completionCriteria": [
+        "A root cause has been identified, not just a surface symptom",
+        "At least 8 assumptions are listed and labeled risky or safe",
+        "At least 2-3 pieces of real-world evidence (forum posts, reviews, etc.) support that the problem exists"
+      ],
+      "selfAssessmentQuestions": [
+        "Did the 5 whys change how I understand my own problem?",
+        "Which of my assumptions scares me the most if it turns out to be wrong?",
+        "Did I find real evidence this problem exists outside my own head?"
+      ]
+    },
+    {
+      "dayNumber": 303,
+      "dayType": "learning",
+      "topic": "Designing Customer Interviews",
+      "subtopic": "Asking questions that reveal the truth, not what people think you want to hear",
+      "objectives": [
+        "Write open-ended interview questions that avoid leading the interviewee",
+        "Understand why you should never pitch your idea during a discovery interview",
+        "Build a simple interview script you can reuse",
+        "Identify 5+ real people you could talk to this week"
+      ],
+      "concepts": [
+        "Leading questions vs open-ended questions",
+        "The 'Mom Test': asking about past behavior, not hypothetical future behavior",
+        "Why people are polite and will say they 'love your idea' even when they wouldn't use it",
+        "Listening for stories, not opinions"
+      ],
+      "tasks": [
+        "Write 8-10 open-ended questions about your problem area, focused on past behavior ('tell me about the last time...')",
+        "Rewrite any question that could be answered with a simple yes/no into an open-ended version",
+        "Remove any question that mentions your potential solution",
+        "Build a one-page interview script: opening, 5-6 core questions, closing",
+        "List 5 real people you know (or can reach) who might have this problem, and how you'll contact them"
+      ],
+      "exercises": [
+        "Practice your interview script out loud, timing yourself, and adjust questions that feel awkward to say",
+        "Ask a friend to role-play being an interviewee while you practice staying quiet and listening"
+      ],
+      "assignmentTitle": "Customer Interview Script",
+      "assignmentDescription": "Write interview-script.md containing your finalized open-ended interview questions and a list of at least 5 real people you plan to reach out to.",
+      "deliverable": "A reusable interview-script.md and a contact list of 5+ real candidates.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 302: Problem Audit and Assumptions"],
+      "resources": [],
+      "completionCriteria": [
+        "All interview questions are open-ended and avoid leading the interviewee",
+        "No question mentions or hints at a specific solution",
+        "At least 5 real, reachable candidates are identified"
+      ],
+      "selfAssessmentQuestions": [
+        "If someone asked me one of my questions, would I want to tell a real story, or just say yes/no?",
+        "Am I nervous about actually reaching out? What's the worst realistic outcome?",
+        "Did I accidentally pitch my idea anywhere in this script?"
+      ]
+    },
+    {
+      "dayNumber": 304,
+      "dayType": "practice",
+      "topic": "Conducting Customer Interviews",
+      "subtopic": "Talking to real people about your problem",
+      "objectives": [
+        "Conduct at least 3 real interviews (or problem conversations) using your script",
+        "Practice staying quiet and letting the other person talk",
+        "Take structured notes during or immediately after each conversation",
+        "Resist the urge to pitch or defend your idea"
+      ],
+      "concepts": [
+        "Note-taking during a live conversation without losing eye contact or flow",
+        "The difference between what people say and what they actually do",
+        "Reading between the lines: hesitation, enthusiasm, and vague answers all carry information"
+      ],
+      "tasks": [
+        "Reach out to at least 5 people from your Day 303 list and schedule or have informal conversations with at least 3",
+        "Conduct each interview using your script, adapting naturally rather than reading robotically",
+        "Immediately after each conversation, write down what surprised you",
+        "Record direct quotes where possible — exact words carry more signal than paraphrases",
+        "Note any new problem or angle that came up that you hadn't considered"
+      ],
+      "exercises": [
+        "After your interviews, write one sentence per person summarizing whether they truly have this problem, have a related-but-different problem, or don't have it at all"
+      ],
+      "assignmentTitle": "Interview Notes: Round 1",
+      "assignmentDescription": "Write interview-notes.md with structured notes from at least 3 real conversations: who you spoke with, direct quotes, and your one-sentence takeaway per person.",
+      "deliverable": "interview-notes.md documenting at least 3 real conversations.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 303: Customer Interview Script"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 3 real conversations were conducted, not hypothetical ones",
+        "Notes include direct quotes, not just summaries",
+        "Each conversation has a clear takeaway about whether the problem is real for that person"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I catch myself pitching my idea instead of listening?",
+        "What's one thing I learned that I genuinely didn't expect?",
+        "Do I still believe in this problem after talking to real people?"
+      ]
+    },
+    {
+      "dayNumber": 305,
+      "dayType": "practice",
+      "topic": "Synthesizing Interview Findings into Insights",
+      "subtopic": "Turning conversations into decisions",
+      "objectives": [
+        "Identify patterns across multiple interview conversations",
+        "Separate strong signal from noise or one-off opinions",
+        "Update your assumptions list based on real evidence",
+        "Decide whether to keep, pivot, or abandon your problem focus"
+      ],
+      "concepts": [
+        "Pattern recognition across a small sample",
+        "Signal vs noise: one person saying something is interesting; three people saying it independently is a pattern",
+        "Confirmation bias: the temptation to only notice evidence that supports what you already believe"
+      ],
+      "tasks": [
+        "Re-read all your interview notes from Day 304 (and any additional conversations you had)",
+        "List every recurring theme, frustration, or workaround mentioned by more than one person",
+        "Go back to your Day 302 assumptions list and mark each one as confirmed, contradicted, or still unknown",
+        "Write an honest one-paragraph verdict: is this problem real, who has it most, and is it worth continuing with?",
+        "If your verdict is 'pivot' or 'abandon', write what you'd explore instead and why"
+      ],
+      "exercises": [
+        "Write the single most surprising quote or moment from your interviews and explain why it changed (or confirmed) your thinking"
+      ],
+      "assignmentTitle": "Interview Synthesis and Go/No-Go Decision",
+      "assignmentDescription": "Write synthesis.md with your recurring themes, an updated assumptions list, and an honest go/no-go verdict on your problem.",
+      "deliverable": "synthesis.md with themes, updated assumptions, and a clear decision.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 304: Conducting Customer Interviews"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 2 recurring themes are identified across conversations",
+        "Every Day 302 assumption is marked confirmed, contradicted, or unknown",
+        "A clear, honest go/no-go verdict is written, even if it's uncomfortable"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I being honest with myself, or forcing the data to support what I want to build?",
+        "What would make me more confident in my decision?",
+        "If I had to bet my next two weeks on this problem being real, would I?"
+      ]
+    },
+    {
+      "dayNumber": 306,
+      "dayType": "learning",
+      "topic": "Market Research and Competitor Analysis",
+      "subtopic": "Understanding who else is already solving this problem",
+      "objectives": [
+        "Identify direct and indirect competitors for your problem space",
+        "Analyze what existing solutions do well and poorly",
+        "Estimate roughly how big the group of people with this problem might be",
+        "Identify a realistic angle where you could be meaningfully different or better"
+      ],
+      "concepts": [
+        "Direct competitors (same problem, same solution type) vs indirect competitors (same problem, different approach, including 'doing nothing' or a spreadsheet)",
+        "Market size as a sanity check, not a vanity number",
+        "Differentiation: better, cheaper, faster, simpler, or for a different audience"
+      ],
+      "tasks": [
+        "List at least 3 direct competitors and 2 indirect competitors (including manual workarounds like spreadsheets)",
+        "For each competitor, note their main strength and their main weakness or complaint from users",
+        "Read real user reviews or complaints about at least 2 competitors (app stores, forums, social media)",
+        "Write a rough estimate of how many people might have this problem, with your reasoning shown",
+        "Write one sentence on how your approach could be meaningfully different, not just 'the same thing but mine'"
+      ],
+      "exercises": [
+        "Sign up for or try a free trial of your closest competitor and note your first impression as a new user"
+      ],
+      "assignmentTitle": "Competitor Analysis Report",
+      "assignmentDescription": "Write competitor-analysis.md comparing at least 5 competitors (direct and indirect), their strengths/weaknesses, and your differentiation angle.",
+      "deliverable": "competitor-analysis.md with a comparison table and a differentiation statement.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 305: Interview Synthesis"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 5 competitors (direct and indirect) are analyzed with real strengths and weaknesses",
+        "A rough market size estimate is included with visible reasoning",
+        "A genuine differentiation angle is identified, not just 'better UI'"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I find a competitor I wasn't aware of before researching?",
+        "Is my differentiation angle something users would actually care about?",
+        "Does this market still feel worth entering after seeing who's already in it?"
+      ]
+    },
+    {
+      "dayNumber": 307,
+      "dayType": "review",
+      "topic": "Week 1 Discovery Review: Problem Validation Check",
+      "subtopic": "Deciding if you have a validated problem before moving to product design",
+      "objectives": [
+        "Review all discovery work from Days 301-306 as a complete picture",
+        "Score your problem against clear validation criteria",
+        "Identify any remaining open questions before moving to MVP planning",
+        "Commit to a final problem and target user for the rest of this phase"
+      ],
+      "concepts": [
+        "What 'good enough' validation looks like for a learning project (not venture-scale certainty)",
+        "The cost of moving forward on a weak signal vs the cost of over-researching forever"
+      ],
+      "tasks": [
+        "Re-read your problem statement, problem audit, interview notes, synthesis, and competitor analysis in one sitting",
+        "Score your problem on: evidence of real pain, frequency, size of audience, and your own ability to build a solution (1-5 each)",
+        "List any remaining open question that still worries you",
+        "Write a final, locked-in problem statement and target user description for the rest of this phase",
+        "Push all discovery documents to your GitHub repository in a clearly named folder (e.g. /discovery)"
+      ],
+      "exercises": [
+        "Re-read your original Day 301 problem statement and compare it to your final one — note what changed and why"
+      ],
+      "assignmentTitle": "Week 1 Discovery Review",
+      "assignmentDescription": "Write a final discovery-summary.md locking in your validated problem and target user, with your validation scores and any remaining open questions.",
+      "deliverable": "discovery-summary.md pushed to GitHub alongside all Week 1 discovery documents.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 306: Market Research and Competitor Analysis"],
+      "resources": [],
+      "completionCriteria": [
+        "All discovery documents are reviewed together and are internally consistent",
+        "A validation score is given honestly across all four criteria",
+        "A final, locked-in problem statement and target user are written",
+        "All discovery work is pushed to GitHub"
+      ],
+      "selfAssessmentQuestions": [
+        "Did my understanding of the problem change meaningfully this week?",
+        "Am I genuinely confident enough to spend the next three weeks building for this person?",
+        "What is the biggest remaining risk I'm choosing to accept?"
+      ]
+    },
+    {
+      "dayNumber": 308,
+      "dayType": "learning",
+      "topic": "Product Positioning and Value Proposition",
+      "subtopic": "Saying clearly what your product is and who it's for",
+      "objectives": [
+        "Write a one-sentence positioning statement for your product",
+        "Write a value proposition that focuses on outcomes, not features",
+        "Practice explaining your product idea to someone outside tech",
+        "Avoid vague marketing language that could describe any product"
+      ],
+      "concepts": [
+        "Positioning statement formula: for [target user], who [has this problem], [product] is a [category] that [key benefit], unlike [alternative]",
+        "Value proposition: the specific outcome a user gets, not a list of features",
+        "Why 'all-in-one platform' and similar vague phrases say nothing useful"
+      ],
+      "tasks": [
+        "Write your positioning statement using the formula above, filled in with your real problem and user",
+        "Write 3 draft value propositions, each focused on a different core benefit",
+        "Remove any buzzwords or vague claims from each draft ('revolutionary', 'seamless', 'all-in-one')",
+        "Explain your product out loud to someone non-technical and note which words made them confused",
+        "Pick your strongest value proposition and justify why it's the strongest"
+      ],
+      "exercises": [
+        "Rewrite your chosen value proposition as a single sentence you could put on a landing page headline"
+      ],
+      "assignmentTitle": "Positioning Statement and Value Proposition",
+      "assignmentDescription": "Write positioning.md with your final positioning statement and value proposition, plus your two rejected drafts and why you rejected them.",
+      "deliverable": "positioning.md with a final positioning statement and value proposition.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 307: Week 1 Discovery Review"],
+      "resources": [],
+      "completionCriteria": [
+        "A positioning statement follows the target-problem-category-benefit-alternative structure",
+        "The value proposition describes an outcome, not a feature list",
+        "No vague marketing buzzwords remain in the final version"
+      ],
+      "selfAssessmentQuestions": [
+        "Could a non-technical friend repeat my value proposition back to me correctly?",
+        "Does my positioning actually differentiate me, or could it describe my competitors too?",
+        "Am I proud of this sentence, or does it still feel generic?"
+      ]
+    },
+    {
+      "dayNumber": 309,
+      "dayType": "learning",
+      "topic": "Lean Startup and Build-Measure-Learn",
+      "subtopic": "Building the smallest thing that teaches you the most",
+      "objectives": [
+        "Explain the build-measure-learn loop in your own words",
+        "Understand what 'minimum viable' really means (not 'cheap' or 'ugly')",
+        "Identify the single riskiest assumption your MVP needs to test",
+        "Avoid the trap of building a 'minimum lovable product' before validating anything"
+      ],
+      "concepts": [
+        "Build-measure-learn as a repeating loop, not a one-time process",
+        "Minimum viable product: the smallest thing that lets you learn whether your core assumption is right",
+        "Riskiest assumption: the one belief that, if wrong, makes the whole product pointless",
+        "The difference between an MVP and a smaller version of your full vision"
+      ],
+      "tasks": [
+        "Write your product's full, ideal long-term vision in 3-4 sentences",
+        "List every feature that vision would eventually need",
+        "Identify the single riskiest assumption underlying the whole idea (usually: 'people will actually use/pay for this')",
+        "Cross out every feature from your list that isn't strictly necessary to test that riskiest assumption",
+        "Write down what 'learning' would look like after you ship this MVP — what will you be watching for?"
+      ],
+      "exercises": [
+        "Describe, in one paragraph, the smallest possible version of your idea that could still test your riskiest assumption — even if it feels embarrassingly simple"
+      ],
+      "assignmentTitle": "Riskiest Assumption and MVP Definition",
+      "assignmentDescription": "Write mvp-definition.md identifying your riskiest assumption and defining the smallest MVP that could test it.",
+      "deliverable": "mvp-definition.md with a clearly stated riskiest assumption and MVP scope.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 308: Positioning and Value Proposition"],
+      "resources": [],
+      "completionCriteria": [
+        "A single, specific riskiest assumption is identified, not a vague one",
+        "The MVP definition is noticeably smaller than the full long-term vision",
+        "A clear statement exists of what will be measured after launch"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I scoping down enough, or still trying to build my full vision?",
+        "Does my MVP actually test my riskiest assumption, or does it avoid the hard question?",
+        "Would I be a little embarrassed showing this MVP to someone? (That's often a good sign.)"
+      ]
+    },
+    {
+      "dayNumber": 310,
+      "dayType": "practice",
+      "topic": "Writing User Stories",
+      "subtopic": "Describing features from the user's point of view",
+      "objectives": [
+        "Write user stories in the standard 'as a... I want... so that...' format",
+        "Attach clear acceptance criteria to each user story",
+        "Prioritize user stories by impact vs effort",
+        "Produce a final MVP feature list backed by real user stories"
+      ],
+      "concepts": [
+        "User story format: as a [user], I want [goal], so that [benefit]",
+        "Acceptance criteria: the specific conditions that must be true for a story to be 'done'",
+        "Impact vs effort prioritization as a simple way to choose what matters most"
+      ],
+      "tasks": [
+        "Write at least 8 user stories covering the MVP scope you defined on Day 309",
+        "For each story, write 2-3 concrete acceptance criteria",
+        "Score each story on impact (1-5) and effort (1-5)",
+        "Sort your stories by impact-to-effort ratio and identify your top 4-5 'must build' stories",
+        "Explicitly list stories you are NOT building for this MVP, and why"
+      ],
+      "exercises": [
+        "Pick your single highest-priority user story and break it down into the smaller technical tasks it would take to build it"
+      ],
+      "assignmentTitle": "MVP User Stories and Prioritization",
+      "assignmentDescription": "Write user-stories.md with at least 8 user stories, acceptance criteria, impact/effort scores, and a final prioritized MVP feature list.",
+      "deliverable": "user-stories.md with a prioritized, scoped MVP feature list.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 309: Riskiest Assumption and MVP Definition"],
+      "resources": [],
+      "completionCriteria": [
+        "At least 8 user stories are written in the correct format with acceptance criteria",
+        "Every story has impact and effort scores",
+        "A final prioritized list of 4-5 'must build' stories is clearly identified"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I resist the urge to add 'just one more feature' to the must-build list?",
+        "Are my acceptance criteria specific enough that I'd know exactly when a story is done?",
+        "Does my must-build list still match my riskiest assumption from Day 309?"
+      ]
+    },
+    {
+      "dayNumber": 311,
+      "dayType": "project",
+      "topic": "Writing a Product Requirements Document",
+      "subtopic": "Turning scattered notes into one clear plan",
+      "objectives": [
+        "Combine discovery, positioning, and user stories into a single product requirements document (PRD)",
+        "Define what success looks like for this MVP",
+        "Document technical constraints and decisions upfront",
+        "Create a document you could hand to someone else and have them understand the plan"
+      ],
+      "concepts": [
+        "A PRD as the single source of truth for what you're building and why",
+        "Defining success metrics before you build, not after",
+        "Writing for a reader who wasn't in your head for the last two weeks"
+      ],
+      "tasks": [
+        "Create a PRD document with sections: problem, target user, value proposition, MVP scope (your must-build user stories), out of scope, success metrics, and technical approach",
+        "Write 2-3 concrete success metrics for your MVP (e.g. number of signups, number of completed core actions)",
+        "Note any technical constraints or decisions (which stack, which Phase 5/6 patterns you'll reuse)",
+        "Read your PRD out loud as if explaining it to a new team member",
+        "Push the PRD to your GitHub repository"
+      ],
+      "exercises": [
+        "Ask someone (even non-technical) to read your PRD's problem and value proposition sections and summarize back what your product does"
+      ],
+      "assignmentTitle": "Product Requirements Document (PRD)",
+      "assignmentDescription": "Write and push prd.md combining your problem, target user, value proposition, scoped MVP features, out-of-scope list, success metrics, and technical approach.",
+      "deliverable": "A complete prd.md pushed to GitHub.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 310: MVP User Stories and Prioritization"],
+      "resources": [],
+      "completionCriteria": [
+        "The PRD includes all required sections and is internally consistent with earlier discovery work",
+        "At least 2-3 concrete, measurable success metrics are defined",
+        "The document is pushed to GitHub and readable by someone unfamiliar with the project"
+      ],
+      "selfAssessmentQuestions": [
+        "Could someone else build roughly the right thing using only this document?",
+        "Are my success metrics things I can actually measure with tools I already have (e.g. Supabase)?",
+        "Does anything in this PRD contradict what I learned during discovery?"
+      ]
+    },
+    {
+      "dayNumber": 312,
+      "dayType": "project",
+      "topic": "Wireframing Your MVP",
+      "subtopic": "Sketching the screens before writing any code",
+      "objectives": [
+        "Create low-fidelity wireframes for every core screen in your MVP",
+        "Map out the user flow from landing to completing the core action",
+        "Identify missing screens or steps before you start building",
+        "Keep wireframes intentionally rough and fast, not polished"
+      ],
+      "concepts": [
+        "Low-fidelity wireframing: boxes, labels, and arrows, not colors or fonts",
+        "User flow mapping: the sequence of screens a user moves through",
+        "Why wireframing before coding saves far more time than it costs"
+      ],
+      "tasks": [
+        "List every screen your MVP needs based on your must-build user stories",
+        "Sketch a rough wireframe for each screen (pen and paper, or a simple tool — content matters more than polish)",
+        "Draw arrows connecting the screens in the order a user would move through them",
+        "Walk through the full flow yourself, pretending to be a brand-new user, and note any confusing gaps",
+        "Take photos or screenshots of your wireframes and organize them into a single wireframes.md or folder"
+      ],
+      "exercises": [
+        "Identify the single screen most critical to your riskiest assumption, and sketch 2 alternative layouts for it"
+      ],
+      "assignmentTitle": "MVP Wireframes and User Flow",
+      "assignmentDescription": "Produce wireframes for every core MVP screen plus a user flow diagram, saved and pushed to your repository.",
+      "deliverable": "A set of wireframes and a user flow diagram committed to GitHub.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 311: Product Requirements Document"],
+      "resources": [],
+      "completionCriteria": [
+        "Every core screen from the user stories has a wireframe",
+        "A clear user flow connects the screens in logical order",
+        "At least one confusing gap was found and fixed before moving on"
+      ],
+      "selfAssessmentQuestions": [
+        "Did sketching the flow reveal a screen or step I had completely forgotten?",
+        "Is my core flow as short as it could possibly be?",
+        "Am I over-designing instead of keeping this rough and fast?"
+      ]
+    },
+    {
+      "dayNumber": 313,
+      "dayType": "project",
+      "topic": "Product Architecture Planning",
+      "subtopic": "Deciding how your full stack will support this MVP",
+      "objectives": [
+        "Plan your database schema for the MVP based on your user stories",
+        "Decide which parts of your Phase 5/6 backend patterns you'll reuse directly",
+        "Plan your route/page structure in Next.js",
+        "Identify the riskiest technical piece and plan to build it first"
+      ],
+      "concepts": [
+        "Working backward from user stories to a database schema",
+        "Reusing proven patterns (auth, CRUD, RLS) instead of reinventing them for every new project",
+        "De-risking a build by tackling the hardest technical piece early, not last"
+      ],
+      "tasks": [
+        "Sketch a database schema (tables, key columns, relationships) that supports your must-build user stories",
+        "List the Next.js routes/pages your MVP needs, matching your wireframes",
+        "Decide exactly how authentication, authorization, and your database (Supabase) will be wired in, reusing Phase 5/6 patterns",
+        "Identify the single most technically uncertain part of the build and write a one-paragraph plan for tackling it first",
+        "Write a short technical plan document summarizing all of the above"
+      ],
+      "exercises": [
+        "Draw your schema as a simple diagram (boxes and arrows) and check it against every user story to confirm it actually supports each one"
+      ],
+      "assignmentTitle": "MVP Technical Architecture Plan",
+      "assignmentDescription": "Write technical-plan.md with your database schema, route structure, auth/data approach, and your plan for the riskiest technical piece.",
+      "deliverable": "technical-plan.md pushed to GitHub, ready to guide the build starting tomorrow.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 312: MVP Wireframes and User Flow"],
+      "resources": [],
+      "completionCriteria": [
+        "The database schema supports every must-build user story",
+        "The route/page plan matches the wireframes from Day 312",
+        "The riskiest technical piece is identified with a concrete first-attack plan"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my schema feel over-engineered for an MVP, or appropriately minimal?",
+        "Am I genuinely planning to tackle the hardest part first, or quietly avoiding it?",
+        "Do I feel ready to start building tomorrow, or are there still open questions?"
+      ]
+    },
+    {
+      "dayNumber": 314,
+      "dayType": "assessment",
+      "topic": "Phase 11 Planning Assessment: Is Your MVP Plan Ready?",
+      "subtopic": "A final check before two weeks of building",
+      "objectives": [
+        "Review all discovery and planning work as one connected story",
+        "Confirm every planning document is consistent with the others",
+        "Identify any last planning gap before the build begins",
+        "Commit publicly (on GitHub, and optionally in your journal) to what you're about to build"
+      ],
+      "concepts": [
+        "Planning coherence: does your PRD match your wireframes, which match your schema, which match your user stories?",
+        "The cost of discovering a planning gap on Day 320 instead of Day 314"
+      ],
+      "tasks": [
+        "Re-read your problem statement, PRD, wireframes, and technical plan together in one sitting",
+        "Check for any contradiction (e.g. a wireframe screen with no matching schema table, or a user story with no screen)",
+        "Fix any gap you find now, before building starts",
+        "Write a short 'build plan' listing what you intend to build each of the next two weeks, day by day at a high level",
+        "Grade your own planning phase honestly: Excellent/Strong/Acceptable/Needs Revision, with one sentence why"
+      ],
+      "exercises": [
+        "Re-read your original Day 301 problem statement one more time and write one sentence on how far your thinking has come"
+      ],
+      "assignmentTitle": "Phase 11 Planning Assessment",
+      "assignmentDescription": "Submit a final consistency check across all planning documents, a day-by-day build plan for the next two weeks, and an honest self-graded score of your planning phase.",
+      "deliverable": "A build-plan.md and a self-graded assessment of your planning work, pushed to GitHub.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 313: MVP Technical Architecture Plan"],
+      "resources": [],
+      "completionCriteria": [
+        "All planning documents are checked against each other and any gaps are fixed",
+        "A realistic day-by-day build plan exists for the next two weeks",
+        "An honest self-graded score is given with genuine justification"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I actually ready to build, or still secretly unsure about the problem?",
+        "Is my two-week build plan realistic given my 3-hour daily schedule?",
+        "What would make me proud to show this MVP in two weeks?"
+      ]
+    },
+    {
+      "dayNumber": 315,
+      "dayType": "project",
+      "topic": "MVP Build Kickoff: Project Setup and Architecture",
+      "subtopic": "Starting the real build on a clean foundation",
+      "objectives": [
+        "Set up a new project repository for your MVP",
+        "Implement your planned database schema as real migrations",
+        "Set up your Next.js project structure matching your planned routes",
+        "Confirm your riskiest technical piece has a working proof of concept"
+      ],
+      "concepts": [
+        "Starting clean vs reusing an old project's scaffolding",
+        "Migrations as the first real step from plan to working system",
+        "A proof of concept: the smallest working version of the hardest part"
+      ],
+      "tasks": [
+        "Create a new Next.js project (or a clean branch of your learning app) for your MVP",
+        "Write database migrations implementing your Day 313 schema in Supabase",
+        "Set up the route/page skeleton matching your planned structure, each page rendering a simple placeholder",
+        "Build the smallest possible proof of concept for your riskiest technical piece from Day 313",
+        "Commit and push your initial setup to a new GitHub repository for this MVP"
+      ],
+      "exercises": [
+        "Write a short README.md for the new repository describing what this MVP is and linking back to your PRD"
+      ],
+      "assignmentTitle": "MVP Project Setup",
+      "assignmentDescription": "Set up a new MVP repository with migrations matching your schema, a route skeleton, and a working proof of concept for your riskiest technical piece.",
+      "deliverable": "A new GitHub repository with working migrations, route skeleton, and a riskiest-piece proof of concept.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 314: Phase 11 Planning Assessment"],
+      "resources": [],
+      "completionCriteria": [
+        "Migrations successfully create the planned schema in Supabase",
+        "Every planned route renders without errors, even as a placeholder",
+        "The riskiest technical piece has a working, if rough, proof of concept"
+      ],
+      "selfAssessmentQuestions": [
+        "Did the proof of concept reveal the riskiest piece is easier or harder than I expected?",
+        "Does my actual schema match what I planned, or did I need to adjust it already?",
+        "Am I building at a pace that fits a two-week MVP window?"
+      ]
+    },
+    {
+      "dayNumber": 316,
+      "dayType": "project",
+      "topic": "Core Data Model and Database Schema for Your MVP",
+      "subtopic": "Making your data layer solid before building features on top of it",
+      "objectives": [
+        "Finalize and harden your MVP's database schema",
+        "Apply Row Level Security policies scoped to your real MVP data",
+        "Seed realistic sample data for development",
+        "Verify your schema actually supports every must-build user story with real queries"
+      ],
+      "concepts": [
+        "Hardening a schema: constraints, defaults, and indexes added once the shape is proven",
+        "Applying RLS correctly from the start, not bolted on later",
+        "Seed data as a development tool, not production content"
+      ],
+      "tasks": [
+        "Review and refine your migrations from Day 315: add constraints, sensible defaults, and any missing indexes",
+        "Write RLS policies for every table so users can only access their own data (reusing Phase 6 patterns)",
+        "Write a seed script with realistic sample data for local development",
+        "For each must-build user story, write and test the real SQL/Supabase query it would need",
+        "Push all schema and seed changes to GitHub"
+      ],
+      "exercises": [
+        "Deliberately try to query another (fake) user's data as a different user and confirm RLS correctly blocks it"
+      ],
+      "assignmentTitle": "Hardened MVP Data Layer",
+      "assignmentDescription": "Finalize your schema with constraints and RLS policies, add seed data, and confirm every user story's query works correctly and securely.",
+      "deliverable": "A hardened schema with working RLS, seed data, and verified queries for every user story.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 315: MVP Project Setup"],
+      "resources": [],
+      "completionCriteria": [
+        "RLS policies correctly prevent cross-user data access, verified by a real test",
+        "Seed data exists and makes local development realistic",
+        "Every must-build user story has a working, tested query"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I find a security gap in my own RLS policies before a real user could?",
+        "Is my schema still as simple as it could be, or did I add unnecessary complexity?",
+        "Do I feel confident building UI on top of this data layer now?"
+      ]
+    },
+    {
+      "dayNumber": 317,
+      "dayType": "project",
+      "topic": "Wiring Up Authentication for Your MVP",
+      "subtopic": "Applying your Phase 6 auth pattern to a new product",
+      "objectives": [
+        "Integrate Supabase Auth into your MVP project",
+        "Build sign-up, sign-in, and sign-out flows",
+        "Protect routes that require a logged-in user",
+        "Connect authenticated users to their own data correctly"
+      ],
+      "concepts": [
+        "Reusing a proven auth pattern instead of re-deriving it from scratch",
+        "Protected routes and redirect behavior for logged-out users",
+        "Linking an authenticated session to a user's own rows via RLS"
+      ],
+      "tasks": [
+        "Set up Supabase Auth in your MVP project the same way you did in Phase 6",
+        "Build sign-up and sign-in pages matching your Day 312 wireframes",
+        "Add route protection so core MVP pages redirect logged-out users to sign-in",
+        "Confirm a newly signed-up user correctly gets their own empty, private data space",
+        "Test the full flow: sign up, use the app, sign out, sign back in, and see your data again"
+      ],
+      "exercises": [
+        "Add a simple profile or account page where a signed-in user can see their own basic account info"
+      ],
+      "assignmentTitle": "MVP Authentication Flow",
+      "assignmentDescription": "Build and test a complete sign-up, sign-in, sign-out, and route-protection flow for your MVP using Supabase Auth.",
+      "deliverable": "A working, tested authentication flow integrated into your MVP.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 316: Hardened MVP Data Layer"],
+      "resources": [],
+      "completionCriteria": [
+        "Sign-up, sign-in, and sign-out all work correctly",
+        "Protected routes correctly block logged-out users",
+        "A freshly signed-up user correctly sees only their own data"
+      ],
+      "selfAssessmentQuestions": [
+        "Did reusing my Phase 6 auth pattern save real time compared to building from scratch?",
+        "Did I test the full sign-up-to-sign-out-to-sign-in-again loop, not just the happy path once?",
+        "Is my auth UI as simple as it could be for an MVP?"
+      ]
+    },
+    {
+      "dayNumber": 318,
+      "dayType": "project",
+      "topic": "Building Core Feature One",
+      "subtopic": "Shipping the first real piece of user-facing value",
+      "objectives": [
+        "Build your single highest-priority user story end to end",
+        "Connect the UI to real Supabase data, not placeholders",
+        "Handle the realistic empty state for a brand-new user",
+        "Test the feature as a real user would use it"
+      ],
+      "concepts": [
+        "Building one vertical slice (UI + data + logic) completely, rather than many half-built features",
+        "Empty states as part of the real feature, not an afterthought"
+      ],
+      "tasks": [
+        "Build the UI for your top-priority user story, matching your wireframes",
+        "Connect it to real Supabase queries (create/read/update as needed for this story)",
+        "Design and implement a clear empty state for when a user has no data yet",
+        "Test the feature by using it yourself as if you were a brand-new user",
+        "Commit and push this feature with a clear commit message"
+      ],
+      "exercises": [
+        "Time how long it takes a brand-new user to successfully use this feature for the first time, and note anything confusing"
+      ],
+      "assignmentTitle": "Core Feature One: Complete Vertical Slice",
+      "assignmentDescription": "Build, connect, and test your single highest-priority MVP feature end to end, including its empty state.",
+      "deliverable": "A fully working core feature, connected to real data, pushed to GitHub.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 317: MVP Authentication Flow"],
+      "resources": [],
+      "completionCriteria": [
+        "The feature works end to end with real data, not mock data",
+        "A clear, non-broken empty state exists for new users",
+        "The feature was tested as a real first-time user would experience it"
+      ],
+      "selfAssessmentQuestions": [
+        "Does this feature actually deliver the value promised in its user story?",
+        "Would a brand-new user understand what to do without me explaining it?",
+        "Am I tempted to add extra polish here instead of moving to the next feature?"
+      ]
+    },
+    {
+      "dayNumber": 319,
+      "dayType": "practice",
+      "topic": "Building Core Feature Two",
+      "subtopic": "Keeping up momentum on your second must-build story",
+      "objectives": [
+        "Build your second-priority user story end to end",
+        "Reuse components and patterns from Core Feature One where possible",
+        "Keep the feature scoped to its acceptance criteria, resisting scope creep",
+        "Maintain a working, deployable app after each feature"
+      ],
+      "concepts": [
+        "Component reuse as a speed multiplier once your first feature exists",
+        "Scope creep: the quiet tendency to add 'just one more thing' mid-build"
+      ],
+      "tasks": [
+        "Build the UI and data connections for your second-priority user story",
+        "Identify and reuse at least one component or pattern from Day 318's feature",
+        "Check your Day 310 acceptance criteria for this story and stop once they're met",
+        "Run your full app locally and confirm both features work together without breaking each other",
+        "Commit and push this feature"
+      ],
+      "exercises": [
+        "Write down one feature idea that occurred to you while building this, and explicitly file it under 'not for this MVP'"
+      ],
+      "assignmentTitle": "Core Feature Two",
+      "assignmentDescription": "Build your second must-build user story end to end, reusing patterns from Feature One, and confirm both features work together.",
+      "deliverable": "A second fully working core feature, pushed to GitHub, with both features verified working together.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 318: Core Feature One"],
+      "resources": [],
+      "completionCriteria": [
+        "The second feature works end to end and meets its Day 310 acceptance criteria",
+        "At least one component or pattern was reused from Feature One",
+        "Both features work together without breaking each other"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I catch myself scope-creeping, and did I successfully resist it?",
+        "Is my app still simple enough that I understand all of it at a glance?",
+        "Am I on pace with my Day 314 build plan?"
+      ]
+    },
+    {
+      "dayNumber": 320,
+      "dayType": "project",
+      "topic": "Landing Page Design and Build",
+      "subtopic": "Giving your MVP a front door",
+      "objectives": [
+        "Build a simple, honest landing page using your positioning and value proposition",
+        "Include a clear call to action to sign up",
+        "Make the landing page work well on mobile",
+        "Avoid overselling features that don't exist yet"
+      ],
+      "concepts": [
+        "A landing page as a promise: it should accurately describe what the product does today",
+        "Above-the-fold clarity: a visitor should understand what this is within seconds",
+        "Call to action placement and clarity"
+      ],
+      "tasks": [
+        "Write landing page copy using your Day 308 value proposition as the headline",
+        "Build the landing page in Next.js: headline, short explanation, and a clear sign-up call to action",
+        "Add 2-3 honest supporting sections (e.g. how it works, who it's for) without inventing features",
+        "Test the landing page on a small/mobile screen size and fix any layout issues",
+        "Link the landing page's call to action to your real sign-up flow from Day 317"
+      ],
+      "exercises": [
+        "Show your landing page to someone for 5 seconds, then ask them what they think the product does"
+      ],
+      "assignmentTitle": "MVP Landing Page",
+      "assignmentDescription": "Build a working, honest, mobile-friendly landing page with a clear value proposition and a working sign-up call to action.",
+      "deliverable": "A live landing page connected to your real sign-up flow.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 319: Core Feature Two"],
+      "resources": [],
+      "completionCriteria": [
+        "The landing page headline matches the Day 308 value proposition",
+        "The page works correctly on a small screen",
+        "The call to action correctly leads into the real sign-up flow"
+      ],
+      "selfAssessmentQuestions": [
+        "Did my 5-second test show that people understand what this is?",
+        "Did I describe anything on this page that doesn't actually exist in the product yet?",
+        "Would I personally click sign up if I saw this page as a stranger?"
+      ]
+    },
+    {
+      "dayNumber": 321,
+      "dayType": "review",
+      "topic": "Week 3 Build Review: Mid-MVP Checkpoint",
+      "subtopic": "Checking progress honestly before the final build push",
+      "objectives": [
+        "Review everything built so far against the Day 314 build plan",
+        "Identify anything behind schedule and adjust the remaining plan realistically",
+        "Fix any bugs found while reviewing your own app end to end",
+        "Confirm the app still reflects your original riskiest assumption"
+      ],
+      "concepts": [
+        "Honest progress tracking: comparing plan to reality without excuses or panic",
+        "Re-planning as a normal, healthy part of building, not a failure"
+      ],
+      "tasks": [
+        "Use your app end to end as a brand-new user: sign up, use both core features, visit the landing page",
+        "List every bug or rough edge you find, then fix the most important ones today",
+        "Compare your actual progress to your Day 314 build plan and note what's ahead, on track, or behind",
+        "Adjust your plan for Days 322-330 realistically based on actual progress",
+        "Write a short, honest mid-build journal entry"
+      ],
+      "exercises": [
+        "Ask one real person (ideally someone from your Day 304 interviews) to try your MVP and watch them use it without helping"
+      ],
+      "assignmentTitle": "Week 3 Build Review",
+      "assignmentDescription": "Test your MVP end to end, fix the most important bugs found, compare progress to your build plan, and write an adjusted plan for the final stretch.",
+      "deliverable": "A bug-fix commit, an updated build plan, and a mid-build journal entry.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 320: MVP Landing Page"],
+      "resources": [],
+      "completionCriteria": [
+        "The full app was tested end to end as a new user would experience it",
+        "The most important bugs found were fixed",
+        "A realistic, adjusted plan exists for the remaining build days"
+      ],
+      "selfAssessmentQuestions": [
+        "Watching a real person use my MVP — what surprised me?",
+        "Am I being honest about being behind schedule, or quietly hoping it'll work out?",
+        "Does my MVP still feel like it's testing my original riskiest assumption?"
+      ]
+    },
+    {
+      "dayNumber": 322,
+      "dayType": "project",
+      "topic": "Building Core Feature Three",
+      "subtopic": "Completing your must-build feature set",
+      "objectives": [
+        "Build your remaining must-build user stories",
+        "Keep consistent UI patterns across all features",
+        "Ensure the full feature set works together as one coherent product",
+        "Resist adding anything beyond your Day 310 must-build list"
+      ],
+      "concepts": [
+        "Consistency across features as a sign of a coherent product, not a pile of disconnected parts",
+        "'Done' means matching acceptance criteria, not matching your imagination of a perfect version"
+      ],
+      "tasks": [
+        "Build the UI and data connections for your remaining must-build user stories from Day 310",
+        "Reuse existing components and styling patterns for consistency",
+        "Walk through all features together as one user session and confirm they feel like one product",
+        "Check off every remaining Day 310 acceptance criterion explicitly",
+        "Commit and push, confirming your full must-build feature set is complete"
+      ],
+      "exercises": [
+        "Make a short list of anything you were tempted to add that isn't in your must-build list, and consciously leave it for after launch"
+      ],
+      "assignmentTitle": "Completing the Must-Build Feature Set",
+      "assignmentDescription": "Finish building every remaining must-build user story, confirm all acceptance criteria are met, and verify the product feels coherent end to end.",
+      "deliverable": "A complete must-build feature set, pushed to GitHub, with every Day 310 acceptance criterion checked off.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 321: Week 3 Build Review"],
+      "resources": [],
+      "completionCriteria": [
+        "Every must-build user story from Day 310 is complete and working",
+        "All acceptance criteria are explicitly verified, not assumed",
+        "The full feature set feels like one coherent product when used together"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my MVP actually do everything I promised in my PRD?",
+        "Did I successfully avoid scope creep this close to the finish line?",
+        "Am I proud of this feature set, even though it's intentionally minimal?"
+      ]
+    },
+    {
+      "dayNumber": 323,
+      "dayType": "project",
+      "topic": "Connecting Frontend to Backend End-to-End",
+      "subtopic": "Making sure the whole system works together under realistic conditions",
+      "objectives": [
+        "Verify every frontend action correctly reaches and updates the backend/database",
+        "Add proper loading and error states throughout the app",
+        "Handle slow network and failure cases gracefully",
+        "Remove any remaining placeholder or mock data"
+      ],
+      "concepts": [
+        "Loading states as a first-class part of the user experience, not an afterthought",
+        "Graceful failure: telling the user what happened instead of a blank screen or crash"
+      ],
+      "tasks": [
+        "Go through every page and confirm no placeholder or mock data remains anywhere",
+        "Add loading indicators for any action that fetches or saves data",
+        "Add clear error messages for failed actions (e.g. network error, validation error)",
+        "Simulate a slow connection (browser devtools network throttling) and confirm the app still feels usable",
+        "Fix any spot where a failure would silently do nothing or crash the page"
+      ],
+      "exercises": [
+        "Deliberately disconnect your internet briefly while using the app and observe what the user sees — then improve it if it's confusing"
+      ],
+      "assignmentTitle": "End-to-End Reliability Pass",
+      "assignmentDescription": "Audit your entire MVP for loading states, error handling, and leftover placeholder data, fixing every gap you find.",
+      "deliverable": "An MVP with no remaining placeholder data and consistent loading/error handling throughout.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 322: Completing the Must-Build Feature Set"],
+      "resources": [],
+      "completionCriteria": [
+        "No placeholder or mock data remains anywhere in the app",
+        "Every data-fetching or data-saving action has a visible loading state",
+        "Failures show a clear message instead of crashing or doing nothing"
+      ],
+      "selfAssessmentQuestions": [
+        "Did throttling my network reveal a bad experience I hadn't noticed before?",
+        "Would a real user understand what went wrong if something failed?",
+        "Does the app feel trustworthy now, not just functional?"
+      ]
+    },
+    {
+      "dayNumber": 324,
+      "dayType": "learning",
+      "topic": "Billing Concepts and Pricing Page",
+      "subtopic": "Thinking about monetization without necessarily building real payments",
+      "objectives": [
+        "Understand common SaaS pricing models at a conceptual level",
+        "Decide on a plausible pricing model for your product",
+        "Build a pricing page communicating that model clearly",
+        "Understand what a real payment integration (e.g. Stripe-style) would involve, without necessarily building it"
+      ],
+      "concepts": [
+        "Common pricing models: free tier, flat subscription, usage-based, one-time purchase",
+        "Why pricing itself is a form of positioning (who you're for and what you're worth)",
+        "The general shape of a payment integration: checkout, webhook confirmation, subscription status — conceptual only for this MVP"
+      ],
+      "tasks": [
+        "Research how 2-3 competitors price their product and note the model each uses",
+        "Decide on a plausible pricing model for your MVP, even if you won't process real payments yet",
+        "Build a simple pricing page communicating your plan(s) clearly",
+        "Write a short explanation of how you WOULD implement real billing later (what a checkout flow and webhook would need to do)",
+        "If you want an extra challenge, add a 'coming soon' or waitlist-style button instead of a fake working payment button"
+      ],
+      "exercises": [
+        "Write one sentence explaining why your pricing model fits your target user, referencing your Day 304 interviews"
+      ],
+      "assignmentTitle": "Pricing Page and Billing Plan",
+      "assignmentDescription": "Research competitor pricing, decide on your own model, build a pricing page, and document how real billing would be implemented later.",
+      "deliverable": "A pricing page plus a short billing-plan.md describing a future real payment integration.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 323: End-to-End Reliability Pass"],
+      "resources": [],
+      "completionCriteria": [
+        "A pricing model is chosen and justified based on real competitor research and user understanding",
+        "A pricing page clearly communicates the plan(s)",
+        "No fake 'working' payment button exists — any payment call to action is honest about its current state"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my pricing model match what my target user actually described wanting?",
+        "Am I being honest on this page about what's actually available today?",
+        "Do I understand, even conceptually, what a real billing integration involves?"
+      ]
+    },
+    {
+      "dayNumber": 325,
+      "dayType": "project",
+      "topic": "Product Analytics Setup",
+      "subtopic": "Measuring what actually happens, not guessing",
+      "objectives": [
+        "Decide which events matter most to track for your success metrics",
+        "Implement basic event tracking in your app using your own database",
+        "Build a simple internal view of your key metrics",
+        "Avoid tracking everything indiscriminately"
+      ],
+      "concepts": [
+        "Event tracking: recording specific meaningful actions (signup, core action completed) rather than everything",
+        "Vanity metrics vs actionable metrics",
+        "You already have a database — a simple events table is often enough for an early MVP, no separate analytics service required"
+      ],
+      "tasks": [
+        "Revisit your Day 311 success metrics and decide exactly which user actions correspond to each one",
+        "Create a simple events table in Supabase (e.g. user_id, event_name, created_at, metadata)",
+        "Add tracking calls at the key moments in your app (signup completed, core feature used, etc.)",
+        "Build a simple internal admin or stats view showing counts for your key events",
+        "Test that events are actually being recorded correctly as you use the app"
+      ],
+      "exercises": [
+        "Use your own MVP for a few real actions, then check your events table to confirm it captured exactly what you expected"
+      ],
+      "assignmentTitle": "MVP Analytics Setup",
+      "assignmentDescription": "Implement event tracking for your key success metrics using your own database, plus a simple internal view of the results.",
+      "deliverable": "A working events table with real tracked events and a simple stats view.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 324: Pricing Page and Billing Plan"],
+      "resources": [],
+      "completionCriteria": [
+        "Events are tracked for every Day 311 success metric",
+        "A simple stats view shows real counts from real usage",
+        "No excessive, meaningless tracking was added just because it was easy"
+      ],
+      "selfAssessmentQuestions": [
+        "Will these specific events actually tell me if my riskiest assumption was right?",
+        "Did I track the right moments, or just the easiest ones to track?",
+        "Do I feel ready to make decisions based on this data after launch?"
+      ]
+    },
+    {
+      "dayNumber": 326,
+      "dayType": "project",
+      "topic": "Feedback Collection Mechanism",
+      "subtopic": "Making it easy for real users to tell you what's wrong",
+      "objectives": [
+        "Build a simple in-app way for users to leave feedback",
+        "Store feedback in your own database for easy review",
+        "Decide how you'll personally follow up with early users",
+        "Lower the barrier to giving feedback as much as possible"
+      ],
+      "concepts": [
+        "Feedback friction: the easier it is to give feedback, the more you'll get",
+        "Closing the loop: following up with users who gave feedback builds trust and better data"
+      ],
+      "tasks": [
+        "Build a simple feedback form or widget inside your app (a single text box is often enough for an MVP)",
+        "Store submitted feedback in a Supabase table linked to the user who sent it",
+        "Build a simple internal view where you can read all feedback in one place",
+        "Write a short plan for how you'll personally follow up with the first few people who give feedback",
+        "Test the feedback flow yourself end to end"
+      ],
+      "exercises": [
+        "Send your MVP to at least one real person (ideally a Day 304 interviewee) and explicitly ask them to try the feedback form"
+      ],
+      "assignmentTitle": "Feedback Collection System",
+      "assignmentDescription": "Build a simple, low-friction feedback mechanism stored in your own database, with a plan for following up with real users.",
+      "deliverable": "A working feedback form, a stored feedback table, and a written follow-up plan.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 325: MVP Analytics Setup"],
+      "resources": [],
+      "completionCriteria": [
+        "A feedback mechanism exists inside the app and is easy to find and use",
+        "Submitted feedback is reliably stored and reviewable",
+        "A real follow-up plan exists for early feedback-givers"
+      ],
+      "selfAssessmentQuestions": [
+        "Is giving feedback genuinely easy, or does it feel like a chore?",
+        "Do I have a real plan to act on feedback, or will it just sit in a table?",
+        "Am I emotionally ready to receive critical feedback on something I built?"
+      ]
+    },
+    {
+      "dayNumber": 327,
+      "dayType": "project",
+      "topic": "Deploying Your MVP",
+      "subtopic": "Taking your product live, applying your Phase 7 deployment skills",
+      "objectives": [
+        "Deploy your MVP to a real hosting platform",
+        "Configure production environment variables and database connections correctly",
+        "Verify the live deployed version works exactly like your local version",
+        "Set up a custom or clean URL for sharing"
+      ],
+      "concepts": [
+        "Reusing your Phase 7 deployment knowledge on a brand-new real project",
+        "Production environment variables as a common source of 'works on my machine' bugs",
+        "Smoke testing a live deployment before sharing it with anyone"
+      ],
+      "tasks": [
+        "Deploy your MVP to a hosting platform (reusing your Phase 7 deployment approach)",
+        "Set all required environment variables correctly for production (Supabase URL/keys, etc.)",
+        "Smoke test the live deployment: sign up, use both core features, submit feedback, all on the live URL",
+        "Fix any production-only issue you find (these are common and normal)",
+        "Note your live URL somewhere clear for easy sharing"
+      ],
+      "exercises": [
+        "Open your live MVP on your phone and confirm it works correctly on mobile, not just desktop"
+      ],
+      "assignmentTitle": "MVP Production Deployment",
+      "assignmentDescription": "Deploy your MVP to a real hosting platform, fix any production-only issues, and confirm it works correctly end to end on the live URL.",
+      "deliverable": "A live, working MVP at a real public URL.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 326: Feedback Collection System"],
+      "resources": [],
+      "completionCriteria": [
+        "The MVP is live at a real, publicly accessible URL",
+        "Sign-up, core features, and feedback submission all work correctly in production",
+        "The app works correctly on both desktop and mobile"
+      ],
+      "selfAssessmentQuestions": [
+        "Did deployment surface any issue that only showed up in production?",
+        "Would I feel comfortable sending this live URL to a stranger right now?",
+        "How did it feel seeing my own product live on the internet for the first time?"
+      ]
+    },
+    {
+      "dayNumber": 328,
+      "dayType": "review",
+      "topic": "Week 4 Build Review: Pre-Launch Checklist",
+      "subtopic": "Making sure you're truly ready before telling anyone about this",
+      "objectives": [
+        "Run a full pre-launch checklist against your live MVP",
+        "Fix any remaining critical issue before real users see it",
+        "Prepare your launch message for the people you'll tell first",
+        "Confirm your analytics and feedback systems are working on the live site"
+      ],
+      "concepts": [
+        "A pre-launch checklist as a simple, repeatable safety net",
+        "Launching small and quiet first (friends, interviewees) before launching wide"
+      ],
+      "tasks": [
+        "Write and run through a pre-launch checklist: signup works, core features work, feedback works, analytics events fire, mobile works, no obvious broken links",
+        "Fix any critical issue found during the checklist",
+        "Draft a short, honest message you'll send to your Day 304 interviewees and a few other people inviting them to try your live MVP",
+        "Confirm your analytics events and feedback table are receiving real data on the LIVE deployment, not just locally",
+        "Decide on your actual launch day/time for Day 329-330"
+      ],
+      "exercises": [
+        "Have one more person who hasn't seen the product at all try the live URL with zero guidance, and watch quietly"
+      ],
+      "assignmentTitle": "Pre-Launch Checklist and Launch Message",
+      "assignmentDescription": "Complete a full pre-launch checklist on your live MVP, fix any critical issues, and draft your first real launch message to real people.",
+      "deliverable": "A completed pre-launch checklist and a drafted launch message ready to send.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 327: MVP Production Deployment"],
+      "resources": [],
+      "completionCriteria": [
+        "A full pre-launch checklist was completed against the live deployment",
+        "Any critical issue found was fixed before moving on",
+        "A genuine launch message is drafted and ready to send to real people"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I actually ready to tell real people about this, or looking for reasons to delay?",
+        "Did watching one more new user reveal anything important?",
+        "What's the worst realistic thing that happens if I launch this now?"
+      ]
+    },
+    {
+      "dayNumber": 329,
+      "dayType": "project",
+      "topic": "Documentation: README and User Guide",
+      "subtopic": "Making your project understandable to others, including future you",
+      "objectives": [
+        "Write a complete technical README for your MVP repository",
+        "Write a short user-facing guide explaining how to use the product",
+        "Document your architecture decisions for future reference",
+        "Make the project presentable to a technical reviewer or future employer"
+      ],
+      "concepts": [
+        "A README as the front door to your codebase for any new reader",
+        "Writing for 'future you', who will not remember today's context in six months"
+      ],
+      "tasks": [
+        "Write a technical README.md: what the project is, tech stack, how to run it locally, how it's deployed",
+        "Write a short user guide (can live in-app or as a simple page): how to sign up and use the core features",
+        "Document your key architecture decisions and why you made them (e.g. why Supabase, why this schema shape)",
+        "Review your repository as if you were a stranger (or a future employer) seeing it for the first time",
+        "Push all documentation to GitHub"
+      ],
+      "exercises": [
+        "Ask someone technical (or your own future self in six months) what questions they'd still have after reading your README, and fill any obvious gap"
+      ],
+      "assignmentTitle": "MVP Documentation",
+      "assignmentDescription": "Write a complete technical README, a short user guide, and architecture decision notes for your MVP, all pushed to GitHub.",
+      "deliverable": "A fully documented MVP repository with README, user guide, and architecture notes.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 328: Pre-Launch Checklist and Launch Message"],
+      "resources": [],
+      "completionCriteria": [
+        "The README explains what the project is and how to run it locally and in production",
+        "A user guide exists explaining how to use the core features",
+        "Key architecture decisions are documented with reasoning"
+      ],
+      "selfAssessmentQuestions": [
+        "Would a stranger understand my project well from this documentation alone?",
+        "Did writing the architecture notes reveal a decision I should reconsider?",
+        "Am I proud enough of this repository to link it from my resume or LinkedIn?"
+      ]
+    },
+    {
+      "dayNumber": 330,
+      "dayType": "assessment",
+      "topic": "Phase 11 Final Assessment and Reflection: MVP Launch Day",
+      "subtopic": "Sending your MVP to real people and reflecting honestly on the month",
+      "objectives": [
+        "Send your launch message to real people and actually launch",
+        "Monitor your analytics and feedback as real responses come in",
+        "Reflect honestly on the entire discovery-to-launch process",
+        "Prepare your Phase 11 update for LinkedIn Studio"
+      ],
+      "concepts": [
+        "Launch as a milestone in an ongoing process, not an ending",
+        "Reflection as the step that turns a month of work into lasting learning"
+      ],
+      "tasks": [
+        "Send your Day 328 launch message to the real people you identified",
+        "Check your analytics and feedback tables throughout the day for real responses",
+        "Respond personally to at least the first few people who sign up or give feedback",
+        "Write a full Phase 11 reflection: what you learned about discovery, what surprised you during the build, what you'd do differently, and what's next for this product (or this program)",
+        "Draft your Phase 11 LinkedIn post based only on what you actually shipped and learned this month"
+      ],
+      "exercises": [
+        "Write down the single biggest lesson from this phase that has nothing to do with code"
+      ],
+      "assignmentTitle": "Phase 11 Final Assessment and Launch Reflection",
+      "assignmentDescription": "Launch your MVP to real people, monitor and respond to real activity, and write a complete Phase 11 reflection covering discovery, building, and launching.",
+      "deliverable": "Evidence of a real launch (sent messages, real signups or feedback) plus a written Phase 11 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 329: MVP Documentation"],
+      "resources": [],
+      "completionCriteria": [
+        "The launch message was actually sent to real people",
+        "At least some real activity (signups, feedback, or usage) was observed and responded to",
+        "A complete, honest Phase 11 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "How did it feel to put something real in front of real people?",
+        "What part of this month — discovery or building — taught me more?",
+        "Am I excited to keep iterating on this, or ready to apply these lessons to a different idea in Phase 12?"
+      ]
+    }
+  ]
+}

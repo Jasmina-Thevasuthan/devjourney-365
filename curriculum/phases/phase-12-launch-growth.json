@@ -1,0 +1,1432 @@
+{
+  "phaseNumber": 12,
+  "title": "Launch & Growth",
+  "focus": "Launching, iterating, and building a portfolio",
+  "startDay": 331,
+  "endDay": 365,
+  "days": [
+    {
+      "dayNumber": 331,
+      "dayType": "project",
+      "topic": "Beta Launch Plan",
+      "subtopic": "Planning a real, small, honest launch",
+      "objectives": [
+        "Plan a realistic beta launch for your MVP to a small group of real users",
+        "Set clear goals for what you want to learn from the beta",
+        "Avoid an overambitious launch plan that distracts from learning"
+      ],
+      "concepts": [
+        "A beta launch at this stage means a small, real group of users (5-20 people), not a public product-hunt-style launch — the goal is learning, not scale",
+        "Clear beta goals ('will people come back a second time?') keep you focused on what matters instead of vanity signups"
+      ],
+      "tasks": [
+        "Decide your beta launch target: who specifically will you invite (ideally including some Day 304-305 interview participants)",
+        "Write 2-3 clear goals for what you want to learn from this beta (not just 'get users')",
+        "Write your invitation message, warm and honest about this being an early beta",
+        "Plan your own availability to respond to questions/bugs during the beta window",
+        "Set a beta window length (e.g. 1-2 weeks) and what happens at the end of it"
+      ],
+      "exercises": [
+        "List the 3 things most likely to go wrong during the beta, and a quick plan for each"
+      ],
+      "assignmentTitle": "Beta Launch Plan",
+      "assignmentDescription": "Write a complete beta launch plan: target users, clear learning goals, invitation message, and a response/support plan for the beta window.",
+      "deliverable": "A written beta launch plan ready to execute tomorrow.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 330: Phase 11 reflection"],
+      "resources": [],
+      "completionCriteria": [
+        "A specific, realistic beta target audience is identified",
+        "Clear, learning-focused goals are set for the beta",
+        "An honest invitation message and support plan exist"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I genuinely ready for real strangers (or acquaintances) to use this?",
+        "Do my beta goals focus on learning, or just on vanity numbers?",
+        "What's making me most nervous about actually launching?"
+      ]
+    },
+    {
+      "dayNumber": 332,
+      "dayType": "project",
+      "topic": "Recruit Beta Testers and Launch",
+      "subtopic": "Actually sending the invitations and going live",
+      "objectives": [
+        "Send real beta invitations to real people",
+        "Monitor the first real usage of your MVP by people outside yourself"
+      ],
+      "concepts": [
+        "The moment of actually launching is often more emotionally difficult than any technical step in this program — that's normal and worth naming"
+      ],
+      "tasks": [
+        "Send your Day 331 invitation to your target beta list",
+        "Watch your Day 324 analytics dashboard/query as real users (hopefully) start signing up",
+        "Respond promptly to any questions or issues that come in today",
+        "Log any bug or confusion reported, even small, in a simple tracking list",
+        "Write a short same-day note on how it felt to actually launch"
+      ],
+      "exercises": [
+        "If nobody has signed up by the end of the day, write an honest hypothesis for why, and one thing you could try tomorrow"
+      ],
+      "assignmentTitle": "Beta Launch Day",
+      "assignmentDescription": "Send real beta invitations, monitor and respond to first real usage, and log any reported issues, with a same-day reflection on launching.",
+      "deliverable": "Sent invitations, a running issue log, and a same-day reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 331: Beta launch plan"],
+      "resources": [],
+      "completionCriteria": [
+        "Real invitations were sent to real people",
+        "Any reported issues are logged",
+        "A genuine same-day reflection is written"
+      ],
+      "selfAssessmentQuestions": [
+        "How did it actually feel to launch, versus how I expected it to feel?",
+        "Did real usage match what I expected from my wireframes and plans?",
+        "What's the first thing I need to respond to tomorrow morning?"
+      ]
+    },
+    {
+      "dayNumber": 333,
+      "dayType": "learning",
+      "topic": "Collecting and Triaging User Feedback",
+      "subtopic": "Turning early beta signal into a real action list",
+      "objectives": [
+        "Collect feedback and bug reports from the first days of beta",
+        "Triage them clearly: critical bug, minor bug, feature request, confusion/UX issue",
+        "Decide what to act on first"
+      ],
+      "concepts": [
+        "Triage separates 'broken and blocking' from 'annoying but survivable' from 'nice idea for later' — treating everything as equally urgent burns you out and fixes the wrong things first"
+      ],
+      "tasks": [
+        "Gather all feedback and issues reported so far (Day 332 log, feedback mechanism, direct messages)",
+        "Triage each item: critical bug, minor bug, feature request, or confusion/UX issue",
+        "Rank critical bugs by how many users they affect and how severe the impact is",
+        "Write today's fix priority order based on the triage",
+        "Reply to at least 2-3 beta users personally, thanking them and letting them know you're on it"
+      ],
+      "exercises": [
+        "Identify one piece of feedback that surprised you, and consider whether it reveals something about a wrong assumption from Phase 11"
+      ],
+      "assignmentTitle": "Feedback Triage",
+      "assignmentDescription": "Collect and triage all beta feedback and bugs into clear categories, rank critical issues by impact, and personally respond to at least 2-3 beta users.",
+      "deliverable": "A triaged, prioritized feedback/bug list and evidence of personal responses to users.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 332: Beta launch day"],
+      "resources": [],
+      "completionCriteria": [
+        "All feedback/bugs are triaged into clear categories",
+        "Critical bugs are ranked by real impact",
+        "At least 2-3 personal responses were sent to beta users"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I triaging objectively, or fixing what's easiest instead of what matters most?",
+        "Did any feedback challenge an assumption from my Phase 11 research?",
+        "Do my beta users feel heard based on how I've responded so far?"
+      ]
+    },
+    {
+      "dayNumber": 334,
+      "dayType": "project",
+      "topic": "Bug Fixing Sprint (Part 1)",
+      "subtopic": "Fixing what matters most, based on real usage",
+      "objectives": [
+        "Fix the highest-priority critical bugs from Day 333's triage",
+        "Re-test each fix against real usage, not just your own quick check"
+      ],
+      "concepts": [
+        "A bug found by real users deserves a real regression check — confirm the fix works the way the reporting user actually used the product, not just your first guess at reproducing it"
+      ],
+      "tasks": [
+        "Fix the top 2-4 critical bugs from your Day 333 priority list",
+        "For each fix, confirm it resolves the issue the way the reporting user actually experienced it, if possible",
+        "Deploy fixes promptly rather than batching everything for later",
+        "Update your issue log to mark fixed items and notify affected users where appropriate",
+        "Note any bug that turned out to reveal a deeper architectural issue, for later consideration"
+      ],
+      "exercises": [
+        "Write a short note on any bug that took much longer to fix than expected, and what that teaches you about this part of the codebase"
+      ],
+      "assignmentTitle": "Bug Fixing Sprint (Part 1)",
+      "assignmentDescription": "Fix and deploy the top critical bugs from your triage, confirm each fix against real reported usage, and update your issue log.",
+      "deliverable": "Deployed fixes for the top critical bugs, with an updated issue log.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 333: Feedback triage"],
+      "resources": [],
+      "completionCriteria": [
+        "The top critical bugs are fixed and deployed",
+        "Fixes are confirmed against real reported usage where possible",
+        "The issue log is updated and affected users are notified where appropriate"
+      ],
+      "selfAssessmentQuestions": [
+        "Did fixing these bugs reveal anything about my original architecture decisions?",
+        "Am I deploying fixes promptly, or letting them pile up?",
+        "What's left on the priority list for tomorrow?"
+      ]
+    },
+    {
+      "dayNumber": 335,
+      "dayType": "project",
+      "topic": "Bug Fixing Sprint (Part 2)",
+      "subtopic": "Clearing the remaining priority issues",
+      "objectives": [
+        "Fix the remaining important bugs and the most valuable minor issues",
+        "Reach a stable state before moving to performance and security review"
+      ],
+      "concepts": [
+        "'Stable' doesn't mean bug-free — it means the known critical issues are resolved and the product is safe to keep iterating on"
+      ],
+      "tasks": [
+        "Fix remaining important bugs and any minor bugs worth quick wins",
+        "Re-run your core user journey end to end to confirm overall stability",
+        "Update beta users on what's been fixed since launch, briefly and honestly",
+        "Review your analytics from Day 324 for the beta period so far — any early signal on your key metrics?",
+        "Write a short note on the current stability of the product"
+      ],
+      "exercises": [
+        "Pick the single most common piece of beta feedback and write down specifically how you'll address it, even if not today"
+      ],
+      "assignmentTitle": "Bug Fixing Sprint (Part 2)",
+      "assignmentDescription": "Fix remaining priority bugs, confirm end-to-end stability, review early beta metrics, and send a brief update to beta users.",
+      "deliverable": "A stabilized product, an early metrics review, and a user update sent.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 334: Bug fixing sprint (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "Remaining priority bugs are fixed",
+        "The core user journey is confirmed stable end to end",
+        "Beta users received a brief, honest update"
+      ],
+      "selfAssessmentQuestions": [
+        "Does the product feel meaningfully more stable than at launch?",
+        "What does my early metrics data suggest, even if it's too soon to be sure?",
+        "Am I communicating with beta users often enough?"
+      ]
+    },
+    {
+      "dayNumber": 336,
+      "dayType": "learning",
+      "topic": "Performance Review and Optimization",
+      "subtopic": "Making sure the product feels fast under real use",
+      "objectives": [
+        "Measure real performance under actual beta usage, not just local development",
+        "Identify and fix the most impactful performance issue",
+        "Avoid premature optimization of things that don't actually matter yet"
+      ],
+      "concepts": [
+        "Performance work should be driven by real measurement (what's actually slow for real users) rather than guessing — profile before optimizing",
+        "At this user scale, one or two meaningful fixes usually matter far more than broad premature optimization"
+      ],
+      "tasks": [
+        "Measure real page load and interaction performance (browser devtools, or simple timing logs) under actual beta conditions",
+        "Identify the single slowest or most noticeable performance issue",
+        "Fix that one issue (e.g. an unnecessary re-fetch, a missing database index, an oversized asset)",
+        "Re-measure to confirm the fix actually improved things",
+        "Write a short note on what you decided NOT to optimize yet, and why"
+      ],
+      "exercises": [
+        "Test your MVP's performance on a slower network connection (throttled in devtools) and note what it reveals"
+      ],
+      "assignmentTitle": "Performance Review",
+      "assignmentDescription": "Measure real performance under beta usage, identify and fix the single most impactful issue, and confirm the improvement with re-measurement.",
+      "deliverable": "A measured performance fix with before/after evidence.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 335: Bug fixing sprint (Part 2)"],
+      "resources": [],
+      "completionCriteria": [
+        "Real performance is measured under actual usage, not assumed",
+        "The most impactful issue is identified and fixed",
+        "The fix is confirmed with a before/after measurement"
+      ],
+      "selfAssessmentQuestions": [
+        "Did I fix what was actually slow, or what I assumed was slow?",
+        "Is there a performance issue I'm deliberately deferring, and is that the right call?",
+        "How does the product feel now compared to launch day?"
+      ]
+    },
+    {
+      "dayNumber": 337,
+      "dayType": "review",
+      "topic": "Week 1 Review",
+      "subtopic": "Reflecting on the first week of real users",
+      "objectives": [
+        "Review the first week of beta honestly: bugs, feedback, metrics, and your own experience",
+        "Plan the hardening work for Week 2"
+      ],
+      "concepts": [
+        "The first week of real usage teaches more than any amount of planning — this review turns that experience into a clear plan"
+      ],
+      "tasks": [
+        "Review all bugs fixed, feedback received, and metrics so far this week",
+        "Write an honest summary of what's working and what isn't",
+        "Plan your Week 2 focus: security review, further iteration, and UX improvements",
+        "Push all fixes and updates to GitHub with a clear commit history",
+        "Write a Week 1-of-launch reflection covering what surprised you most about real usage"
+      ],
+      "exercises": [
+        "Re-read your Day 301 personal success goal for this phase — how does reality compare so far?"
+      ],
+      "assignmentTitle": "Week 1 Launch Review",
+      "assignmentDescription": "Write an honest summary of the first beta week (bugs, feedback, metrics), plan Week 2's focus, and write a reflection on real usage so far.",
+      "deliverable": "A written Week 1 launch review and Week 2 plan.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 336: Performance review"],
+      "resources": [],
+      "completionCriteria": [
+        "An honest summary covers bugs, feedback, and metrics from the week",
+        "A clear Week 2 plan is set",
+        "A genuine reflection is written"
+      ],
+      "selfAssessmentQuestions": [
+        "Is real usage confirming or challenging my Phase 11 assumptions?",
+        "What's the biggest surprise from this first week?",
+        "Am I still energized, or starting to feel launch fatigue — and what do I need to sustain this?"
+      ]
+    },
+    {
+      "dayNumber": 338,
+      "dayType": "learning",
+      "topic": "Security Review Fundamentals",
+      "subtopic": "Checking your live product for real security gaps",
+      "objectives": [
+        "Review your MVP for common, practical security issues appropriate to a small live product",
+        "Understand what level of security rigor is appropriate right now versus over-engineering"
+      ],
+      "concepts": [
+        "Practical security basics for a small live product: RLS actually enforced, secrets never exposed client-side, input validated server-side, auth correctly protecting data — the fundamentals, not an enterprise audit",
+        "Security review is proportional: a learning-project MVP doesn't need a penetration test, but it does need the basics genuinely verified, not assumed"
+      ],
+      "tasks": [
+        "Re-verify your Row Level Security policies actually prevent one user from accessing another's data (test with two real test accounts)",
+        "Check that no secrets or API keys are exposed in client-side code or committed to the repository",
+        "Review server-side input validation on every endpoint that accepts user input",
+        "Check your authentication flow for obvious gaps (e.g. an unprotected route that should require login)",
+        "Write a short security review checklist and your findings for each item"
+      ],
+      "exercises": [
+        "Try to access another test user's data directly via the API or URL manipulation, and confirm it's correctly blocked"
+      ],
+      "assignmentTitle": "Security Review",
+      "assignmentDescription": "Run a practical security review covering RLS, secret exposure, input validation, and auth gaps, with a documented checklist and findings, verified by attempting to access another user's data directly.",
+      "deliverable": "A documented security review with verified findings and any fixes applied.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 170: Row Level Security (Phase 6)", "Day 337: Week 1 review"],
+      "resources": [],
+      "completionCriteria": [
+        "RLS is verified to actually block cross-user access with a real test",
+        "No secrets are exposed client-side or in the repository",
+        "Input validation and auth gaps are reviewed and documented"
+      ],
+      "selfAssessmentQuestions": [
+        "Did this review find anything genuinely concerning, or mostly confirm things were fine?",
+        "Am I confident real user data is actually protected, not just assumed to be?",
+        "What's the most important security habit I'm taking forward from this exercise?"
+      ]
+    },
+    {
+      "dayNumber": 339,
+      "dayType": "project",
+      "topic": "Apply Security Fixes",
+      "subtopic": "Fixing what Day 338 found",
+      "objectives": [
+        "Fix every real issue found in the Day 338 security review",
+        "Re-verify each fix"
+      ],
+      "concepts": [
+        "A security finding isn't resolved until it's re-tested, not just 'fixed and assumed working'"
+      ],
+      "tasks": [
+        "Fix every real finding from your Day 338 security review",
+        "Re-run the same tests that found each issue to confirm it's genuinely resolved",
+        "Deploy the fixes promptly",
+        "Update your security checklist to reflect the current state",
+        "Write a short note on the single most important security lesson from this exercise"
+      ],
+      "exercises": [
+        "Re-run your cross-user data access test from Day 338 one more time after deploying fixes, to be certain"
+      ],
+      "assignmentTitle": "Security Fixes Applied",
+      "assignmentDescription": "Fix and re-verify every finding from your Day 338 security review, deploy the fixes, and update your security checklist.",
+      "deliverable": "All security findings fixed, re-verified, and deployed.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 338: Security review fundamentals"],
+      "resources": [],
+      "completionCriteria": [
+        "Every real finding from Day 338 is fixed",
+        "Each fix is re-verified with the original test that found it",
+        "Fixes are deployed and the checklist is updated"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I genuinely trust that these issues are resolved, having re-tested them?",
+        "What security habit from this week will I carry into future projects?",
+        "Does the product feel more trustworthy to me now?"
+      ]
+    },
+    {
+      "dayNumber": 340,
+      "dayType": "learning",
+      "topic": "Product Iteration",
+      "subtopic": "Deciding what to change based on real evidence",
+      "objectives": [
+        "Review all evidence so far (feedback, metrics, support interactions) to decide on one real product iteration",
+        "Distinguish a genuine, evidence-backed iteration from a reactive change based on one loud opinion"
+      ],
+      "concepts": [
+        "Good iteration is driven by patterns across multiple signals (several users said X, metrics show Y), not by the single loudest piece of feedback",
+        "Iteration doesn't always mean adding — sometimes the right iteration is removing or simplifying something that's confusing or unused"
+      ],
+      "tasks": [
+        "Review all feedback, metrics, and support interactions from the beta so far together",
+        "Identify patterns: what comes up more than once, what the metrics actually show",
+        "Decide on one real, evidence-backed iteration to make (add, change, or remove something)",
+        "Write a short justification citing your actual evidence, not just a hunch",
+        "Plan how you'll implement and measure the impact of this iteration"
+      ],
+      "exercises": [
+        "Write the counter-argument against your chosen iteration, and make sure you still believe in it after considering it"
+      ],
+      "assignmentTitle": "Iteration Decision",
+      "assignmentDescription": "Review all beta evidence, identify real patterns, and decide on one evidence-backed product iteration with a written justification and measurement plan.",
+      "deliverable": "A written, evidence-backed iteration decision with a measurement plan.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 339: Security fixes applied"],
+      "resources": [],
+      "completionCriteria": [
+        "The iteration decision is backed by patterns across multiple signals, not one opinion",
+        "A clear written justification cites real evidence",
+        "A measurement plan exists to evaluate the iteration's impact"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I iterating based on real patterns, or reacting to the loudest voice?",
+        "Would this iteration have been obvious from Day 301, or did I need real usage to find it?",
+        "How will I know if this iteration actually helped?"
+      ]
+    },
+    {
+      "dayNumber": 341,
+      "dayType": "project",
+      "topic": "Ship One Real Iteration",
+      "subtopic": "Implementing and measuring your Day 340 decision",
+      "objectives": [
+        "Implement the iteration decided on Day 340",
+        "Measure its real impact against your plan"
+      ],
+      "concepts": [
+        "Shipping an iteration isn't the end of the loop — measuring whether it actually helped closes the build-measure-learn cycle"
+      ],
+      "tasks": [
+        "Implement the iteration from Day 340",
+        "Deploy it and announce the change to beta users if relevant",
+        "Monitor your metrics for early signal on its impact",
+        "Collect any immediate feedback specifically about this change",
+        "Write a short note on early results, with the honest caveat that it's still early"
+      ],
+      "exercises": [
+        "Write what you'll check again in a week to get a more confident read on this iteration's impact"
+      ],
+      "assignmentTitle": "Iteration Shipped",
+      "assignmentDescription": "Implement, deploy, and announce your Day 340 iteration, then monitor and document early metrics and feedback on its impact.",
+      "deliverable": "A deployed iteration with documented early impact.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 340: Iteration decision"],
+      "resources": [],
+      "completionCriteria": [
+        "The planned iteration is implemented and deployed",
+        "Users are informed of the change where relevant",
+        "Early metrics and feedback are documented honestly, including uncertainty"
+      ],
+      "selfAssessmentQuestions": [
+        "Does the early signal support my hypothesis, or is it too soon to tell?",
+        "Did shipping this iteration teach me something about my own product I didn't expect?",
+        "What's the next iteration I'm already curious about?"
+      ]
+    },
+    {
+      "dayNumber": 342,
+      "dayType": "learning",
+      "topic": "UX Improvements That Matter Most",
+      "subtopic": "Prioritizing polish by real impact, not personal taste",
+      "objectives": [
+        "Identify the UX issues that genuinely confuse or frustrate real users, from actual evidence",
+        "Prioritize UX fixes by impact rather than by personal aesthetic preference"
+      ],
+      "concepts": [
+        "UX debt (confusing flows, unclear labels, awkward states) accumulates during fast MVP building — this is the planned moment to address the highest-impact items",
+        "Not all UX polish matters equally — a confusing core flow matters far more than a slightly-off button color"
+      ],
+      "tasks": [
+        "Review feedback and your own usage notes for genuine points of user confusion or frustration",
+        "List and rank them by how many users they likely affect and how central they are to the core flow",
+        "Pick the top 2-3 to address this block",
+        "Sketch the specific fix for each (not a full redesign — targeted improvements)",
+        "Plan tomorrow's implementation of these fixes"
+      ],
+      "exercises": [
+        "Re-watch (mentally or by re-doing it yourself) your own core user flow as if seeing it for the first time, and note anything that still feels clunky"
+      ],
+      "assignmentTitle": "UX Priority List",
+      "assignmentDescription": "Identify and rank genuine UX pain points from real evidence, and plan targeted fixes for the top 2-3 highest-impact issues.",
+      "deliverable": "A ranked UX issue list with planned fixes for the top items.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 341: Iteration shipped"],
+      "resources": [],
+      "completionCriteria": [
+        "UX issues are identified from real evidence, not just personal opinion",
+        "They're ranked by real impact on the core flow",
+        "Specific, targeted fixes (not full redesigns) are planned for the top items"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I prioritizing by real impact, or by what bugs me personally?",
+        "Which UX issue, if unfixed, would most hurt a new user's first experience?",
+        "Is my planned fix targeted enough to ship quickly?"
+      ]
+    },
+    {
+      "dayNumber": 343,
+      "dayType": "project",
+      "topic": "UX Polish Pass",
+      "subtopic": "Implementing your Day 342 priority fixes",
+      "objectives": [
+        "Implement the top UX fixes identified on Day 342",
+        "Verify each fix actually improves the experience, not just changes it"
+      ],
+      "concepts": [
+        "A UX fix should be verified against the original confusion it was meant to solve — a change isn't automatically an improvement"
+      ],
+      "tasks": [
+        "Implement the top 2-3 UX fixes from Day 342",
+        "Walk through the affected flows yourself as if a first-time user, confirming the confusion is actually resolved",
+        "Deploy the fixes",
+        "If possible, get one quick reaction from a real beta user on the changed flow",
+        "Update your UX issue list, marking these resolved and noting anything new observed"
+      ],
+      "exercises": [
+        "Compare screenshots or notes of the flow before and after your fixes, and write one sentence on the concrete improvement"
+      ],
+      "assignmentTitle": "UX Polish Implementation",
+      "assignmentDescription": "Implement and deploy your top UX fixes, verify each resolves the original confusion, and collect at least one real reaction if possible.",
+      "deliverable": "Deployed UX fixes with before/after verification.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 342: UX priority list"],
+      "resources": [],
+      "completionCriteria": [
+        "The top UX fixes are implemented and deployed",
+        "Each fix is verified to actually resolve the original confusion",
+        "The UX issue list is updated"
+      ],
+      "selfAssessmentQuestions": [
+        "Does the product feel meaningfully smoother now for a first-time user?",
+        "Did a real user's reaction confirm or complicate my assumption about the fix?",
+        "What UX issue remains that I'm deliberately deferring, and is that okay?"
+      ]
+    },
+    {
+      "dayNumber": 344,
+      "dayType": "assessment",
+      "topic": "Week 2 Assessment",
+      "subtopic": "Checking hardening progress before moving to growth work",
+      "objectives": [
+        "Assess the product's overall health after a week of security, iteration, and UX work",
+        "Confirm readiness to shift focus toward growth and portfolio work"
+      ],
+      "concepts": [
+        "A hardened, iterated product is a prerequisite for growth work — growth amplifies whatever state the product is actually in, good or bad"
+      ],
+      "tasks": [
+        "Review the full state of the product: security, the Day 341 iteration's results so far, and the Day 343 UX fixes",
+        "Re-run your full core user journey end to end one more time",
+        "Grade yourself honestly on overall product health against the grading bands",
+        "Push all progress to GitHub with a clear commit history",
+        "Write a short note on your readiness to shift focus toward growth topics next week"
+      ],
+      "exercises": [
+        "Re-read your Week 1 (Day 337) reflection and compare how much has genuinely improved since then"
+      ],
+      "assignmentTitle": "Week 2 Assessment: Hardened Product",
+      "assignmentDescription": "Review overall product health across security, iteration, and UX work, re-verify the core journey, self-grade honestly, and push progress.",
+      "deliverable": "A completed health review, a self-graded score, and pushed progress.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 343: UX polish implementation"],
+      "resources": [],
+      "completionCriteria": [
+        "The full core user journey is re-verified end to end",
+        "A genuine, justified self-graded health score is given",
+        "Progress is pushed with a clear commit history"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I confidently invite more users now than I would have on Day 331?",
+        "What's the single biggest remaining weakness in the product?",
+        "Am I ready to shift energy toward growth, pricing, and marketing?"
+      ]
+    },
+    {
+      "dayNumber": 345,
+      "dayType": "learning",
+      "topic": "Analytics for Growth",
+      "subtopic": "Going beyond basic usage metrics",
+      "objectives": [
+        "Add growth-relevant metrics beyond your Day 323 core product metrics",
+        "Understand retention and activation as growth concepts",
+        "Decide what growth signal actually matters for your specific product right now"
+      ],
+      "concepts": [
+        "Activation: did a new user reach the point where they experienced the core value, quickly?",
+        "Retention: did users come back after their first visit? This is usually the single most important early signal that a product has real pull",
+        "Growth metrics only matter once the product itself works — they measure whether more people finding it would actually be good news"
+      ],
+      "tasks": [
+        "Define your product's activation moment precisely (the specific action that means 'they got it')",
+        "Check your current activation rate using your existing analytics",
+        "Define a simple retention check (e.g. did they return and use the core feature again within a week)",
+        "Check your current retention using existing data, even if the sample is small",
+        "Write an honest note on what these numbers tell you so far, with appropriate caution about small sample size"
+      ],
+      "exercises": [
+        "Write what retention rate would make you excited to keep investing in this product, and what would make you reconsider"
+      ],
+      "assignmentTitle": "Growth Metrics Review",
+      "assignmentDescription": "Define activation and retention precisely for your product, check your current numbers, and write an honest, appropriately-cautious assessment.",
+      "deliverable": "A written growth metrics review with activation and retention numbers.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 344: Week 2 assessment"],
+      "resources": [],
+      "completionCriteria": [
+        "Activation and retention are defined precisely for this specific product",
+        "Current numbers are checked using real data",
+        "An honest assessment is written, appropriately cautious about small sample size"
+      ],
+      "selfAssessmentQuestions": [
+        "Is my activation moment the right one, or too easy/too hard a bar?",
+        "Does my retention number, even if small-sample, feel encouraging or concerning?",
+        "What would I need to see to feel confident this product has real pull?"
+      ]
+    },
+    {
+      "dayNumber": 346,
+      "dayType": "learning",
+      "topic": "Customer Support Basics",
+      "subtopic": "Supporting real users well, without a support team",
+      "objectives": [
+        "Design a simple, sustainable support approach for a small product run by one person",
+        "Write templates for the most common support situations",
+        "Decide what level of support is realistic at this stage"
+      ],
+      "concepts": [
+        "Solo-founder support doesn't need to be instant or 24/7 — it needs to be honest about response time and genuinely helpful when it happens",
+        "A few well-written templates for common situations (bug report, feature request, confusion) save enormous time without feeling impersonal if used thoughtfully"
+      ],
+      "tasks": [
+        "Review the support interactions you've had so far during the beta and identify common situations",
+        "Write 2-3 templates for the most common situations, written so they still feel personal when customized",
+        "Decide and state a realistic response-time expectation you can actually meet",
+        "Add a simple way for users to see that expectation (e.g. in your feedback mechanism or a help page)",
+        "Write a short personal policy on how you'll handle support as the user base grows beyond what you can do manually"
+      ],
+      "exercises": [
+        "Reply to one real outstanding support item using a template, customized so it doesn't feel robotic"
+      ],
+      "assignmentTitle": "Customer Support Setup",
+      "assignmentDescription": "Write support templates for common situations, set and publish a realistic response-time expectation, and reply to one real item using a customized template.",
+      "deliverable": "Written support templates, a published response-time expectation, and one real reply sent.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 345: Growth metrics review"],
+      "resources": [],
+      "completionCriteria": [
+        "Templates exist for the most common real support situations",
+        "A realistic, published response-time expectation is set",
+        "At least one real support reply was sent using a customized template"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I, as a user, feel genuinely helped by this support approach?",
+        "Is my response-time expectation something I can actually sustain?",
+        "What support situation am I most worried about handling well?"
+      ]
+    },
+    {
+      "dayNumber": 347,
+      "dayType": "learning",
+      "topic": "Pricing Fundamentals",
+      "subtopic": "Thinking honestly about charging for value",
+      "objectives": [
+        "Understand common pricing models (free, freemium, subscription, one-time, usage-based) and their tradeoffs",
+        "Decide what pricing model, if any, makes sense for your product at this stage",
+        "Avoid picking a price just to have one, without real reasoning"
+      ],
+      "concepts": [
+        "Pricing communicates value — free isn't always the 'safe' choice, since a reasonable price can also signal seriousness and sustainability",
+        "At this stage, the goal isn't optimizing revenue, it's learning whether people would genuinely pay for the value you provide"
+      ],
+      "tasks": [
+        "Review the common pricing models and write one sentence on how each would fit (or not fit) your product",
+        "Revisit your Phase 11 interviews: did anyone mention willingness to pay, or hint at the value they'd place on this?",
+        "Decide your current pricing approach (can still be free-for-now) with clear reasoning",
+        "If introducing any price or paid tier, define exactly what's included and what isn't",
+        "Write a short note on what would make you revisit this pricing decision later"
+      ],
+      "exercises": [
+        "Ask one beta user directly (if appropriate) whether they'd pay for this, and what they'd expect to pay — record the honest answer, even if it's 'no'"
+      ],
+      "assignmentTitle": "Pricing Decision",
+      "assignmentDescription": "Review pricing models against your product, decide and justify a current pricing approach informed by real user input, and define what would change your mind later.",
+      "deliverable": "A written, reasoned pricing decision informed by at least one real user conversation about willingness to pay.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 346: Customer support setup"],
+      "resources": [],
+      "completionCriteria": [
+        "Pricing models are reviewed against the specific product, not generically",
+        "The pricing decision has clear reasoning, informed by at least one real conversation",
+        "Conditions for revisiting the decision are written down"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I actually pay for this product if I were a stranger encountering it?",
+        "Did asking about willingness to pay feel uncomfortable, and did I ask anyway?",
+        "Is my current pricing decision honest, or just the path of least resistance?"
+      ]
+    },
+    {
+      "dayNumber": 348,
+      "dayType": "project",
+      "topic": "Implement Your Pricing Model",
+      "subtopic": "Making the Day 347 decision real",
+      "objectives": [
+        "Implement the pricing decision from Day 347, even if it's 'stay free for now' with a clear plan",
+        "Make the pricing (or free status) clearly communicated to users"
+      ],
+      "concepts": [
+        "Even a 'stay free for now' decision should be implemented clearly — e.g. an honest 'free during beta' notice — rather than left ambiguous"
+      ],
+      "tasks": [
+        "Implement your Day 347 pricing decision in the product (a pricing page, an 'upgrade' stub, or a clear free-for-now notice)",
+        "Make sure the implementation is honest — no fake charges, no misleading upgrade promises you can't deliver",
+        "Update your landing page if needed to reflect the pricing decision",
+        "Test the full flow from a new user's perspective to confirm pricing is clear, not confusing",
+        "Document the pricing decision and implementation in your project README"
+      ],
+      "exercises": [
+        "Have someone unfamiliar with the project look at your pricing (or free) messaging and tell you what they understand about cost — compare to your intent"
+      ],
+      "assignmentTitle": "Pricing Implementation",
+      "assignmentDescription": "Implement your pricing decision honestly and clearly in the product and landing page, verified by an outside reader's understanding of the cost.",
+      "deliverable": "A working, honest, clearly communicated pricing implementation.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 347: Pricing decision"],
+      "resources": [],
+      "completionCriteria": [
+        "The pricing decision is implemented honestly, with no fake charges or misleading promises",
+        "Pricing is clearly communicated in the product and landing page",
+        "An outside reader correctly understands the cost structure"
+      ],
+      "selfAssessmentQuestions": [
+        "Is my pricing message completely honest about what I'm actually able to deliver today?",
+        "Would a new user be confused about cost at any point in the flow?",
+        "Does this pricing decision still feel right after implementing it?"
+      ]
+    },
+    {
+      "dayNumber": 349,
+      "dayType": "learning",
+      "topic": "Marketing Fundamentals for Developers",
+      "subtopic": "Getting the right people to find your product, honestly",
+      "objectives": [
+        "Understand a few practical, low-cost marketing channels appropriate for a developer-built product",
+        "Identify which channel(s) fit your specific audience based on Phase 11 research",
+        "Avoid marketing tactics that feel dishonest or spammy"
+      ],
+      "concepts": [
+        "For a small, real product, a few well-chosen channels (relevant online communities, content/writing, word of mouth from beta users, your own network) beat broad, generic marketing",
+        "Honest marketing describes what the product actually does for a specific audience — the same honesty principle as your landing page"
+      ],
+      "tasks": [
+        "Review where your actual target users spend time online, based on Day 306 market research",
+        "Pick 1-2 realistic channels to try (a relevant community, a short write-up, asking beta users for referrals)",
+        "Write a short, honest post or message appropriate for your chosen channel(s)",
+        "Plan when and how you'll share it, respecting each community's norms (no spam, read the room)",
+        "Set one simple goal for what 'worked' would look like from this attempt"
+      ],
+      "exercises": [
+        "Find one real example of someone else sharing a side project in your chosen community, and note what made it land well or poorly"
+      ],
+      "assignmentTitle": "Marketing Plan",
+      "assignmentDescription": "Identify 1-2 realistic marketing channels based on your actual audience, write an honest post for one, and set a clear success goal.",
+      "deliverable": "A written marketing plan with a drafted post and a success goal.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 348: Pricing implementation"],
+      "resources": [],
+      "completionCriteria": [
+        "Channels are chosen based on real knowledge of where the audience actually is",
+        "The drafted post is honest and specific, not generic or spammy",
+        "A clear, simple success goal is set"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I be comfortable if someone I respect saw this post?",
+        "Does my chosen channel actually match where my Phase 11 interviewees spend time?",
+        "What's realistic to expect from this one attempt?"
+      ]
+    },
+    {
+      "dayNumber": 350,
+      "dayType": "learning",
+      "topic": "LinkedIn Personal Branding",
+      "subtopic": "Building your professional presence around real work",
+      "objectives": [
+        "Review and strengthen your LinkedIn presence using a full year of real, documented work",
+        "Write a LinkedIn summary that honestly reflects your growth this year",
+        "Plan your remaining LinkedIn Studio posts for the final weeks"
+      ],
+      "concepts": [
+        "After 350 days of real, documented work, your LinkedIn profile should be a genuine reflection of real growth — this is the easiest 'branding' you'll ever do, because the substance already exists",
+        "Personal branding here means presenting real work clearly, not exaggerating or performing expertise you don't have"
+      ],
+      "tasks": [
+        "Review your entire LinkedIn Studio history (see LinkedIn Studio) from Week 1 through now",
+        "Rewrite your LinkedIn summary/about section to honestly reflect this year's real journey and current skills",
+        "Update your featured projects section with your best 2-3 projects from across the program",
+        "Plan your remaining weekly LinkedIn posts through Day 365, built only on what's actually ahead (launch results, final assessment, reflection)",
+        "Ask one person whose opinion you trust to review your updated profile"
+      ],
+      "exercises": [
+        "Read your Week 1 LinkedIn post (or journal entry) from the very start of this program and compare it to where you are now"
+      ],
+      "assignmentTitle": "LinkedIn Profile Refresh",
+      "assignmentDescription": "Rewrite your LinkedIn summary and featured projects based on a full year of real work, plan your remaining posts through Day 365, and get one outside review.",
+      "deliverable": "An updated LinkedIn profile and a posting plan through the end of the program.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 349: Marketing plan"],
+      "resources": [],
+      "completionCriteria": [
+        "The LinkedIn summary honestly reflects real growth and current skills",
+        "Featured projects show the strongest real work from the program",
+        "A realistic posting plan exists through Day 365"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my profile honestly represent what I can actually do today?",
+        "How different does my Day 1 self sound compared to now?",
+        "What am I most proud to show off from this year?"
+      ]
+    },
+    {
+      "dayNumber": 351,
+      "dayType": "review",
+      "topic": "Week 3 Review",
+      "subtopic": "Checking growth-stage progress",
+      "objectives": [
+        "Review growth metrics, support, pricing, and marketing progress from the week",
+        "Plan the final documentation and portfolio push for Week 4"
+      ],
+      "concepts": [
+        "By this point, the product should feel like a real, if small, living thing — this review checks that the growth fundamentals are genuinely in place, not just discussed"
+      ],
+      "tasks": [
+        "Review activation/retention metrics, support interactions, pricing clarity, and any marketing attempt results from this week",
+        "Write an honest summary of what's working and what needs more attention",
+        "Finalize any loose ends from Days 345-350",
+        "Push all progress to GitHub",
+        "Write a Week 3 reflection on shifting from 'building' mode to 'growth' mode"
+      ],
+      "exercises": [
+        "Write one thing you'd do differently if you restarted the growth-focused part of this phase"
+      ],
+      "assignmentTitle": "Week 3 Growth Review",
+      "assignmentDescription": "Write an honest summary of growth, support, pricing, and marketing progress this week, finalize loose ends, and reflect on the shift to growth mode.",
+      "deliverable": "A written Week 3 growth review and reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 350: LinkedIn profile refresh"],
+      "resources": [],
+      "completionCriteria": [
+        "An honest summary covers metrics, support, pricing, and marketing",
+        "Loose ends from the week are finalized",
+        "A genuine reflection on the shift to growth mode is written"
+      ],
+      "selfAssessmentQuestions": [
+        "Does 'growth mode' feel different from 'building mode', and how?",
+        "What's the single most valuable thing I did this week?",
+        "Am I ready to shift focus to documentation and portfolio for the final stretch?"
+      ]
+    },
+    {
+      "dayNumber": 352,
+      "dayType": "project",
+      "topic": "Full Technical Documentation",
+      "subtopic": "Documenting the MVP like a real piece of software",
+      "objectives": [
+        "Write complete technical documentation for the MVP: architecture, setup, key decisions, and known limitations",
+        "Make the documentation good enough that a new developer could understand and run the project"
+      ],
+      "concepts": [
+        "Complete technical documentation is itself a real skill and a real deliverable — many strong engineers are let down by weak documentation"
+      ],
+      "tasks": [
+        "Write a complete architecture document: tech stack, data model, key design decisions and why you made them",
+        "Write clear setup instructions a new developer could follow from scratch",
+        "Document known limitations and things you'd improve with more time",
+        "Document your environment variables and deployment process (without exposing actual secrets)",
+        "Review the whole documentation set as if you were a stranger trying to understand and run this project"
+      ],
+      "exercises": [
+        "Have someone else attempt to follow your setup instructions from scratch and note anything unclear"
+      ],
+      "assignmentTitle": "Full Technical Documentation",
+      "assignmentDescription": "Write complete architecture, setup, and limitations documentation for your MVP, verified by having someone else follow the setup instructions.",
+      "deliverable": "Complete, verified technical documentation in the project repository.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 351: Week 3 review"],
+      "resources": [],
+      "completionCriteria": [
+        "Architecture, setup, and limitations are all fully documented",
+        "Setup instructions were verified by someone else following them",
+        "The documentation reads clearly to someone unfamiliar with the project"
+      ],
+      "selfAssessmentQuestions": [
+        "Would a new developer actually succeed following only my documentation?",
+        "What did explaining my own architecture reveal about decisions I'd make differently now?",
+        "Is this documentation something I'd be proud to show in a job interview?"
+      ]
+    },
+    {
+      "dayNumber": 353,
+      "dayType": "project",
+      "topic": "Build Your Developer Portfolio Site",
+      "subtopic": "Presenting a full year of real work in one place",
+      "objectives": [
+        "Build or substantially update a personal portfolio site showcasing your best projects from the full program",
+        "Present each project with real context: the problem, your approach, and what you learned"
+      ],
+      "concepts": [
+        "A portfolio's job is to let someone unfamiliar with you quickly understand what you can actually do — real projects with real context beat a long list of buzzwords"
+      ],
+      "tasks": [
+        "Choose your 4-6 strongest projects across the entire program to feature (the Phase 1 capstone, a Phase 4/6 project, your Phase 9/10 AI projects, and your MVP)",
+        "For each, write a short, honest description: the problem, your approach, your stack, and what you learned",
+        "Build or update your portfolio site (reusing your Phase 2-4 frontend skills) with these projects, links to live demos and GitHub repos",
+        "Add a short, honest 'about' section reflecting your actual current skills and interests",
+        "Deploy the portfolio site and test it on both desktop and mobile"
+      ],
+      "exercises": [
+        "Ask someone to spend exactly 60 seconds on your portfolio and tell you what they understood about you afterward"
+      ],
+      "assignmentTitle": "Developer Portfolio",
+      "assignmentDescription": "Build or update and deploy a developer portfolio site featuring 4-6 of your strongest real projects with honest context, tested on desktop and mobile.",
+      "deliverable": "A deployed, working developer portfolio site.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 352: Full technical documentation"],
+      "resources": [],
+      "completionCriteria": [
+        "4-6 of your strongest real projects are featured with honest context",
+        "The portfolio is deployed and works on both desktop and mobile",
+        "A 60-second review correctly conveys who you are and what you can do"
+      ],
+      "selfAssessmentQuestions": [
+        "Does this portfolio honestly represent the developer I am today?",
+        "Which project am I most excited for someone to click into first?",
+        "Would I confidently share this link with a potential employer or client?"
+      ]
+    },
+    {
+      "dayNumber": 354,
+      "dayType": "project",
+      "topic": "Polish Your Resume",
+      "subtopic": "Translating a year of real work into a strong resume",
+      "objectives": [
+        "Update your resume with real, specific accomplishments from this program",
+        "Write accomplishment-focused bullet points, not just a list of technologies"
+      ],
+      "concepts": [
+        "Strong resume bullets describe a specific accomplishment and its impact ('built X that did Y'), not just a list of tools used — specificity is what makes a resume believable and memorable"
+      ],
+      "tasks": [
+        "List every project and skill area from across the program that's genuinely resume-worthy",
+        "Write 3-5 strong, specific, accomplishment-focused bullet points covering your best work (MVP, AI projects, full-stack projects)",
+        "Update your skills section honestly, reflecting actual proficiency, not just 'exposed to'",
+        "Add your portfolio and GitHub links prominently",
+        "Proofread carefully, and if possible, get one outside review"
+      ],
+      "exercises": [
+        "Rewrite your weakest bullet point to be more specific and impact-focused"
+      ],
+      "assignmentTitle": "Resume Update",
+      "assignmentDescription": "Update your resume with specific, accomplishment-focused bullet points from across the program, an honest skills section, and portfolio/GitHub links.",
+      "deliverable": "A polished, honest, accomplishment-focused resume.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 353: Developer portfolio"],
+      "resources": [],
+      "completionCriteria": [
+        "Bullet points are specific and accomplishment-focused, not just tool lists",
+        "The skills section honestly reflects real proficiency",
+        "Portfolio and GitHub links are included and correct"
+      ],
+      "selfAssessmentQuestions": [
+        "Would each bullet point survive a follow-up question about the details?",
+        "Does this resume reflect the same level of real work as my portfolio?",
+        "What's the accomplishment I'm proudest to list?"
+      ]
+    },
+    {
+      "dayNumber": 355,
+      "dayType": "learning",
+      "topic": "Open-Source Contributions",
+      "subtopic": "Understanding how and why developers contribute to shared projects",
+      "objectives": [
+        "Understand the basics of contributing to an existing open-source project",
+        "Understand the basics of open-sourcing your own project for others",
+        "Decide which (or both) makes sense for you right now"
+      ],
+      "concepts": [
+        "Contributing to existing projects: find a 'good first issue', read contribution guidelines, keep changes small and focused, communicate clearly in the pull request",
+        "Open-sourcing your own project: a clear license, a welcoming README, and realistic expectations about whether anyone else will actually use or contribute to it"
+      ],
+      "tasks": [
+        "Research how open-source contribution typically works: finding issues, contribution guidelines, pull request etiquette",
+        "Browse for one small, genuinely approachable 'good first issue' in a project you actually use or care about",
+        "Separately, review your own MVP or another program project for open-source readiness (license, README quality, clarity for outside contributors)",
+        "Decide which path (contributing outward, open-sourcing your own, or both) you'll pursue tomorrow",
+        "Write a short plan for your chosen path"
+      ],
+      "exercises": [
+        "Read the contribution guidelines of 2-3 real open-source projects and compare how welcoming or intimidating they feel"
+      ],
+      "assignmentTitle": "Open Source Research and Plan",
+      "assignmentDescription": "Research open-source contribution and open-sourcing basics, identify one real candidate (an issue to contribute to or a project to open-source), and write your plan.",
+      "deliverable": "A written open-source plan with one real identified opportunity.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 354: Resume update"],
+      "resources": [],
+      "completionCriteria": [
+        "Contribution and open-sourcing basics are understood accurately",
+        "One real, specific opportunity is identified",
+        "A clear plan exists for tomorrow's action"
+      ],
+      "selfAssessmentQuestions": [
+        "Does contributing to someone else's project feel more or less intimidating than I expected?",
+        "Is my own project genuinely ready for outside eyes, or does it need more polish first?",
+        "What's the realistic first step I'll take tomorrow?"
+      ]
+    },
+    {
+      "dayNumber": 356,
+      "dayType": "project",
+      "topic": "Make a Real Open-Source Move",
+      "subtopic": "Following through on your Day 355 plan",
+      "objectives": [
+        "Either submit a real contribution to an existing project, or properly open-source one of your own projects",
+        "Follow through completely, not just halfway"
+      ],
+      "concepts": [
+        "Following through matters more than the size of the contribution — a small, genuinely useful first pull request is a real accomplishment"
+      ],
+      "tasks": [
+        "Execute your Day 355 plan: either submit a real pull request to an existing project, or finish preparing one of your own projects for open-source (license, polished README, contribution guidelines)",
+        "If contributing outward, write a clear, polite pull request description explaining the change and why",
+        "If open-sourcing your own, make sure the README genuinely welcomes outside contributors",
+        "Document this effort (the PR link, or the open-sourced repo link) for your portfolio and LinkedIn",
+        "Write a short reflection on the experience, whatever the outcome so far"
+      ],
+      "exercises": [
+        "Write one sentence on what you learned about collaborating on code outside your own solo projects"
+      ],
+      "assignmentTitle": "Open Source Follow-Through",
+      "assignmentDescription": "Complete your Day 355 open-source plan — either submit a real pull request or properly open-source your own project — with documentation for your portfolio.",
+      "deliverable": "A submitted pull request or a properly open-sourced project, documented for your portfolio.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 355: Open source research and plan"],
+      "resources": [],
+      "completionCriteria": [
+        "The Day 355 plan is followed through completely, not partially",
+        "The contribution or open-sourced project is properly documented",
+        "A genuine reflection on the experience is written"
+      ],
+      "selfAssessmentQuestions": [
+        "How did it feel to put code out for others to review or use?",
+        "What would I do differently next time I contribute to open source?",
+        "Is this something I want to keep doing after this program ends?"
+      ]
+    },
+    {
+      "dayNumber": 357,
+      "dayType": "project",
+      "topic": "Record a Product Demo Video",
+      "subtopic": "Showing your MVP in action, clearly and honestly",
+      "objectives": [
+        "Record a clear, concise demo video of your MVP",
+        "Practice explaining your work out loud, a genuinely valuable professional skill"
+      ],
+      "concepts": [
+        "A good demo video is short (2-4 minutes), shows the real product (not slides), and follows a clear narrative: problem, solution, key moment, result"
+      ],
+      "tasks": [
+        "Write a short demo script: problem in one sentence, then a walkthrough of the core user journey, ending with a key result or metric if you have one",
+        "Practice the walkthrough once or twice before recording",
+        "Record a screen-capture demo video (free tools are widely available) of your live MVP",
+        "Review the recording and re-record if anything is unclear or too long",
+        "Add the finished video to your portfolio and prepare it for your LinkedIn Studio post"
+      ],
+      "exercises": [
+        "Time your final video — if it's over 4 minutes, find what to cut"
+      ],
+      "assignmentTitle": "Product Demo Video",
+      "assignmentDescription": "Script, record, and finalize a clear 2-4 minute demo video of your live MVP, added to your portfolio.",
+      "deliverable": "A finished, clear demo video added to your portfolio.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 356: Open source follow-through"],
+      "resources": [],
+      "completionCriteria": [
+        "The video is 2-4 minutes and shows the real, live product",
+        "It follows a clear narrative from problem to result",
+        "It's added to the portfolio and ready for LinkedIn"
+      ],
+      "selfAssessmentQuestions": [
+        "Would someone who's never seen my product understand it from this video alone?",
+        "How did it feel explaining my own work out loud?",
+        "Am I proud enough of this demo to share it widely?"
+      ]
+    },
+    {
+      "dayNumber": 358,
+      "dayType": "assessment",
+      "topic": "Week 4 Assessment",
+      "subtopic": "Checking portfolio and documentation completeness",
+      "objectives": [
+        "Confirm documentation, portfolio, resume, open-source work, and demo are all genuinely complete",
+        "Prepare for the program's final assessment week"
+      ],
+      "concepts": [
+        "This is the last checkpoint before the final week — everything here should be genuinely finished, not 'mostly done'"
+      ],
+      "tasks": [
+        "Review documentation, portfolio, resume, open-source contribution/project, and demo video together as one complete package",
+        "Fix any remaining gap or rough edge across all of these",
+        "Grade yourself honestly against the grading bands on overall portfolio readiness",
+        "Push final versions of everything to GitHub",
+        "Write a short note on how it feels to have a complete, real portfolio of a year's work"
+      ],
+      "exercises": [
+        "Imagine presenting this entire portfolio package to a hiring manager tomorrow — note anything that still makes you hesitate"
+      ],
+      "assignmentTitle": "Week 4 Assessment: Portfolio Readiness",
+      "assignmentDescription": "Review your complete documentation, portfolio, resume, open-source work, and demo together, fix remaining gaps, and self-grade overall readiness honestly.",
+      "deliverable": "A complete, polished portfolio package and a self-graded readiness score.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 357: Product demo video"],
+      "resources": [],
+      "completionCriteria": [
+        "Documentation, portfolio, resume, open-source work, and demo are all reviewed together",
+        "Remaining gaps are fixed",
+        "A genuine, justified self-graded readiness score is given"
+      ],
+      "selfAssessmentQuestions": [
+        "Would I confidently present this whole package to a hiring manager right now?",
+        "What's the piece I'm proudest of across this entire portfolio?",
+        "Am I ready for the final assessment week?"
+      ]
+    },
+    {
+      "dayNumber": 359,
+      "dayType": "assessment",
+      "topic": "Final Technical Assessment (Part 1)",
+      "subtopic": "A comprehensive review across the full year",
+      "objectives": [
+        "Demonstrate comprehensive technical competence across the full 365-day program",
+        "Honestly identify any remaining gaps before graduating the program"
+      ],
+      "concepts": [
+        "A comprehensive final assessment should sample meaningfully across the year — fundamentals, frontend, backend, databases, testing/deployment, and AI — not just the most recent phase"
+      ],
+      "tasks": [
+        "Complete a comprehensive, mixed assessment covering JavaScript/TypeScript fundamentals, frontend (React/Next.js), backend/API design, and databases, solving new problems without referring to old solutions",
+        "Grade each section honestly against the grading bands",
+        "Identify any section where you scored below 'Strong' and write a specific plan to address it",
+        "Note which phase's material felt most and least solid during this assessment",
+        "Rest the remaining time today if you finish early — this is a demanding day, pace yourself"
+      ],
+      "exercises": [
+        "Pick one assessment problem you found hardest and explain, in writing, exactly where your understanding broke down"
+      ],
+      "assignmentTitle": "Final Technical Assessment (Part 1)",
+      "assignmentDescription": "Complete a comprehensive mixed assessment across JavaScript/TypeScript, frontend, backend, and databases, with honest self-grading and a plan for any weak areas.",
+      "deliverable": "Completed assessment solutions with honest section-by-section grading.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 358: Week 4 assessment"],
+      "resources": [],
+      "completionCriteria": [
+        "All assessment sections are attempted honestly without referring to old solutions",
+        "Each section is graded honestly against the grading bands",
+        "A specific plan exists for any section scoring below 'Strong'"
+      ],
+      "selfAssessmentQuestions": [
+        "Which phase's material has aged best in my memory, and which has faded most?",
+        "Am I surprised by how much I remember, or by how much needs review?",
+        "Do I feel like a meaningfully different developer than I was on Day 1?"
+      ]
+    },
+    {
+      "dayNumber": 360,
+      "dayType": "assessment",
+      "topic": "Final Technical Assessment (Part 2)",
+      "subtopic": "Completing the comprehensive review: testing, deployment, and AI",
+      "objectives": [
+        "Complete the remaining sections of the comprehensive final assessment",
+        "Form an honest, complete picture of technical readiness across the whole program"
+      ],
+      "concepts": [
+        "Finishing the assessment across two days mirrors how real comprehensive reviews work — pacing matters as much as coverage"
+      ],
+      "tasks": [
+        "Complete the remaining assessment sections: testing (unit/E2E), CI/CD and deployment concepts, system design basics, and AI engineering/agents",
+        "Grade each section honestly against the grading bands",
+        "Write a combined summary across both assessment days: overall strengths, overall gaps, and a realistic plan for closing any gaps post-program",
+        "Update your self-assessment history (if you've been tracking it) with this final comprehensive result",
+        "Push your assessment solutions (sanitized of anything private) to a personal reference repository if you'd like a record of this milestone"
+      ],
+      "exercises": [
+        "Write the single piece of advice you'd give your Day 1 self, now that you can see the whole year at once"
+      ],
+      "assignmentTitle": "Final Technical Assessment (Part 2)",
+      "assignmentDescription": "Complete the remaining assessment sections (testing, deployment, system design, AI), grade honestly, and write a combined two-day summary of strengths and gaps.",
+      "deliverable": "Completed remaining assessment sections and a combined honest summary.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 359: Final technical assessment (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "All remaining sections are attempted honestly",
+        "Each section is graded honestly against the grading bands",
+        "A combined, realistic summary of strengths and gaps is written"
+      ],
+      "selfAssessmentQuestions": [
+        "Looking at the full assessment across both days, what's my honest overall grade and why?",
+        "What's the most important thing to keep practicing after this program ends?",
+        "Am I proud of where I've landed technically after 360 days?"
+      ]
+    },
+    {
+      "dayNumber": 361,
+      "dayType": "project",
+      "topic": "Prepare Your Final Startup Presentation (Part 1)",
+      "subtopic": "Telling the full story of your MVP journey",
+      "objectives": [
+        "Outline a complete presentation telling the story of your MVP: problem, discovery, build, launch, and results",
+        "Decide on the format (slides, live demo, recorded video, or a mix)"
+      ],
+      "concepts": [
+        "A strong startup presentation tells a story with a clear arc, grounded in real evidence at every step — not just a feature list"
+      ],
+      "tasks": [
+        "Outline your presentation: problem and evidence, your positioning, what you built and why, what happened at launch, and what you learned",
+        "Decide your format and pull together supporting materials (screenshots, the Day 357 demo video, real metrics)",
+        "Draft your opening: the single sentence that hooks someone into caring about this problem",
+        "Draft your closing: what you learned and what's next for this project, honestly",
+        "Identify who you'll actually present this to (a mentor, a community, friends/family, or just a recorded version for your portfolio)"
+      ],
+      "exercises": [
+        "Write the one question you're most afraid someone will ask during Q&A, and draft an honest answer"
+      ],
+      "assignmentTitle": "Final Presentation Outline",
+      "assignmentDescription": "Outline your full startup presentation (problem through results), choose a format, and draft your opening and closing with supporting materials gathered.",
+      "deliverable": "A complete presentation outline with draft opening/closing and supporting materials.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 360: Final technical assessment (Part 2)"],
+      "resources": [],
+      "completionCriteria": [
+        "The outline tells a complete, evidence-grounded story from problem to results",
+        "A format is chosen and supporting materials are gathered",
+        "Opening and closing are drafted"
+      ],
+      "selfAssessmentQuestions": [
+        "Does my outline tell a real story, or just list features and dates?",
+        "Am I being honest about results, including anything that didn't go as planned?",
+        "Who am I most looking forward to sharing this with?"
+      ]
+    },
+    {
+      "dayNumber": 362,
+      "dayType": "project",
+      "topic": "Final Startup Presentation (Part 2)",
+      "subtopic": "Delivering and recording your presentation",
+      "objectives": [
+        "Finish and deliver (or record) your final startup presentation",
+        "Practice presenting your work confidently and honestly"
+      ],
+      "concepts": [
+        "Delivering this presentation is itself the skill being practiced — comfortable, honest communication about your own work is a core professional skill, not a side activity"
+      ],
+      "tasks": [
+        "Finish building out your presentation materials from the Day 361 outline",
+        "Practice delivering it at least once, timing yourself",
+        "Deliver or record the final presentation",
+        "Note the questions you got (real or anticipated) and how you answered them",
+        "Add the final presentation (slides, recording, or write-up) to your portfolio"
+      ],
+      "exercises": [
+        "Write one honest sentence on how it felt to present your own real work to another person"
+      ],
+      "assignmentTitle": "Deliver Final Startup Presentation",
+      "assignmentDescription": "Finish, practice, and deliver or record your final startup presentation, adding it to your portfolio with notes on any questions received.",
+      "deliverable": "A delivered or recorded final presentation added to your portfolio.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 361: Final presentation outline"],
+      "resources": [],
+      "completionCriteria": [
+        "The presentation is finished and actually delivered or recorded",
+        "It's added to the portfolio",
+        "Questions received (or anticipated) are documented with your answers"
+      ],
+      "selfAssessmentQuestions": [
+        "How did presenting my own work compare to how I imagined it would feel?",
+        "What question (asked or anticipated) was hardest to answer honestly?",
+        "Am I proud of how I told this story?"
+      ]
+    },
+    {
+      "dayNumber": 363,
+      "dayType": "review",
+      "topic": "Full-Year Reflection (Part 1): Technical Growth",
+      "subtopic": "Looking back at a year of technical skill-building",
+      "objectives": [
+        "Reflect honestly and specifically on technical growth across all 12 phases",
+        "Identify the specific moments that mattered most"
+      ],
+      "concepts": [
+        "A meaningful reflection is specific (which day, which bug, which concept) rather than generic ('I learned a lot') — specificity is what makes a reflection actually useful later"
+      ],
+      "tasks": [
+        "Review your journal/notes from each phase briefly (Phase 1 through 11)",
+        "Write a specific reflection on technical growth: the hardest concept you now find easy, the bug that taught you the most, the project you're proudest of",
+        "Identify the single technical skill that most changed how you think about building software",
+        "Write about one specific moment of real struggle and how you got through it",
+        "Note any technical area you still want to deepen after this program ends"
+      ],
+      "exercises": [
+        "Find your Day 1 code (day01.js) and your most recent capstone code, and write one paragraph comparing them honestly"
+      ],
+      "assignmentTitle": "Full-Year Reflection: Technical Growth",
+      "assignmentDescription": "Write a specific, honest reflection on your technical growth across all 12 phases, including a direct comparison between your Day 1 and most recent code.",
+      "deliverable": "A written technical growth reflection with a Day 1 vs. now code comparison.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 362: Deliver final startup presentation"],
+      "resources": [],
+      "completionCriteria": [
+        "The reflection is specific, citing real days, bugs, and projects",
+        "A genuine Day 1 vs. now code comparison is made",
+        "At least one area for continued growth is identified"
+      ],
+      "selfAssessmentQuestions": [
+        "What would surprise Day 1 me most about where I ended up?",
+        "Which phase changed my thinking the most, and why?",
+        "What technical skill am I most excited to keep building after this program?"
+      ]
+    },
+    {
+      "dayNumber": 364,
+      "dayType": "review",
+      "topic": "Full-Year Reflection (Part 2): Personal and Career Growth",
+      "subtopic": "Looking back at the non-technical side of the year",
+      "objectives": [
+        "Reflect on personal growth: discipline, confidence, problem-solving, and learning in public",
+        "Reflect on career direction: what this year revealed about what you want to do next"
+      ],
+      "concepts": [
+        "Technical skill is only part of what a year of consistent, honest work builds — discipline, resilience, and self-knowledge are just as real and worth naming explicitly"
+      ],
+      "tasks": [
+        "Reflect on your consistency over the year: how many days did you genuinely show up, and what helped or hurt that consistency?",
+        "Reflect on confidence: what are you comfortable attempting now that would have intimidated Day 1 you?",
+        "Reflect on learning in public: what did sharing your journey on LinkedIn teach you, uncomfortable or not?",
+        "Reflect on career direction: does this year point you toward full-stack development, AI engineering, startups, or something you discovered along the way?",
+        "Write down 2-3 honest next steps for your career or learning, now that the structured program is ending"
+      ],
+      "exercises": [
+        "Write a short, honest message to your Day 1 self, as if you could send it back in time"
+      ],
+      "assignmentTitle": "Full-Year Reflection: Personal and Career Growth",
+      "assignmentDescription": "Write an honest reflection on consistency, confidence, learning in public, and career direction, concluding with 2-3 concrete next steps.",
+      "deliverable": "A written personal and career growth reflection with concrete next steps.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 363: Full-year reflection (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "The reflection honestly covers consistency, confidence, and learning in public",
+        "A clear sense of career direction (or genuine open questions) is articulated",
+        "2-3 concrete next steps are written"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I the person I hoped to become when I started this program, in the ways that matter most to me?",
+        "What's the honest answer about my consistency this year, strengths and lapses both?",
+        "What do I want to be doing, technically and professionally, one year from now?"
+      ]
+    },
+    {
+      "dayNumber": 365,
+      "dayType": "assessment",
+      "topic": "Next-Year Roadmap and Graduation Day",
+      "subtopic": "Closing the 365-day program and planning what comes next",
+      "objectives": [
+        "Write a concrete roadmap for the next year of learning and building",
+        "Formally close out this 365-day program with a complete final record",
+        "Celebrate genuine, real progress — honestly, based on what was actually built and learned"
+      ],
+      "concepts": [
+        "A next-year roadmap turns a full year of self-knowledge into a concrete plan, instead of ending on a vague 'keep learning' intention",
+        "Graduation here isn't about being a finished product — it's about having built real proof, real skills, and a real habit of consistent, honest work"
+      ],
+      "tasks": [
+        "Write a next-year roadmap: 3-5 concrete goals (technical, career, or project-based), each with a rough timeframe",
+        "Finalize your full portfolio one last time: GitHub profile, portfolio site, resume, and LinkedIn all consistent and complete",
+        "Write your final LinkedIn Studio post (see LinkedIn Studio) celebrating the completion of DevJourney 365, based honestly on what you actually built and learned this year",
+        "Review your very first Day 1 journal entry one more time, and write a closing reflection comparing intention to reality",
+        "Take a real moment to acknowledge the accomplishment of showing up and building, consistently, for a full year"
+      ],
+      "exercises": [
+        "Write the first thing you plan to build or learn on 'Day 366', even informally"
+      ],
+      "assignmentTitle": "Next-Year Roadmap and Final Reflection",
+      "assignmentDescription": "Write a concrete next-year roadmap, finalize your complete portfolio, write your closing LinkedIn post, and reflect on the full journey from Day 1 to Day 365.",
+      "deliverable": "A written next-year roadmap, a finalized portfolio, a closing LinkedIn post, and a final reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 364: Full-year reflection (Part 2)"],
+      "resources": [],
+      "completionCriteria": [
+        "A concrete next-year roadmap with 3-5 real goals and timeframes is written",
+        "The full portfolio (GitHub, site, resume, LinkedIn) is complete and consistent",
+        "A genuine, evidence-based closing reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Looking back at Day 1's goals, what did I actually accomplish, honestly?",
+        "What am I most proud of from this entire year?",
+        "What kind of developer, and what kind of person, do I want to keep becoming next?"
+      ]
+    }
+  ]
+}
