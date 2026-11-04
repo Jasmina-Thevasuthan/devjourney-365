@@ -216,6 +216,66 @@ export type Database = {
           },
         ];
       };
+      learning_journal: {
+        Row: {
+          ai_assistance: string | null;
+          challenges: string | null;
+          confidence_score: number | null;
+          created_at: string;
+          day_number: number;
+          id: string;
+          independent_work: string | null;
+          key_concepts: string | null;
+          mistakes: string | null;
+          notes: string | null;
+          solutions: string | null;
+          tomorrow_plan: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          ai_assistance?: string | null;
+          challenges?: string | null;
+          confidence_score?: number | null;
+          created_at?: string;
+          day_number: number;
+          id?: string;
+          independent_work?: string | null;
+          key_concepts?: string | null;
+          mistakes?: string | null;
+          notes?: string | null;
+          solutions?: string | null;
+          tomorrow_plan?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          ai_assistance?: string | null;
+          challenges?: string | null;
+          confidence_score?: number | null;
+          created_at?: string;
+          day_number?: number;
+          id?: string;
+          independent_work?: string | null;
+          key_concepts?: string | null;
+          mistakes?: string | null;
+          notes?: string | null;
+          solutions?: string | null;
+          tomorrow_plan?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "learning_journal_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       learning_sessions: {
         Row: {
           created_at: string;
@@ -339,6 +399,123 @@ export type Database = {
           weekly_target_minutes?: number;
         };
         Relationships: [];
+      };
+      projects: {
+        Row: {
+          created_at: string;
+          demo_url: string | null;
+          description: string | null;
+          features: NonNullable<Json>;
+          github_url: string | null;
+          id: string;
+          linked_day_number: number | null;
+          milestones: NonNullable<Json>;
+          problem_statement: string | null;
+          requirements: NonNullable<Json>;
+          screenshot_paths: NonNullable<Json>;
+          start_date: string | null;
+          status: string;
+          target_completion_date: string | null;
+          target_users: string | null;
+          tasks: NonNullable<Json>;
+          tech_stack: NonNullable<Json>;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          demo_url?: string | null;
+          description?: string | null;
+          features?: NonNullable<Json>;
+          github_url?: string | null;
+          id?: string;
+          linked_day_number?: number | null;
+          milestones?: NonNullable<Json>;
+          problem_statement?: string | null;
+          requirements?: NonNullable<Json>;
+          screenshot_paths?: NonNullable<Json>;
+          start_date?: string | null;
+          status?: string;
+          target_completion_date?: string | null;
+          target_users?: string | null;
+          tasks?: NonNullable<Json>;
+          tech_stack?: NonNullable<Json>;
+          title: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          demo_url?: string | null;
+          description?: string | null;
+          features?: NonNullable<Json>;
+          github_url?: string | null;
+          id?: string;
+          linked_day_number?: number | null;
+          milestones?: NonNullable<Json>;
+          problem_statement?: string | null;
+          requirements?: NonNullable<Json>;
+          screenshot_paths?: NonNullable<Json>;
+          start_date?: string | null;
+          status?: string;
+          target_completion_date?: string | null;
+          target_users?: string | null;
+          tasks?: NonNullable<Json>;
+          tech_stack?: NonNullable<Json>;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "projects_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      skill_progress: {
+        Row: {
+          created_at: string;
+          evidence_note: string | null;
+          id: string;
+          level: string;
+          skill_key: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          evidence_note?: string | null;
+          id?: string;
+          level?: string;
+          skill_key: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          evidence_note?: string | null;
+          id?: string;
+          level?: string;
+          skill_key?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "skill_progress_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       weekly_reviews: {
         Row: {

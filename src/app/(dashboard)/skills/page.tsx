@@ -1,21 +1,20 @@
-import { Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { StageStub } from "@/components/stage-stub";
+import { SkillsExplorer } from "@/components/skills/skills-explorer";
+import { getSkillsWithProgress } from "@/lib/skills-data";
 
-export default function SkillsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function SkillsPage() {
+  const skills = await getSkillsWithProgress();
+  const masteredCount = skills.filter((s) => s.level === "mastered").length;
+
   return (
     <div>
-      <PageHeader title="Skills" description="Track real mastery across JavaScript, frontend, backend, engineering, AI, and startup skills." />
-      <StageStub
-        icon={Sparkles}
+      <PageHeader
         title="Skills"
-        stage={8}
-        whatItWillDo={[
-          "Skill trees across JavaScript, frontend, backend, engineering, AI, and startup domains",
-          "Levels from Not Started through Mastered",
-          "Mastery only ever awarded after a passed assessment or real project evidence",
-        ]}
+        description={`${masteredCount} of ${skills.length} skills mastered. Mastered always requires real evidence.`}
       />
+      <SkillsExplorer skills={skills} />
     </div>
   );
 }

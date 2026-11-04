@@ -1,22 +1,24 @@
-import { FolderKanban } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { StageStub } from "@/components/stage-stub";
+import { ProjectsBoard } from "@/components/projects/projects-board";
+import { getProjects } from "@/lib/projects-data";
 
-export default function ProjectsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ProjectsPage() {
+  const projects = await getProjects();
+  const completed = projects.filter((p) => p.status === "completed").length;
+
   return (
     <div>
-      <PageHeader title="Projects" description="Build and ship real, portfolio-worthy projects." />
-      <StageStub
-        icon={FolderKanban}
+      <PageHeader
         title="Projects"
-        stage={8}
-        whatItWillDo={[
-          "A Kanban board from Idea through Completed",
-          "Features, tech stack, requirements, and milestones per project",
-          "Links to GitHub repos, live demos, and screenshots",
-          "Projects linked back to the curriculum days and assignments that built them",
-        ]}
+        description={
+          projects.length > 0
+            ? `${completed} of ${projects.length} project(s) completed.`
+            : "No projects yet — create one from an idea you want to build."
+        }
       />
+      <ProjectsBoard projects={projects} />
     </div>
   );
 }

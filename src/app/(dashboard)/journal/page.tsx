@@ -1,20 +1,24 @@
-import { NotebookPen } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { StageStub } from "@/components/stage-stub";
+import { JournalExplorer } from "@/components/journal/journal-explorer";
+import { getJournalEntries, getExistingJournalDays } from "@/lib/journal-data";
+import { getCurrentDayNumber } from "@/lib/learning-date";
 
-export default function LearningJournalPage() {
+export const dynamic = "force-dynamic";
+
+export default async function LearningJournalPage() {
+  const [entries, existingDaysSet] = await Promise.all([getJournalEntries(), getExistingJournalDays()]);
+  const currentDayNumber = getCurrentDayNumber();
+
   return (
     <div>
-      <PageHeader title="Learning Journal" description="Daily notes, mistakes, solutions, and reflections." />
-      <StageStub
-        icon={NotebookPen}
+      <PageHeader
         title="Learning Journal"
-        stage={8}
-        whatItWillDo={[
-          "A daily entry for notes, key concepts, challenges, and solutions",
-          "Track what AI helped with versus what you solved independently",
-          "Search and filter past entries by day, topic, or keyword",
-        ]}
+        description={`${entries.length} entries written so far.`}
+      />
+      <JournalExplorer
+        entries={entries}
+        currentDayNumber={currentDayNumber}
+        existingDays={Array.from(existingDaysSet)}
       />
     </div>
   );
