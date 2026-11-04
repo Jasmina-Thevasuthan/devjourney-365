@@ -1,22 +1,21 @@
-import { Map } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { StageStub } from "@/components/stage-stub";
+import { RoadmapExplorer } from "@/components/roadmap/roadmap-explorer";
+import { getCurriculumDays } from "@/lib/curriculum-data";
+import { PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
 
-export default function RoadmapPage() {
+export const dynamic = "force-dynamic";
+
+export default async function RoadmapPage() {
+  const days = await getCurriculumDays();
+  const completedCount = days.filter((d) => d.progressStatus === "completed").length;
+
   return (
     <div>
-      <PageHeader title="365-Day Roadmap" description="The complete curriculum, phase by phase, week by week." />
-      <StageStub
-        icon={Map}
+      <PageHeader
         title="365-Day Roadmap"
-        stage={4}
-        whatItWillDo={[
-          "Browse all 12 phases and 52 weeks of the curriculum",
-          "See every day's topic, objectives, and estimated time",
-          "Track completion status day by day",
-          "Jump directly into any day's learning page",
-        ]}
+        description={`${days.length} of ${PROGRAM_LENGTH_DAYS} days written so far · ${completedCount} completed. Click any day to see its full plan.`}
       />
+      <RoadmapExplorer days={days} />
     </div>
   );
 }

@@ -23,6 +23,76 @@ export type Database = {
   };
   public: {
     Tables: {
+      curriculum_days: {
+        Row: {
+          assignment_description: string;
+          assignment_title: string;
+          completion_criteria: NonNullable<Json>;
+          concepts: NonNullable<Json>;
+          created_at: string;
+          day_number: number;
+          day_type: string;
+          deliverable: string;
+          difficulty: string;
+          estimated_minutes: number;
+          exercises: NonNullable<Json>;
+          objectives: NonNullable<Json>;
+          phase_number: number;
+          prerequisites: NonNullable<Json>;
+          resources: NonNullable<Json>;
+          self_assessment_questions: NonNullable<Json>;
+          subtopic: string | null;
+          tasks: NonNullable<Json>;
+          topic: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          assignment_description: string;
+          assignment_title: string;
+          completion_criteria?: NonNullable<Json>;
+          concepts?: NonNullable<Json>;
+          created_at?: string;
+          day_number: number;
+          day_type: string;
+          deliverable: string;
+          difficulty: string;
+          estimated_minutes: number;
+          exercises?: NonNullable<Json>;
+          objectives?: NonNullable<Json>;
+          phase_number: number;
+          prerequisites?: NonNullable<Json>;
+          resources?: NonNullable<Json>;
+          self_assessment_questions?: NonNullable<Json>;
+          subtopic?: string | null;
+          tasks?: NonNullable<Json>;
+          topic: string;
+          updated_at?: string;
+        };
+        Update: {
+          assignment_description?: string;
+          assignment_title?: string;
+          completion_criteria?: NonNullable<Json>;
+          concepts?: NonNullable<Json>;
+          created_at?: string;
+          day_number?: number;
+          day_type?: string;
+          deliverable?: string;
+          difficulty?: string;
+          estimated_minutes?: number;
+          exercises?: NonNullable<Json>;
+          objectives?: NonNullable<Json>;
+          phase_number?: number;
+          prerequisites?: NonNullable<Json>;
+          resources?: NonNullable<Json>;
+          self_assessment_questions?: NonNullable<Json>;
+          subtopic?: string | null;
+          tasks?: NonNullable<Json>;
+          topic?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       daily_progress: {
         Row: {
           actual_minutes: number;

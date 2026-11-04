@@ -1,0 +1,1369 @@
+{
+  "phaseNumber": 1,
+  "title": "JavaScript Foundations",
+  "focus": "Programming fundamentals and problem-solving",
+  "startDay": 1,
+  "endDay": 30,
+  "days": [
+    {
+      "dayNumber": 1,
+      "dayType": "learning",
+      "topic": "Setting Up Your Developer Environment",
+      "subtopic": "VS Code, Node.js, and the terminal",
+      "objectives": [
+        "Install and configure VS Code and Node.js on your computer",
+        "Understand what a code editor, a runtime, and a terminal each do",
+        "Run your first JavaScript file from the terminal",
+        "Create and organize a project folder you will use for this entire course"
+      ],
+      "concepts": [
+        "What a text editor vs. an IDE is",
+        "What Node.js is and why it lets JavaScript run outside a browser",
+        "Basic terminal navigation (cd, ls/dir, mkdir)",
+        "What a file extension (.js) tells the computer"
+      ],
+      "tasks": [
+        "Install Visual Studio Code from the official site",
+        "Install Node.js (LTS version) and confirm it with `node -v` in the terminal",
+        "Install the Prettier and ESLint extensions in VS Code (configured later)",
+        "Create a folder named devjourney-365-practice for all daily practice files",
+        "Open that folder in VS Code and create a file called day01.js",
+        "Write console.log(\"Hello, DevJourney!\"); in that file",
+        "Run the file from the VS Code terminal using node day01.js"
+      ],
+      "exercises": [
+        "Print your name, today's date, and your main goal for this program using three separate console.log statements",
+        "Use the terminal to create a folder structure: practice/day01, practice/day02 (practice navigating with cd and mkdir)"
+      ],
+      "assignmentTitle": "Day 1 Setup Journal",
+      "assignmentDescription": "Write a short day01.js file that prints: your name, the date you started, and one sentence about why you are learning to code. Take a screenshot of the terminal output showing the file running successfully.",
+      "deliverable": "A working day01.js file plus a terminal screenshot showing it ran without errors.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "resources": [
+        { "title": "Node.js Downloads", "type": "docs", "url": "https://nodejs.org/en/download" },
+        { "title": "VS Code Documentation", "type": "docs", "url": "https://code.visualstudio.com/docs" }
+      ],
+      "completionCriteria": [
+        "VS Code and Node.js are both installed and verified with version commands",
+        "day01.js runs successfully from the terminal with no errors",
+        "The practice folder structure exists and is organized"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I open a terminal and navigate to a folder without help?",
+        "Do I understand the difference between my code editor and Node.js?",
+        "Could I explain to a friend what `node day01.js` does?"
+      ]
+    },
+    {
+      "dayNumber": 2,
+      "dayType": "learning",
+      "topic": "How JavaScript Runs, and Your First Variables",
+      "subtopic": "let, const, and the JavaScript engine",
+      "objectives": [
+        "Explain in simple words how a computer reads and runs JavaScript code line by line",
+        "Declare variables correctly using let and const",
+        "Understand when to use let versus const",
+        "Avoid the most common beginner variable mistakes"
+      ],
+      "concepts": [
+        "The JavaScript engine reads code top to bottom, one statement at a time",
+        "Variables are named boxes that store a value in memory",
+        "let allows reassignment; const does not",
+        "Variable naming rules and camelCase convention"
+      ],
+      "tasks": [
+        "Read about how JavaScript executes code step by step",
+        "Declare 5 variables using let and 5 using const, giving each a clear, descriptive name",
+        "Try reassigning a const variable and read the error message carefully",
+        "Rewrite 5 badly-named variables (e.g. x, data1) with clear camelCase names",
+        "Use console.log to print each variable and its current value"
+      ],
+      "exercises": [
+        "Create variables for a 'digital business card': name, role, yearsOfExperience, isLookingForWork. Print them as a readable sentence.",
+        "Write a small script that intentionally tries to reassign a const, then fix the bug by changing it to let (only where reassignment is genuinely needed)"
+      ],
+      "assignmentTitle": "Digital Business Card",
+      "assignmentDescription": "Build a day02.js file that stores your name, current role or goal, and three things you want to learn this year in well-named variables, then prints them as a neatly formatted introduction using console.log.",
+      "deliverable": "A day02.js file that prints a 4-6 line personal introduction built entirely from variables.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 1: Dev environment setup"],
+      "resources": [
+        { "title": "MDN: let", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let" },
+        { "title": "MDN: const", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const" }
+      ],
+      "completionCriteria": [
+        "All variables use let or const (no var)",
+        "Variable names are descriptive and in camelCase",
+        "The script runs with no errors and prints a clear introduction"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between let and const in my own words?",
+        "Do I understand why the const reassignment error happened?",
+        "Are my variable names something another person could understand without asking me?"
+      ]
+    },
+    {
+      "dayNumber": 3,
+      "dayType": "learning",
+      "topic": "Data Types and Operators",
+      "subtopic": "Strings, numbers, booleans, and doing math in code",
+      "objectives": [
+        "Identify JavaScript's core data types: string, number, boolean",
+        "Use arithmetic operators (+, -, *, /, %) correctly",
+        "Use comparison operators (===, !==, >, <) correctly",
+        "Combine strings and variables using template literals"
+      ],
+      "concepts": [
+        "Primitive data types: string, number, boolean, undefined, null",
+        "The typeof operator",
+        "Arithmetic and the remainder/modulo operator (%)",
+        "Template literals with backticks and ${}",
+        "Strict equality (===) vs loose equality (==)"
+      ],
+      "tasks": [
+        "Use typeof on at least 5 different values and predict the result before running it",
+        "Practice all arithmetic operators on pairs of numbers, including %",
+        "Rewrite 3 string concatenations (using +) as template literals",
+        "Compare values using === and == and note where they differ",
+        "Build a tiny script that calculates and prints the area and perimeter of a rectangle"
+      ],
+      "exercises": [
+        "Write a script that takes a price and a tax rate (as variables) and prints the total cost using a template literal",
+        "Write a script that checks whether a number is even or odd using the % operator and prints a true/false result"
+      ],
+      "assignmentTitle": "Mini Calculator Script",
+      "assignmentDescription": "Write day03.js that declares two numbers, then prints the result of adding, subtracting, multiplying, dividing, and finding the remainder of those two numbers, each on its own clearly labeled line using template literals.",
+      "deliverable": "A day03.js file showing all five arithmetic results, each labeled (e.g. 'Sum: 15').",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 2: Variables"],
+      "resources": [
+        { "title": "MDN: JavaScript data types", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures" },
+        { "title": "MDN: Expressions and operators", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators" }
+      ],
+      "completionCriteria": [
+        "All five arithmetic operations are correct and clearly labeled",
+        "Template literals are used instead of string concatenation",
+        "The script runs without errors"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I predict what typeof will return for a string, number, and boolean?",
+        "Do I know when to use === instead of ==?",
+        "Can I write a template literal without looking it up?"
+      ]
+    },
+    {
+      "dayNumber": 4,
+      "dayType": "practice",
+      "topic": "Type Conversion and Practice Problems",
+      "subtopic": "Turning strings into numbers (and back) on purpose",
+      "objectives": [
+        "Convert strings to numbers and numbers to strings on purpose",
+        "Recognize and avoid accidental type coercion bugs",
+        "Solve small logic problems using only what you've learned so far (Days 1-3)"
+      ],
+      "concepts": [
+        "Explicit conversion: Number(), String(), parseInt(), parseFloat()",
+        "Implicit coercion (e.g. \"5\" + 1 vs \"5\" - 1)",
+        "NaN and how to detect it with isNaN()"
+      ],
+      "tasks": [
+        "Convert 5 numeric strings to numbers using Number() and parseInt(), and compare the results",
+        "Deliberately write 3 lines of code that cause coercion bugs, predict the output, then run them to check",
+        "Solve 5 short practice problems using only variables, operators, and type conversion (no loops/conditionals yet)",
+        "Keep a short written note in your journal about one coercion surprise you found"
+      ],
+      "exercises": [
+        "Write a script that takes a string like \"42\" and a number like 8, converts correctly, and prints their sum as a number (not concatenated text)",
+        "Write a script that checks if a value is NaN after a conversion and prints a clear message"
+      ],
+      "assignmentTitle": "Type Conversion Practice Set",
+      "assignmentDescription": "Complete day04.js with 5 short code snippets, each demonstrating a correct type conversion with a comment explaining why the conversion was necessary.",
+      "deliverable": "A day04.js file with 5 labeled, working type-conversion examples and comments.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 3: Data types and operators"],
+      "resources": [
+        { "title": "MDN: Type conversion", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures" }
+      ],
+      "completionCriteria": [
+        "At least 5 correct, working type conversion examples",
+        "Each example has a short comment explaining the 'why'",
+        "No leftover bugs from unintentional coercion"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between Number(\"5\") and \"5\" + 1?",
+        "Do I know what NaN means and one way to check for it?",
+        "Which coercion surprised me the most today, and why?"
+      ]
+    },
+    {
+      "dayNumber": 5,
+      "dayType": "learning",
+      "topic": "Making Decisions with Conditionals",
+      "subtopic": "if, else if, else, and switch",
+      "objectives": [
+        "Write if/else if/else statements to control program flow",
+        "Use logical operators (&&, ||, !) to combine conditions",
+        "Choose between if/else and switch appropriately"
+      ],
+      "concepts": [
+        "Boolean logic and truthy/falsy values",
+        "if, else if, else structure",
+        "Logical AND (&&), OR (||), NOT (!)",
+        "switch statements and when they're a better fit than long if/else chains"
+      ],
+      "tasks": [
+        "Write an if/else chain that labels a number as negative, zero, or positive",
+        "Write a script using && and || to check multiple conditions at once (e.g. age and ticket type)",
+        "Convert one of your if/else chains into an equivalent switch statement",
+        "List 5 truthy and 5 falsy values from memory, then verify them in code"
+      ],
+      "exercises": [
+        "Write a script that takes a test score and prints a letter grade (A/B/C/D/F) using if/else if",
+        "Write a script that decides if someone can ride a roller coaster based on height AND age using &&"
+      ],
+      "assignmentTitle": "Grade Band Checker",
+      "assignmentDescription": "Write day05.js that takes a numeric score (as a variable) and prints the correct letter grade using clear if/else if/else logic, with comments explaining each boundary.",
+      "deliverable": "A day05.js file that correctly grades at least 5 different test scores you manually set and re-run.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 3: Data types and operators"],
+      "resources": [
+        { "title": "MDN: if...else", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else" },
+        { "title": "MDN: switch", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch" }
+      ],
+      "completionCriteria": [
+        "The grading logic correctly handles at least 5 test cases",
+        "Logical operators are used correctly at least once",
+        "Code includes comments explaining each condition"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain truthy and falsy in my own words?",
+        "Do I know when a switch statement is a better choice than if/else?",
+        "Did my grade checker handle edge cases (like exactly 90) correctly?"
+      ]
+    },
+    {
+      "dayNumber": 6,
+      "dayType": "project",
+      "topic": "Project: Personal Information Program (Part 1)",
+      "subtopic": "Combining variables, data types, and conditionals",
+      "objectives": [
+        "Apply everything from Days 1-5 in one small real program",
+        "Practice planning a program before writing code",
+        "Build the first half of a personal information program"
+      ],
+      "concepts": [
+        "Program planning: breaking a goal into small steps before coding",
+        "Combining variables, template literals, and conditionals in one program"
+      ],
+      "tasks": [
+        "Plan on paper (or in a comment block) what your Personal Information Program will ask for and print",
+        "Create variables for name, age, city, favorite language to learn, and one fun fact",
+        "Use a conditional to print a different message depending on age (e.g. a milestone message)",
+        "Print all the information as a neatly formatted, multi-line profile using template literals",
+        "Commit your progress to a local git-tracked folder (git init if you haven't already) — this is your first commit of the course"
+      ],
+      "exercises": [
+        "Add at least one calculated value to your profile (e.g. years until a goal, or age in months)"
+      ],
+      "assignmentTitle": "Personal Information Program (Part 1)",
+      "assignmentDescription": "Build the first working version of project01.js: it should declare all required variables, use at least one conditional, and print a clean personal profile to the console.",
+      "deliverable": "A working project01.js file plus your first git commit message.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 5: Conditionals"],
+      "resources": [
+        { "title": "MDN: JavaScript Guide", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" }
+      ],
+      "completionCriteria": [
+        "project01.js runs without errors",
+        "At least one conditional changes what gets printed",
+        "The output is neatly formatted and easy to read",
+        "Work is committed to git for the first time"
+      ],
+      "selfAssessmentQuestions": [
+        "Did planning before coding make this easier or harder?",
+        "Is my output something I'd be comfortable showing someone else?",
+        "What was the trickiest part of combining everything I've learned so far?"
+      ]
+    },
+    {
+      "dayNumber": 7,
+      "dayType": "review",
+      "topic": "Project: Personal Information Program (Part 2) + Week 1 Review",
+      "subtopic": "Polishing your first project and reviewing Week 1",
+      "objectives": [
+        "Finish and polish the Personal Information Program",
+        "Review everything learned in Week 1",
+        "Reflect honestly on what is solid and what needs more practice"
+      ],
+      "concepts": [
+        "Code readability and formatting",
+        "Self-review as a learning habit"
+      ],
+      "tasks": [
+        "Reread your project01.js and improve variable names, spacing, and comments",
+        "Add one more conditional branch you didn't think of on Day 6",
+        "Re-run and fix any bugs you find",
+        "Push your project folder to a new GitHub repository (create a free GitHub account if you don't have one)",
+        "Write a short Week 1 journal entry: what you learned, what was hardest, what you'll review again"
+      ],
+      "exercises": [
+        "Re-solve one Day 3 or Day 5 practice exercise from memory, without looking at your old answer first"
+      ],
+      "assignmentTitle": "Week 1 Wrap-Up",
+      "assignmentDescription": "Finalize project01.js, push it to a public GitHub repository named 'devjourney-365', and write a short Week 1 reflection covering what you learned and what felt difficult.",
+      "deliverable": "A GitHub repository link containing project01.js, plus a written Week 1 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 6: Personal Information Program (Part 1)"],
+      "resources": [
+        { "title": "GitHub Docs: Creating a repository", "type": "docs", "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" }
+      ],
+      "completionCriteria": [
+        "project01.js is polished, bug-free, and well-commented",
+        "The project is pushed to a public GitHub repository",
+        "A genuine Week 1 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "What is the one Week 1 topic I feel least confident about?",
+        "Could I rebuild this project from scratch without help?",
+        "Am I keeping pace with the 3-hour daily schedule?"
+      ]
+    },
+    {
+      "dayNumber": 8,
+      "dayType": "learning",
+      "topic": "Repeating Actions with Loops",
+      "subtopic": "for, while, and do-while loops",
+      "objectives": [
+        "Write for loops to repeat an action a known number of times",
+        "Write while loops to repeat an action until a condition is false",
+        "Avoid infinite loops"
+      ],
+      "concepts": [
+        "for loop anatomy: initialization, condition, increment",
+        "while vs do-while",
+        "break and continue",
+        "Common infinite loop mistakes"
+      ],
+      "tasks": [
+        "Write a for loop that prints numbers 1 to 20",
+        "Write a for loop that prints only even numbers from 1 to 50",
+        "Write a while loop that counts down from 10 to 1",
+        "Deliberately write an infinite loop, run it, and practice stopping it (Ctrl+C in terminal), then fix it",
+        "Use break to stop a loop early once a condition is met"
+      ],
+      "exercises": [
+        "Write a loop that sums all numbers from 1 to 100 and prints the total",
+        "Write a loop that prints a simple multiplication table (1x1 to 1x10) for a chosen number"
+      ],
+      "assignmentTitle": "Loop Practice Set",
+      "assignmentDescription": "Write day08.js containing four separate loops: counting up, counting down, summing numbers 1-100, and a multiplication table for a number of your choice. Label each section clearly.",
+      "deliverable": "A day08.js file with four clearly labeled, working loop examples.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 5: Conditionals"],
+      "resources": [
+        { "title": "MDN: for", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for" },
+        { "title": "MDN: while", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/while" }
+      ],
+      "completionCriteria": [
+        "All four loop examples run correctly",
+        "No infinite loops remain in the final file",
+        "break or continue is used at least once correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why an infinite loop happens?",
+        "Do I know the difference between break and continue?",
+        "Could I write a for loop from memory without checking notes?"
+      ]
+    },
+    {
+      "dayNumber": 9,
+      "dayType": "practice",
+      "topic": "Nested Loops and Loop Patterns",
+      "subtopic": "Loops inside loops, and solving pattern problems",
+      "objectives": [
+        "Write nested loops (a loop inside another loop)",
+        "Use nested loops to build simple visual patterns",
+        "Practice tracing through loop execution step by step"
+      ],
+      "concepts": [
+        "How an outer loop and inner loop interact",
+        "Tracing code execution with pen and paper or comments"
+      ],
+      "tasks": [
+        "Write a nested loop that prints a 5x5 grid of asterisks",
+        "Write a nested loop that prints a right triangle pattern of numbers (1 / 1 2 / 1 2 3 / ...)",
+        "Trace through one of your nested loops line by line in comments, predicting each output before running it",
+        "Build a full multiplication table (1-10 by 1-10) using nested loops"
+      ],
+      "exercises": [
+        "Modify your 5x5 grid to become a hollow square (only the border is filled)",
+        "Write a nested loop that finds and prints all pairs of numbers between 1 and 5 that add up to 6"
+      ],
+      "assignmentTitle": "Pattern Printer",
+      "assignmentDescription": "Write day09.js that uses nested loops to print: a solid square, a number triangle, and a full 10x10 multiplication table, each clearly labeled.",
+      "deliverable": "A day09.js file producing three distinct, correct nested-loop patterns.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 8: Loops"],
+      "resources": [
+        { "title": "MDN: for", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for" }
+      ],
+      "completionCriteria": [
+        "All three patterns print correctly",
+        "Code is free of infinite loops",
+        "At least one pattern was modified beyond the basic version"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I explain, step by step, how the outer and inner loop work together?",
+        "Did tracing the code by hand help me understand it better?",
+        "What was the hardest pattern to get right, and why?"
+      ]
+    },
+    {
+      "dayNumber": 10,
+      "dayType": "learning",
+      "topic": "Writing Reusable Code with Functions",
+      "subtopic": "Function declarations, parameters, and return values",
+      "objectives": [
+        "Write function declarations with parameters",
+        "Understand the difference between a parameter and an argument",
+        "Use the return keyword to send a value back from a function"
+      ],
+      "concepts": [
+        "Function declaration syntax",
+        "Parameters vs arguments",
+        "return vs console.log inside a function",
+        "Why functions help avoid repeating code (DRY principle)"
+      ],
+      "tasks": [
+        "Rewrite 3 of your earlier scripts (e.g. the grade checker) as functions you can call with different inputs",
+        "Write a function that takes two numbers and returns their sum",
+        "Write a function with a default parameter value",
+        "Write a function that returns a boolean (true/false) based on a condition",
+        "Call each function multiple times with different arguments and print the results"
+      ],
+      "exercises": [
+        "Write an isEven(number) function that returns true or false",
+        "Write a calculateArea(width, height) function and use it to calculate the area of 3 different rectangles"
+      ],
+      "assignmentTitle": "Function Toolbox",
+      "assignmentDescription": "Write day10.js containing at least 5 well-named, reusable functions (including isEven and calculateArea), each called at least twice with different inputs to prove they work.",
+      "deliverable": "A day10.js file with 5+ working, reusable functions and example calls.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 5: Conditionals", "Day 8: Loops"],
+      "resources": [
+        { "title": "MDN: Functions", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions" }
+      ],
+      "completionCriteria": [
+        "At least 5 functions are defined and correctly use parameters and return",
+        "Each function is called more than once with different inputs",
+        "No function uses console.log where return would be correct instead"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between return and console.log inside a function?",
+        "Do I understand what a default parameter does?",
+        "Could I turn any repeated code I see into a function now?"
+      ]
+    },
+    {
+      "dayNumber": 11,
+      "dayType": "learning",
+      "topic": "Scope and How JavaScript Organizes Variables",
+      "subtopic": "Global scope, function scope, block scope, and hoisting",
+      "objectives": [
+        "Explain the difference between global, function, and block scope",
+        "Predict where a variable is and isn't accessible",
+        "Understand what hoisting means for let, const, and function declarations"
+      ],
+      "concepts": [
+        "Global scope vs local scope",
+        "Block scope with let/const (curly braces)",
+        "Hoisting basics (why you can call a function before it's defined, but not a let/const variable)",
+        "The 'temporal dead zone', introduced simply"
+      ],
+      "tasks": [
+        "Write a script that defines a variable inside a function and try to access it outside — observe the error",
+        "Write a script with the same variable name in two different scopes and predict which one wins",
+        "Call a function before its declaration in the file and observe that it still works",
+        "Try the same with a const variable and observe the different behavior",
+        "Write 3 sentences in your own words explaining scope to a beginner"
+      ],
+      "exercises": [
+        "Write a function with a local variable that shadows (has the same name as) a global variable, and predict the printed value before running",
+        "Explain in a comment why block-scoped loop variables behave more predictably than older-style variables"
+      ],
+      "assignmentTitle": "Scope Explainer",
+      "assignmentDescription": "Write day11.js with 3 small code examples demonstrating global scope, function scope, and block scope, each with a comment explaining what is happening and why.",
+      "deliverable": "A day11.js file with 3 clearly commented scope examples, plus your own-words explanation of scope.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 10: Functions"],
+      "resources": [
+        { "title": "MDN: Scope", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope" }
+      ],
+      "completionCriteria": [
+        "All three scope examples run and demonstrate the concept correctly",
+        "Comments clearly explain what is happening in each example",
+        "Your own-words explanation is accurate and in simple English"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I predict whether a variable is accessible in a given spot without running the code?",
+        "Do I understand why hoisting lets me call a function early but not a const variable?",
+        "What scope mistake have I probably made without realizing it before today?"
+      ]
+    },
+    {
+      "dayNumber": 12,
+      "dayType": "practice",
+      "topic": "Arrow Functions and Problem-Solving Practice",
+      "subtopic": "Writing shorter functions with arrow syntax",
+      "objectives": [
+        "Convert regular functions into arrow functions",
+        "Know when arrow functions are a good fit",
+        "Solve mixed practice problems using functions, loops, and conditionals together"
+      ],
+      "concepts": [
+        "Arrow function syntax and shorthand forms",
+        "Implicit return in single-expression arrow functions",
+        "Arrow functions as a style choice, not a replacement for every function"
+      ],
+      "tasks": [
+        "Rewrite 5 of your Day 10 functions as arrow functions",
+        "Practice the shorthand single-line arrow function form where it makes sense",
+        "Solve 5 mixed review problems combining loops, conditionals, and functions from this week",
+        "Time yourself solving one problem, then review your solution for cleanliness"
+      ],
+      "exercises": [
+        "Write an arrow function double = (n) => n * 2 and use it inside a loop to print the doubles of numbers 1-10",
+        "Rebuild your Day 5 grade checker as a function, then as an arrow function"
+      ],
+      "assignmentTitle": "Arrow Function Refactor",
+      "assignmentDescription": "Write day12.js that takes at least 5 functions from earlier in the week and rewrites them as arrow functions, keeping their behavior identical. Include a short comment noting which style you now prefer and why.",
+      "deliverable": "A day12.js file with 5 correctly converted arrow functions and a short preference note.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 10: Functions"],
+      "resources": [
+        { "title": "MDN: Arrow functions", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions" }
+      ],
+      "completionCriteria": [
+        "All converted functions behave identically to their original versions",
+        "At least one function uses the implicit single-line return form correctly",
+        "Mixed review problems are solved correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Do I understand when NOT to use an arrow function (we'll revisit this with objects later)?",
+        "Which of this week's topics do I need to revisit before moving on?",
+        "Am I getting faster at solving small problems than I was on Day 8?"
+      ]
+    },
+    {
+      "dayNumber": 13,
+      "dayType": "project",
+      "topic": "Project: Command-Line Calculator (Part 1)",
+      "subtopic": "Combining functions, conditionals, and loops into one tool",
+      "objectives": [
+        "Plan and build a working calculator program",
+        "Practice structuring a program around functions"
+      ],
+      "concepts": [
+        "Program structure: separating logic into small, testable functions"
+      ],
+      "tasks": [
+        "Plan the calculator: what operations will it support (add, subtract, multiply, divide, modulo)?",
+        "Write a separate function for each operation (add, subtract, multiply, divide, modulo)",
+        "Write a function that takes an operation name and two numbers, and calls the right operation function (using if/else or switch)",
+        "Handle the divide-by-zero case with a clear message instead of letting it print Infinity silently",
+        "Test your calculator by calling it with at least 8 different combinations of numbers and operations"
+      ],
+      "exercises": [
+        "Add a 'power' (exponent) operation to your calculator"
+      ],
+      "assignmentTitle": "Command-Line Calculator (Part 1)",
+      "assignmentDescription": "Build project02.js: a calculator that supports add, subtract, multiply, divide, and modulo through separate functions, dispatched by an operation-picker function, with divide-by-zero handled gracefully.",
+      "deliverable": "A working project02.js file tested with at least 8 operation/number combinations.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 10: Functions", "Day 5: Conditionals"],
+      "resources": [
+        { "title": "MDN: switch", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch" }
+      ],
+      "completionCriteria": [
+        "All five operations work correctly",
+        "Divide-by-zero is handled with a clear message, not a silent Infinity",
+        "The operation-picker function correctly routes to each operation function"
+      ],
+      "selfAssessmentQuestions": [
+        "Did breaking the calculator into small functions make it easier to build?",
+        "What edge case almost broke my calculator?",
+        "Could I add a new operation easily without rewriting everything?"
+      ]
+    },
+    {
+      "dayNumber": 14,
+      "dayType": "assessment",
+      "topic": "Project: Command-Line Calculator (Part 2) + Week 2 Assessment",
+      "subtopic": "Polishing the calculator and testing your Week 2 skills",
+      "objectives": [
+        "Finish and polish the calculator project",
+        "Demonstrate Week 2 skills (loops, functions, scope) in a short self-assessment"
+      ],
+      "concepts": [
+        "Testing a program against edge cases",
+        "Honest self-assessment as part of professional growth"
+      ],
+      "tasks": [
+        "Add input validation to your calculator (what happens if a 'number' argument isn't actually a number?)",
+        "Refactor any duplicated code in your calculator into shared helper functions",
+        "Push the finished calculator to your GitHub repository with a clear commit message",
+        "Complete the Week 2 self-assessment: solve 3 short new problems (one loop, one function, one scope question) without referring to past answers",
+        "Grade your own self-assessment honestly using the completion criteria below, and note anything you'll revisit"
+      ],
+      "exercises": [
+        "Add a simple repeated-menu loop that lets you run multiple calculations in a row (bonus challenge, not required)"
+      ],
+      "assignmentTitle": "Week 2 Assessment: Calculator + Skills Check",
+      "assignmentDescription": "Submit your finished, pushed project02.js along with your 3 self-assessment problem solutions and an honest note on what you'd score yourself (Excellent/Strong/Acceptable/Needs Revision) and why.",
+      "deliverable": "A finished calculator on GitHub, 3 self-assessment solutions, and a self-graded note.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 13: Calculator (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "The calculator handles invalid input without crashing",
+        "Code duplication has been reduced through helper functions",
+        "The project is pushed to GitHub with a clear commit message",
+        "All 3 self-assessment problems are attempted honestly"
+      ],
+      "selfAssessmentQuestions": [
+        "Which Week 2 topic (loops, functions, or scope) is my weakest, honestly?",
+        "What would I score myself this week, and why?",
+        "What's one thing I'll review again before Week 3?"
+      ]
+    },
+    {
+      "dayNumber": 15,
+      "dayType": "learning",
+      "topic": "Storing Lists of Data with Arrays",
+      "subtopic": "Creating, indexing, and changing arrays",
+      "objectives": [
+        "Create arrays and access items by index",
+        "Add, remove, and change items in an array",
+        "Understand zero-based indexing"
+      ],
+      "concepts": [
+        "Array literal syntax []",
+        "Zero-based indexing and .length",
+        "push, pop, shift, unshift",
+        "Arrays are mutable (changing them doesn't create a new one)"
+      ],
+      "tasks": [
+        "Create an array of 5 favorite foods and print each one using its index",
+        "Use push and pop to add and remove items, printing the array after each change",
+        "Use shift and unshift and compare their effect to push/pop",
+        "Write a loop that prints every item in an array using its index and .length",
+        "Deliberately try to access an index that doesn't exist and observe the result (undefined)"
+      ],
+      "exercises": [
+        "Create an array of 10 numbers and write a loop that prints only the numbers at even indexes",
+        "Write a function getLastItem(array) that returns the last item of any array using .length"
+      ],
+      "assignmentTitle": "Array Basics Practice",
+      "assignmentDescription": "Write day15.js that builds an array of at least 6 items, demonstrates push/pop/shift/unshift, and includes a loop that prints the array with each item's index clearly labeled.",
+      "deliverable": "A day15.js file demonstrating all core array operations with labeled output.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 8: Loops"],
+      "resources": [
+        { "title": "MDN: Array", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" }
+      ],
+      "completionCriteria": [
+        "The array is correctly modified using all four methods (push/pop/shift/unshift)",
+        "The loop correctly prints every item with its index",
+        "The undefined-index behavior is demonstrated and explained in a comment"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain zero-based indexing to someone new to coding?",
+        "Do I know the difference between push/pop and shift/unshift without checking?",
+        "What happens if I access an index past the end of the array, and why?"
+      ]
+    },
+    {
+      "dayNumber": 16,
+      "dayType": "learning",
+      "topic": "Array Methods: forEach, map, and filter",
+      "subtopic": "Looping over arrays the modern way",
+      "objectives": [
+        "Use forEach to run code for every item in an array",
+        "Use map to create a new array by transforming every item",
+        "Use filter to create a new array with only matching items"
+      ],
+      "concepts": [
+        "forEach vs a regular for loop",
+        "map always returns a new array of the same length",
+        "filter always returns a new array of items that pass a test",
+        "Callback functions as arguments"
+      ],
+      "tasks": [
+        "Rewrite 2 of your Day 15 for loops using forEach instead",
+        "Use map to create a new array of doubled numbers from an existing array",
+        "Use filter to create a new array containing only even numbers from a list",
+        "Combine map and filter in one script and compare the order of results",
+        "Write a short note comparing forEach, map, and filter in your own words"
+      ],
+      "exercises": [
+        "Given an array of prices, use map to create a new array with 10% tax added to each price",
+        "Given an array of words, use filter to create a new array containing only words longer than 4 letters"
+      ],
+      "assignmentTitle": "Array Methods Practice Set",
+      "assignmentDescription": "Write day16.js with at least 2 examples each of forEach, map, and filter, applied to arrays you create yourself (not copy-pasted from the lesson).",
+      "deliverable": "A day16.js file with 6+ working examples across forEach, map, and filter.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 15: Arrays", "Day 10: Functions"],
+      "resources": [
+        { "title": "MDN: Array.prototype.map", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map" },
+        { "title": "MDN: Array.prototype.filter", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter" }
+      ],
+      "completionCriteria": [
+        "map correctly transforms every item and returns a new array",
+        "filter correctly returns only matching items",
+        "forEach is used at least once in place of a manual for loop"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain why map always returns the same length array but filter might not?",
+        "Do I understand what a callback function is doing inside map/filter/forEach?",
+        "Which of the three methods do I find most natural to use so far?"
+      ]
+    },
+    {
+      "dayNumber": 17,
+      "dayType": "practice",
+      "topic": "More Array Methods and Problem Solving",
+      "subtopic": "find, includes, sort, and reduce (introduction)",
+      "objectives": [
+        "Use find and includes to search arrays",
+        "Use sort to order an array",
+        "Get a first, gentle introduction to reduce"
+      ],
+      "concepts": [
+        "find returns the first matching item (or undefined)",
+        "includes returns true/false",
+        "sort's default behavior (and why it can surprise you with numbers)",
+        "reduce builds a single value from an array (sum, count, etc.), introduced simply"
+      ],
+      "tasks": [
+        "Use find to locate a specific item in an array",
+        "Use includes to check if a value exists in an array",
+        "Sort an array of numbers and observe the default (string-based) sort behavior, then fix it with a compare function",
+        "Use reduce to calculate the sum of an array of numbers, with each step explained in a comment",
+        "Solve 3 mixed array problems using any methods learned this week"
+      ],
+      "exercises": [
+        "Use reduce to find the maximum number in an array (without using Math.max, for practice)",
+        "Use sort with a compare function to sort an array of numbers from largest to smallest"
+      ],
+      "assignmentTitle": "Array Power Tools",
+      "assignmentDescription": "Write day17.js demonstrating find, includes, sort (with a correct compare function), and reduce (to calculate a sum), each with a clear comment explaining what it does.",
+      "deliverable": "A day17.js file with correct, commented examples of find, includes, sort, and reduce.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 16: Array methods"],
+      "resources": [
+        { "title": "MDN: Array.prototype.reduce", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce" },
+        { "title": "MDN: Array.prototype.sort", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort" }
+      ],
+      "completionCriteria": [
+        "sort correctly orders numbers using a compare function",
+        "reduce correctly calculates a sum from an array",
+        "All examples are commented clearly enough for future-you to understand"
+      ],
+      "selfAssessmentQuestions": [
+        "Why does sorting numbers without a compare function sometimes give a wrong-looking order?",
+        "Can I explain reduce in my own words, even if it still feels a little new?",
+        "Which array method from this week do I want more practice with?"
+      ]
+    },
+    {
+      "dayNumber": 18,
+      "dayType": "learning",
+      "topic": "Functions as Values and Introduction to Callbacks",
+      "subtopic": "Passing functions into other functions",
+      "objectives": [
+        "Understand that functions in JavaScript can be stored in variables and passed around",
+        "Write a function that accepts another function as a parameter",
+        "Recognize callback functions in map/filter/forEach as an application of this idea"
+      ],
+      "concepts": [
+        "First-class functions",
+        "Callback functions: a function passed as an argument to be called later",
+        "Named functions vs anonymous functions vs arrow functions as callbacks"
+      ],
+      "tasks": [
+        "Store a function in a variable and call it through that variable",
+        "Write your own higher-order function repeat(action, times) that calls action a given number of times",
+        "Rewrite one of your Day 16 map/filter examples using a named function instead of an inline arrow function as the callback, and compare readability",
+        "Write a function applyDiscount(price, discountFunction) where discountFunction is passed in",
+        "Explain in your own words why map/filter/forEach all take a callback"
+      ],
+      "exercises": [
+        "Write a greetSomeone(name, greetingFunction) function where greetingFunction decides the exact wording",
+        "Build a tiny example: a function onComplete(task, callback) that runs task, then calls callback with a 'done' message"
+      ],
+      "assignmentTitle": "Callback Practice",
+      "assignmentDescription": "Write day18.js implementing repeat(action, times) and applyDiscount(price, discountFunction), each called with at least two different functions passed in to prove the pattern works generically.",
+      "deliverable": "A day18.js file with working higher-order functions and multiple callback examples.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 16: Array methods", "Day 10: Functions"],
+      "resources": [
+        { "title": "MDN: Callback function", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function" }
+      ],
+      "completionCriteria": [
+        "repeat(action, times) correctly calls the passed-in function the right number of times",
+        "applyDiscount works correctly with at least two different discount functions",
+        "A clear explanation of 'why callbacks' is included as a comment"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I now explain what's really happening inside array.map(callback)?",
+        "Could I write a basic higher-order function without looking at today's examples?",
+        "Where might I use this pattern in a real project later?"
+      ]
+    },
+    {
+      "dayNumber": 19,
+      "dayType": "practice",
+      "topic": "Combining Arrays and Functions: Practice Day",
+      "subtopic": "Mixed problem solving using everything from Week 3",
+      "objectives": [
+        "Combine arrays, array methods, and functions to solve realistic small problems",
+        "Build confidence tackling a problem without being told which method to use"
+      ],
+      "concepts": [
+        "Choosing the right array method for a given problem",
+        "Breaking a word problem into smaller coding steps"
+      ],
+      "tasks": [
+        "Solve: given an array of student scores, write a function that returns only the passing scores (>=50) using filter",
+        "Solve: given an array of product prices, write a function that returns the total cost using reduce",
+        "Solve: given an array of names, write a function that returns a new array with each name in uppercase, using map",
+        "Solve: given an array of numbers, write a function that returns true if any number is negative, using the some() method",
+        "Review your solutions and rewrite the least confident one a second way"
+      ],
+      "exercises": [
+        "Combine two of today's problems into one script: filter an array, then map the result, then reduce it to a single total"
+      ],
+      "assignmentTitle": "Week 3 Mixed Problem Set",
+      "assignmentDescription": "Submit day19.js solving all 4 practice problems as named, reusable functions, plus the combined filter-map-reduce chain exercise.",
+      "deliverable": "A day19.js file with 5 correct, well-named functions solving realistic array problems.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 17: More array methods", "Day 18: Functions as values"],
+      "resources": [
+        { "title": "MDN: Array.prototype.some", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some" }
+      ],
+      "completionCriteria": [
+        "All 4 problems are solved correctly as functions",
+        "The combined filter-map-reduce chain produces the correct final value",
+        "At least one solution was deliberately rewritten a second way"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I choosing the right array method more quickly than I was on Day 15?",
+        "Which problem took the longest to figure out, and why?",
+        "Could I explain my filter-map-reduce chain step by step to someone else?"
+      ]
+    },
+    {
+      "dayNumber": 20,
+      "dayType": "project",
+      "topic": "Project: Grade Calculator (Part 1)",
+      "subtopic": "Processing a list of scores with arrays and functions",
+      "objectives": [
+        "Plan and build a program that processes a list of student scores",
+        "Apply array methods and functions to a realistic small dataset"
+      ],
+      "concepts": [
+        "Processing collections of data: a core programming task"
+      ],
+      "tasks": [
+        "Plan the Grade Calculator: it should take an array of scores and report the average, highest, lowest, and a letter grade for each score",
+        "Write a function that calculates the average of an array of scores (using reduce)",
+        "Write a function that finds the highest and lowest scores",
+        "Reuse or rewrite your Day 5 letter-grade logic as a function, then use map to apply it to the whole array",
+        "Print a clean summary report: average, highest, lowest, and each score with its letter grade"
+      ],
+      "exercises": [
+        "Add a function that counts how many students passed (score >= 50) using filter and .length"
+      ],
+      "assignmentTitle": "Grade Calculator (Part 1)",
+      "assignmentDescription": "Build project03.js that takes an array of at least 10 scores and prints a full report: average, highest, lowest, pass count, and each score's letter grade.",
+      "deliverable": "A working project03.js producing a complete grade report for a sample class of scores.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 17: More array methods", "Day 5: Conditionals"],
+      "resources": [],
+      "completionCriteria": [
+        "Average, highest, and lowest are all calculated correctly",
+        "Each score is correctly mapped to a letter grade",
+        "The report output is clean and easy to read"
+      ],
+      "selfAssessmentQuestions": [
+        "Did reusing my Day 5 grading logic save time, or did I need to change it a lot?",
+        "Which array method ended up being the most useful for this project?",
+        "Is my report something a teacher could actually use?"
+      ]
+    },
+    {
+      "dayNumber": 21,
+      "dayType": "review",
+      "topic": "Project: Grade Calculator (Part 2) + Week 3 Review",
+      "subtopic": "Polishing the grade calculator and reviewing Week 3",
+      "objectives": [
+        "Finish and polish the Grade Calculator",
+        "Review arrays, array methods, and functions-as-values from Week 3"
+      ],
+      "concepts": [
+        "Edge case handling (e.g. an empty array of scores)"
+      ],
+      "tasks": [
+        "Handle the edge case of an empty scores array (what should average/highest/lowest show?)",
+        "Refactor your report-printing code into its own function for cleanliness",
+        "Push the Grade Calculator to GitHub with a clear commit message",
+        "Re-solve one Week 3 problem (Day 16, 17, or 19) from memory to check retention",
+        "Write a short Week 3 reflection: what clicked, what's still fuzzy"
+      ],
+      "exercises": [
+        "Add a feature that prints the names of the top 3 scoring students (if you track names alongside scores)"
+      ],
+      "assignmentTitle": "Week 3 Wrap-Up",
+      "assignmentDescription": "Finish and push project03.js with edge-case handling, re-solve one earlier array problem from memory, and write a Week 3 reflection.",
+      "deliverable": "A finished, pushed Grade Calculator plus a Week 3 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 20: Grade Calculator (Part 1)"],
+      "resources": [],
+      "completionCriteria": [
+        "The empty-array edge case is handled without crashing",
+        "The project is pushed to GitHub",
+        "A genuine Week 3 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Which Week 3 skill (arrays, array methods, or callbacks) do I feel most confident in?",
+        "What would make me more confident with the ones I'm not sure about?",
+        "Am I still comfortable with the 3-hour daily schedule, or do I need to adjust?"
+      ]
+    },
+    {
+      "dayNumber": 22,
+      "dayType": "learning",
+      "topic": "Storing Structured Data with Objects",
+      "subtopic": "Object properties, methods, and this",
+      "objectives": [
+        "Create objects using object literal syntax",
+        "Access and update object properties using dot and bracket notation",
+        "Add a method (function) to an object and understand what this refers to inside it"
+      ],
+      "concepts": [
+        "Object literal syntax { key: value }",
+        "Dot notation vs bracket notation",
+        "Adding, updating, and deleting properties",
+        "Methods: functions stored as object properties",
+        "this inside a regular method, kept simple for now"
+      ],
+      "tasks": [
+        "Create an object representing yourself (name, age, skills array, isLearning boolean)",
+        "Access and print 3 properties using dot notation and the same 3 using bracket notation",
+        "Add a new property after the object is created, then update an existing one",
+        "Add a method introduce() to your object that uses this to print a sentence about itself",
+        "Delete one property and confirm it's gone"
+      ],
+      "exercises": [
+        "Create an object representing a product (name, price, inStock) and write a method getFormattedPrice() on it",
+        "Create an object representing a simple bank account (balance) with deposit(amount) and withdraw(amount) methods that update this.balance"
+      ],
+      "assignmentTitle": "Object Basics Practice",
+      "assignmentDescription": "Write day22.js with at least 2 objects, each having 3+ properties and at least one method using this, demonstrating dot notation, bracket notation, and property updates.",
+      "deliverable": "A day22.js file with 2 well-structured objects, each with a working method.",
+      "estimatedMinutes": 180,
+      "difficulty": "beginner",
+      "prerequisites": ["Day 10: Functions"],
+      "resources": [
+        { "title": "MDN: Working with objects", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects" }
+      ],
+      "completionCriteria": [
+        "Both dot and bracket notation are used correctly",
+        "At least one method correctly uses this to access the object's own data",
+        "Properties are added, updated, and deleted successfully"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain what this refers to inside my introduce() method?",
+        "Do I know when I'd use bracket notation instead of dot notation?",
+        "Could I design a simple object to represent something from my own life?"
+      ]
+    },
+    {
+      "dayNumber": 23,
+      "dayType": "learning",
+      "topic": "Nested Objects and JSON",
+      "subtopic": "Objects inside objects, arrays of objects, and JSON format",
+      "objectives": [
+        "Create and access nested objects (objects inside objects)",
+        "Create and loop through arrays of objects",
+        "Understand what JSON is and convert between objects and JSON text"
+      ],
+      "concepts": [
+        "Nested object access (e.g. person.address.city)",
+        "Arrays of objects as a very common real-world data shape",
+        "JSON.stringify and JSON.parse",
+        "Why JSON is used to send data between programs"
+      ],
+      "tasks": [
+        "Create a nested object: a person with an address object inside it, with city and country properties",
+        "Access a deeply nested property (e.g. person.address.city) and update it",
+        "Create an array of 5 objects (e.g. 5 books with title/author/year) and loop through it with forEach, printing each book",
+        "Use JSON.stringify to turn one of your objects into a JSON string and print it",
+        "Use JSON.parse to turn a JSON string back into an object and access a property from it"
+      ],
+      "exercises": [
+        "Use filter on your array of book objects to find all books published after a certain year",
+        "Use map on your array of book objects to create a new array of just the titles"
+      ],
+      "assignmentTitle": "Nested Data Practice",
+      "assignmentDescription": "Write day23.js with a nested object (at least 2 levels deep) and an array of at least 5 objects, including one JSON.stringify/JSON.parse round-trip and one array method applied to the array of objects.",
+      "deliverable": "A day23.js file with nested objects, an array of objects, and a working JSON round-trip.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 22: Objects", "Day 16: Array methods"],
+      "resources": [
+        { "title": "MDN: JSON", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON" }
+      ],
+      "completionCriteria": [
+        "The nested property is accessed and updated correctly",
+        "The array of objects is looped through and at least one array method is applied to it",
+        "JSON.stringify and JSON.parse are both used correctly"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I read and understand a deeply nested object without getting confused?",
+        "Do I understand why JSON looks almost identical to a JavaScript object, but isn't quite the same thing?",
+        "Could I design a data shape (array of objects) for a small app idea of my own?"
+      ]
+    },
+    {
+      "dayNumber": 24,
+      "dayType": "learning",
+      "topic": "Debugging Like a Professional",
+      "subtopic": "Reading error messages and using devtools/debugger effectively",
+      "objectives": [
+        "Read and understand a JavaScript error message and stack trace",
+        "Use console.log strategically to narrow down a bug",
+        "Use the Node.js/VS Code debugger to step through code"
+      ],
+      "concepts": [
+        "Anatomy of an error message: error type, message, and line number",
+        "Common error types: SyntaxError, TypeError, ReferenceError",
+        "Strategic console.log placement ('binary search' debugging)",
+        "Breakpoints and step-through debugging in VS Code"
+      ],
+      "tasks": [
+        "Intentionally write 3 different buggy scripts (one SyntaxError, one TypeError, one ReferenceError), read each error message carefully, and fix them",
+        "Take a working script from this week and add console.log statements to trace a variable's value through a loop",
+        "Set up the VS Code debugger for a Node.js file and set a breakpoint",
+        "Step through a function line by line using the debugger, watching how variables change",
+        "Write a short 'bug report to myself' describing one real bug you hit this week and how you found it"
+      ],
+      "exercises": [
+        "Take a script with a deliberately wrong loop condition (causing an off-by-one error) and use the debugger to find exactly where it goes wrong"
+      ],
+      "assignmentTitle": "Debugging Journal",
+      "assignmentDescription": "Write day24.js containing 3 intentionally broken snippets (with their original error messages saved as comments) and their fixed versions, plus a short written bug report describing a real debugging session using the VS Code debugger.",
+      "deliverable": "A day24.js file with 3 bug-and-fix pairs, plus a written bug report.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 10: Functions", "Day 8: Loops"],
+      "resources": [
+        { "title": "VS Code: Debugging", "type": "docs", "url": "https://code.visualstudio.com/docs/editor/debugging" },
+        { "title": "MDN: Error", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error" }
+      ],
+      "completionCriteria": [
+        "All 3 bugs are correctly identified, explained, and fixed",
+        "The VS Code debugger was actually used with at least one breakpoint",
+        "The bug report clearly explains the debugging process, not just the fix"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I less scared of error messages than I was a week ago?",
+        "Did using the debugger find the bug faster than console.log alone?",
+        "What's my go-to first step now when something breaks?"
+      ]
+    },
+    {
+      "dayNumber": 25,
+      "dayType": "learning",
+      "topic": "Handling Errors on Purpose",
+      "subtopic": "try/catch, throw, and writing resilient code",
+      "objectives": [
+        "Use try/catch to handle errors without crashing the program",
+        "Use throw to create your own custom errors",
+        "Decide when to handle an error versus let it crash loudly"
+      ],
+      "concepts": [
+        "try/catch/finally structure",
+        "throw and the Error object",
+        "Defensive coding: checking inputs before using them",
+        "Not over-using try/catch to hide real bugs"
+      ],
+      "tasks": [
+        "Wrap a risky operation (e.g. JSON.parse on possibly-invalid text) in try/catch and print a friendly message on failure",
+        "Write a function that throws a custom error if given invalid input (e.g. a negative number where only positive makes sense)",
+        "Catch that custom error where the function is called, and print a helpful message instead of crashing",
+        "Add input validation with throw to one of your Week 4 functions so far",
+        "Write a short note on when you would NOT want to silently catch an error"
+      ],
+      "exercises": [
+        "Write a safeDivide(a, b) function that throws a custom error for division by zero, then is called inside a try/catch"
+      ],
+      "assignmentTitle": "Resilient Functions",
+      "assignmentDescription": "Write day25.js with at least 2 functions that validate their inputs using throw, and 2 call sites that handle those errors gracefully using try/catch, printing friendly messages instead of crashing.",
+      "deliverable": "A day25.js file demonstrating throw and try/catch working together correctly.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 24: Debugging", "Day 10: Functions"],
+      "resources": [
+        { "title": "MDN: try...catch", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch" }
+      ],
+      "completionCriteria": [
+        "At least 2 functions correctly throw custom errors on bad input",
+        "try/catch correctly prevents the program from crashing",
+        "Error messages are clear and helpful, not generic"
+      ],
+      "selfAssessmentQuestions": [
+        "Can I explain the difference between a bug I should fix and an error I should catch at runtime?",
+        "Do I understand what happens if a throw isn't caught anywhere?",
+        "Where in a future project might I want to add input validation like this?"
+      ]
+    },
+    {
+      "dayNumber": 26,
+      "dayType": "practice",
+      "topic": "Problem-Solving Fundamentals",
+      "subtopic": "Breaking problems down before writing any code",
+      "objectives": [
+        "Practice breaking a word problem into smaller steps before coding",
+        "Write pseudocode for a problem before implementing it",
+        "Solve problems using a repeatable process rather than guessing"
+      ],
+      "concepts": [
+        "The 4-step process: understand, plan, code, review",
+        "Pseudocode as a planning tool",
+        "Why starting to code immediately often wastes time on hard problems"
+      ],
+      "tasks": [
+        "Pick 3 problems you haven't seen before and for each: write the problem in your own words, then write pseudocode, then implement it",
+        "Compare how long each step took versus just diving into code",
+        "Review your Day 13 calculator and Day 20 grade calculator plans — were they similar to today's process?",
+        "Write a short personal 'problem-solving checklist' you can reuse going forward"
+      ],
+      "exercises": [
+        "Solve the classic FizzBuzz problem (print 1 to 100, but 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for both) using the understand-plan-code-review process, writing pseudocode first"
+      ],
+      "assignmentTitle": "Problem-Solving Process Journal",
+      "assignmentDescription": "Write day26.js solving FizzBuzz and 2 other problems of your choice, each preceded by a pseudocode comment block, plus a short personal problem-solving checklist you can reuse.",
+      "deliverable": "A day26.js file with 3 solved problems (each with pseudocode first) and a personal checklist.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 8: Loops", "Day 5: Conditionals"],
+      "resources": [],
+      "completionCriteria": [
+        "FizzBuzz is solved correctly for numbers 1 to 100",
+        "Each problem has a pseudocode comment block written before the code",
+        "A genuine personal problem-solving checklist is included"
+      ],
+      "selfAssessmentQuestions": [
+        "Did writing pseudocode first actually make coding faster or slower for me?",
+        "What's the first question I should ask myself when I see a new problem?",
+        "Am I more confident facing an unfamiliar problem today than on Day 1?"
+      ]
+    },
+    {
+      "dayNumber": 27,
+      "dayType": "project",
+      "topic": "Project: Number Guessing Game (Part 1)",
+      "subtopic": "Combining objects, loops, conditionals, and error handling",
+      "objectives": [
+        "Plan and build a number guessing game",
+        "Apply objects, loops, and error handling together in one project"
+      ],
+      "concepts": [
+        "Using Math.random() and Math.floor() to generate a random number",
+        "Combining multiple concepts into a cohesive small program"
+      ],
+      "tasks": [
+        "Plan the game: computer picks a random number in a range, player guesses, game gives 'higher'/'lower'/'correct' feedback, and tracks number of attempts",
+        "Write a function to generate a random whole number within a range using Math.random() and Math.floor()",
+        "Use an object to track game state (secretNumber, attempts, isOver)",
+        "Write a loop that keeps accepting guesses (simulate guesses with an array of pre-set numbers) until correct or a max attempt count is reached",
+        "Add validation with try/catch for invalid 'guesses' (e.g. a guess that isn't a number)"
+      ],
+      "exercises": [
+        "Add difficulty levels (easy/medium/hard) that change the number range and max attempts"
+      ],
+      "assignmentTitle": "Number Guessing Game (Part 1)",
+      "assignmentDescription": "Build project04.js: a working number guessing game using an object for game state, a loop for guesses, and validation for bad input, tested with at least one pre-set array of guesses that wins and one that runs out of attempts.",
+      "deliverable": "A working project04.js demonstrating both a winning and a losing game run.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 22: Objects", "Day 25: Error handling"],
+      "resources": [
+        { "title": "MDN: Math.random()", "type": "docs", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random" }
+      ],
+      "completionCriteria": [
+        "The random number generator correctly stays within the chosen range",
+        "The game correctly reports higher/lower/correct feedback",
+        "Invalid guesses are handled without crashing the game"
+      ],
+      "selfAssessmentQuestions": [
+        "Did planning the game state as an object make the logic clearer?",
+        "What edge case (e.g. guessing the same number twice) did I not think of until testing?",
+        "How would I add real keyboard input to this later?"
+      ]
+    },
+    {
+      "dayNumber": 28,
+      "dayType": "assessment",
+      "topic": "Project: Number Guessing Game (Part 2) + Week 4 Assessment",
+      "subtopic": "Polishing the game and assessing Week 4 skills",
+      "objectives": [
+        "Finish and polish the Number Guessing Game",
+        "Demonstrate Week 4 skills (objects, debugging, error handling, problem-solving) in a self-assessment"
+      ],
+      "concepts": [
+        "Final polish: naming, comments, and removing leftover debug code"
+      ],
+      "tasks": [
+        "Clean up any leftover console.log debugging statements from Day 27",
+        "Add a difficulty level feature if you didn't finish it on Day 27",
+        "Push the finished game to GitHub with a clear commit message",
+        "Complete the Week 4 self-assessment: solve one object problem, one debugging/error-handling problem, and one FizzBuzz-style problem, all new, without referring to past answers",
+        "Grade yourself honestly using the grading bands (90-100 Excellent, 80-89 Strong, 70-79 Acceptable, below 70 Needs Revision) and write one sentence justifying your score"
+      ],
+      "exercises": [
+        "Write a short README.md for your game explaining how it works"
+      ],
+      "assignmentTitle": "Week 4 Assessment: Number Guessing Game + Skills Check",
+      "assignmentDescription": "Submit the finished, pushed project04.js with a README.md, plus your 3 new self-assessment solutions and an honest self-graded score with justification.",
+      "deliverable": "A finished game on GitHub with documentation, 3 self-assessment solutions, and a self-graded score.",
+      "estimatedMinutes": 180,
+      "difficulty": "intermediate",
+      "prerequisites": ["Day 27: Number Guessing Game (Part 1)"],
+      "resources": [
+        { "title": "GitHub Docs: About READMEs", "type": "docs", "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" }
+      ],
+      "completionCriteria": [
+        "The game is fully working, polished, and pushed to GitHub with a README",
+        "All 3 new self-assessment problems are attempted honestly",
+        "A self-graded score is given with a genuine one-sentence justification"
+      ],
+      "selfAssessmentQuestions": [
+        "Looking back at Week 4, what moved from 'confusing' to 'makes sense' for me?",
+        "Is my self-graded score something I can defend if someone asked why?",
+        "What's one thing about objects or error handling I still want more practice with?"
+      ]
+    },
+    {
+      "dayNumber": 29,
+      "dayType": "project",
+      "topic": "Project: Simple Expense Calculator",
+      "subtopic": "A capstone project combining everything from Phase 1",
+      "objectives": [
+        "Build one final project that combines variables, functions, arrays, objects, loops, conditionals, and error handling",
+        "Practice working independently with less step-by-step guidance"
+      ],
+      "concepts": [
+        "Pulling together a full month of separate skills into one cohesive program"
+      ],
+      "tasks": [
+        "Plan an Expense Calculator: it should store a list of expense objects (description, amount, category), then calculate total spending, spending by category, and the single largest expense",
+        "Create an array of at least 10 expense objects covering at least 3 categories",
+        "Write a function to calculate total spending using reduce",
+        "Write a function to calculate spending grouped by category (an object where keys are category names)",
+        "Write a function to find the single largest expense using sort or a manual comparison loop",
+        "Add input validation: throw an error if an expense has a negative amount, and handle it with try/catch when adding expenses",
+        "Print a clean summary report of everything"
+      ],
+      "exercises": [
+        "Add a function that returns only expenses above a certain amount, using filter"
+      ],
+      "assignmentTitle": "Simple Expense Calculator (Capstone)",
+      "assignmentDescription": "Build project05.js, a complete expense calculator with at least 10 sample expenses, correct totals, category breakdown, largest-expense detection, and input validation, finished with a clean printed report.",
+      "deliverable": "A working project05.js producing a full, correct expense report, pushed to GitHub.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 22: Objects", "Day 17: More array methods", "Day 25: Error handling"],
+      "resources": [],
+      "completionCriteria": [
+        "Total spending and category breakdown are both calculated correctly",
+        "The largest expense is correctly identified",
+        "Negative amounts are rejected with a clear error instead of corrupting the totals",
+        "The project is pushed to GitHub"
+      ],
+      "selfAssessmentQuestions": [
+        "Could I have built this project in Week 1, or did I genuinely need everything from this month?",
+        "Which part of Phase 1 am I leaning on the most here?",
+        "What would I add to this project if I had one more day?"
+      ]
+    },
+    {
+      "dayNumber": 30,
+      "dayType": "assessment",
+      "topic": "Phase 1 Assessment and Reflection",
+      "subtopic": "Proving what you've learned and getting ready for Phase 2",
+      "objectives": [
+        "Demonstrate overall Phase 1 competence through a mixed assessment",
+        "Reflect honestly on 30 days of consistent learning",
+        "Prepare your portfolio and LinkedIn update for Phase 1"
+      ],
+      "concepts": [
+        "Phase-gate assessment: proving readiness before moving to new material",
+        "Learning in public: sharing real progress, not polished perfection"
+      ],
+      "tasks": [
+        "Complete a mixed Phase 1 assessment: solve 5 new problems covering variables/types, conditionals/loops, functions, arrays, and objects, without referring to old solutions",
+        "Grade your own assessment honestly against the grading bands, and note any topic that needs revision before Phase 2",
+        "Review all 5 Phase 1 projects on GitHub: make sure each has a clear README and runs correctly",
+        "Organize your GitHub profile: pin your devjourney-365 repository if possible, and make sure your 5 projects are easy to find",
+        "Draft your Week 1 LinkedIn post (see LinkedIn Studio) celebrating finishing Phase 1, based only on what you actually built this month",
+        "Write a full Phase 1 reflection: what you learned, what was hardest, what surprised you, and what you're looking forward to in Phase 2 (TypeScript & web foundations)"
+      ],
+      "exercises": [
+        "Re-solve the FizzBuzz problem from Day 26 completely from memory as a quick confidence check"
+      ],
+      "assignmentTitle": "Phase 1 Final Assessment and Reflection",
+      "assignmentDescription": "Complete the 5-problem mixed assessment, self-grade honestly, tidy your GitHub, and write a full Phase 1 reflection covering what you learned and what's next.",
+      "deliverable": "5 solved assessment problems, a self-graded score, a tidied GitHub profile, and a written Phase 1 reflection.",
+      "estimatedMinutes": 180,
+      "difficulty": "advanced",
+      "prerequisites": ["Day 29: Simple Expense Calculator"],
+      "resources": [],
+      "completionCriteria": [
+        "All 5 mixed assessment problems are attempted honestly",
+        "A self-graded score is given with genuine justification",
+        "All 5 Phase 1 projects are organized and working on GitHub",
+        "A complete, honest Phase 1 reflection has been written"
+      ],
+      "selfAssessmentQuestions": [
+        "Am I genuinely ready for Phase 2, or are there Phase 1 gaps I should close first?",
+        "What is the single project from this month I'm most proud of, and why?",
+        "Did I keep up a sustainable pace, or do I need to adjust my schedule going into Phase 2?"
+      ]
+    }
+  ]
+}
