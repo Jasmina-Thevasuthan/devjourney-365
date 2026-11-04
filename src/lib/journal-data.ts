@@ -57,3 +57,11 @@ export async function getExistingJournalDays(): Promise<Set<number>> {
   const { data } = await supabase.from("learning_journal").select("day_number").eq("user_id", user.id);
   return new Set((data ?? []).map((d) => d.day_number));
 }
+
+/** Topic for every day, not just ones with a journal entry — needed so a brand-new entry's
+ * sheet can show the real topic before anything has been saved. */
+export async function getAllDayTopics(): Promise<Map<number, string>> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("curriculum_days").select("day_number, topic");
+  return new Map((data ?? []).map((d) => [d.day_number, d.topic]));
+}

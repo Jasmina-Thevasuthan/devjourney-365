@@ -216,6 +216,79 @@ export type Database = {
           },
         ];
       };
+      github_repos: {
+        Row: {
+          branch: string | null;
+          commit_url: string | null;
+          created_at: string;
+          deployment_url: string | null;
+          description: string | null;
+          id: string;
+          linked_project_id: string | null;
+          pr_url: string | null;
+          readme_complete: boolean;
+          repo_name: string;
+          repo_url: string | null;
+          screenshot_paths: NonNullable<Json>;
+          status: string;
+          tests_complete: boolean;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          branch?: string | null;
+          commit_url?: string | null;
+          created_at?: string;
+          deployment_url?: string | null;
+          description?: string | null;
+          id?: string;
+          linked_project_id?: string | null;
+          pr_url?: string | null;
+          readme_complete?: boolean;
+          repo_name: string;
+          repo_url?: string | null;
+          screenshot_paths?: NonNullable<Json>;
+          status?: string;
+          tests_complete?: boolean;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          branch?: string | null;
+          commit_url?: string | null;
+          created_at?: string;
+          deployment_url?: string | null;
+          description?: string | null;
+          id?: string;
+          linked_project_id?: string | null;
+          pr_url?: string | null;
+          readme_complete?: boolean;
+          repo_name?: string;
+          repo_url?: string | null;
+          screenshot_paths?: NonNullable<Json>;
+          status?: string;
+          tests_complete?: boolean;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "github_repos_linked_project_id_fkey";
+            columns: ["linked_project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "github_repos_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       learning_journal: {
         Row: {
           ai_assistance: string | null;

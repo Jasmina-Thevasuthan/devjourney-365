@@ -1,21 +1,24 @@
-import { FolderGit2 } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { StageStub } from "@/components/stage-stub";
+import { ReposGrid } from "@/components/github/repos-grid";
+import { getGithubRepos, getProjectOptions } from "@/lib/github-repos-data";
 
-export default function GitHubPortfolioPage() {
+export const dynamic = "force-dynamic";
+
+export default async function GitHubPortfolioPage() {
+  const [repos, projectOptions] = await Promise.all([getGithubRepos(), getProjectOptions()]);
+  const complete = repos.filter((r) => r.status === "complete").length;
+
   return (
     <div>
-      <PageHeader title="GitHub Portfolio" description="Your public body of work, tracked in one place." />
-      <StageStub
-        icon={FolderGit2}
+      <PageHeader
         title="GitHub Portfolio"
-        stage={8}
-        whatItWillDo={[
-          "Track every repository: README completion, tests, deployment URL, screenshots",
-          "Link repos back to the projects and assignments that produced them",
-          "A running, shareable portfolio of real shipped work",
-        ]}
+        description={
+          repos.length > 0
+            ? `${complete} of ${repos.length} repositories complete.`
+            : "Your public body of work, tracked in one place."
+        }
       />
+      <ReposGrid repos={repos} projectOptions={projectOptions} />
     </div>
   );
 }

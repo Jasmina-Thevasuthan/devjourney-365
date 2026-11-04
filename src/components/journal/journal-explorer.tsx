@@ -22,10 +22,12 @@ export function JournalExplorer({
   entries,
   currentDayNumber,
   existingDays,
+  dayTopics,
 }: {
   entries: JournalEntry[];
   currentDayNumber: number;
   existingDays: number[];
+  dayTopics: [number, string][];
 }) {
   const [search, setSearch] = React.useState("");
   const [dialogOpen, setDialogOpen] = React.useState(false);
@@ -34,6 +36,7 @@ export function JournalExplorer({
   const [sheetOpen, setSheetOpen] = React.useState(false);
 
   const existingSet = React.useMemo(() => new Set(existingDays), [existingDays]);
+  const topicByDay = React.useMemo(() => new Map(dayTopics), [dayTopics]);
 
   const filtered = React.useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -48,7 +51,7 @@ export function JournalExplorer({
   }, [entries, search]);
 
   const selectedEntry = React.useMemo(() => entries.find((e) => e.dayNumber === selectedDay) ?? null, [entries, selectedDay]);
-  const selectedTopic = selectedEntry?.topic ?? "";
+  const selectedTopic = selectedEntry?.topic ?? (selectedDay !== null ? (topicByDay.get(selectedDay) ?? "") : "");
 
   function openDay(day: number) {
     setSelectedDay(day);
