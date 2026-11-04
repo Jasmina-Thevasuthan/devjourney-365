@@ -252,6 +252,57 @@ export type Database = {
           },
         ];
       };
+      linkedin_posts: {
+        Row: {
+          created_at: string;
+          draft_content: string | null;
+          engagement_notes: string | null;
+          id: string;
+          image_paths: NonNullable<Json>;
+          published_at: string | null;
+          published_url: string | null;
+          status: string;
+          updated_at: string;
+          user_id: string;
+          week_number: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          draft_content?: string | null;
+          engagement_notes?: string | null;
+          id?: string;
+          image_paths?: NonNullable<Json>;
+          published_at?: string | null;
+          published_url?: string | null;
+          status?: string;
+          updated_at?: string;
+          user_id: string;
+          week_number: number;
+        };
+        Update: {
+          created_at?: string;
+          draft_content?: string | null;
+          engagement_notes?: string | null;
+          id?: string;
+          image_paths?: NonNullable<Json>;
+          published_at?: string | null;
+          published_url?: string | null;
+          status?: string;
+          updated_at?: string;
+          user_id?: string;
+          week_number?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "linkedin_posts_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -288,6 +339,69 @@ export type Database = {
           weekly_target_minutes?: number;
         };
         Relationships: [];
+      };
+      weekly_reviews: {
+        Row: {
+          ai_helped_with: string | null;
+          built: string | null;
+          copied_without_understanding: string | null;
+          created_at: string;
+          difficult: string | null;
+          id: string;
+          learned: string | null;
+          locked: boolean;
+          locked_at: string | null;
+          next_week_goals: string | null;
+          solved_independently: string | null;
+          to_revise: string | null;
+          updated_at: string;
+          user_id: string;
+          week_number: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          ai_helped_with?: string | null;
+          built?: string | null;
+          copied_without_understanding?: string | null;
+          created_at?: string;
+          difficult?: string | null;
+          id?: string;
+          learned?: string | null;
+          locked?: boolean;
+          locked_at?: string | null;
+          next_week_goals?: string | null;
+          solved_independently?: string | null;
+          to_revise?: string | null;
+          updated_at?: string;
+          user_id: string;
+          week_number: number;
+        };
+        Update: {
+          ai_helped_with?: string | null;
+          built?: string | null;
+          copied_without_understanding?: string | null;
+          created_at?: string;
+          difficult?: string | null;
+          id?: string;
+          learned?: string | null;
+          locked?: boolean;
+          locked_at?: string | null;
+          next_week_goals?: string | null;
+          solved_independently?: string | null;
+          to_revise?: string | null;
+          updated_at?: string;
+          user_id?: string;
+          week_number?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "weekly_reviews_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
       };
     };
     Views: {

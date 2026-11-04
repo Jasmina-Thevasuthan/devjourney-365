@@ -43,6 +43,17 @@ export type CurriculumDay = z.infer<typeof CurriculumDaySchema>;
 export type CurriculumPhaseFile = z.infer<typeof CurriculumPhaseFileSchema>;
 export type Resource = z.infer<typeof ResourceSchema>;
 
+export const TOTAL_WEEKS = 52;
+
+// 365 = 52*7 + 1, so day 365 is folded into week 52 (making it an 8-day finale week)
+// rather than spawning a lonely 53rd week — the program is specified as 52 weeks throughout
+// (Weekly Reviews, LinkedIn Studio), so this keeps every part of the app consistent.
 export function getWeekNumber(dayNumber: number): number {
-  return Math.ceil(dayNumber / 7);
+  return Math.min(Math.ceil(dayNumber / 7), TOTAL_WEEKS);
+}
+
+export function getWeekDayRange(weekNumber: number): { startDay: number; endDay: number } {
+  const startDay = (weekNumber - 1) * 7 + 1;
+  const endDay = weekNumber === TOTAL_WEEKS ? 365 : weekNumber * 7;
+  return { startDay, endDay };
 }

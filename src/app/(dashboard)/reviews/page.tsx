@@ -1,21 +1,22 @@
-import { CalendarCheck } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { StageStub } from "@/components/stage-stub";
+import { ReviewsExplorer } from "@/components/reviews/reviews-explorer";
+import { getAllWeekSummaries } from "@/lib/week-summary";
+import { getAllWeeklyReviews } from "@/lib/weekly-review-data";
 
-export default function WeeklyReviewsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function WeeklyReviewsPage() {
+  const [summaries, reviews] = await Promise.all([getAllWeekSummaries(), getAllWeeklyReviews()]);
+  const weeks = summaries.map((summary) => ({ ...summary, ...reviews.get(summary.weekNumber)! }));
+  const lockedCount = weeks.filter((w) => w.locked).length;
+
   return (
     <div>
-      <PageHeader title="Weekly Reviews" description="Reflect honestly, then lock it in as a permanent record." />
-      <StageStub
-        icon={CalendarCheck}
+      <PageHeader
         title="Weekly Reviews"
-        stage={7}
-        whatItWillDo={[
-          "A structured review for every one of the 52 weeks",
-          "What you learned, built, struggled with, solved independently, and used AI for",
-          "Locks as an immutable historical record once submitted",
-        ]}
+        description={`${lockedCount} of 52 weekly reviews locked in as a permanent record.`}
       />
+      <ReviewsExplorer weeks={weeks} />
     </div>
   );
 }
