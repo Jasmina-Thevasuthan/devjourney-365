@@ -3,8 +3,8 @@ import { cookies } from "next/headers";
 import type { Database } from "@/lib/supabase/types";
 
 /**
- * Server Component / Route Handler client, scoped to the signed-in user's session cookie.
- * Not usable yet for real auth (Stage 9 wires up sign-in) — use `adminClient` until then.
+ * Server Component / Route Handler / Server Action client, scoped to the signed-in user's
+ * session cookie. RLS (not application-level filtering) is the real enforcement here.
  */
 export async function createClient() {
   const cookieStore = await cookies();

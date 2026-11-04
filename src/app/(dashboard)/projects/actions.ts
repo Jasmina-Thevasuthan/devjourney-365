@@ -1,8 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import type { ProjectStatus, ProjectTask, ProjectMilestone } from "@/lib/projects-types";
+import type { Database } from "@/lib/supabase/types";
 
 function revalidateAfterChange() {
   revalidatePath("/projects");
@@ -15,24 +18,24 @@ function linesToArray(text: string): string[] {
     .filter(Boolean);
 }
 
-async function getProject(id: string) {
-  const supabase = createAdminClient();
-  const { data, error } = await supabase
-    .from("projects")
-    .select("*")
-    .eq("id", id)
-    .eq("user_id", DEMO_USER_ID)
-    .single();
+async function getContext() {
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  return { supabase, userId: user.id };
+}
+
+async function getProject(supabase: SupabaseClient<Database>, userId: string, id: string) {
+  const { data, error } = await supabase.from("projects").select("*").eq("id", id).eq("user_id", userId).single();
   if (error || !data) throw new Error("Project not found.");
   return data;
 }
 
 export async function createProjectAction(title: string): Promise<string> {
   if (!title.trim()) throw new Error("Give the project a title.");
-  const supabase = createAdminClient();
+  const { supabase, userId } = await getContext();
   const { data, error } = await supabase
     .from("projects")
-    .insert({ user_id: DEMO_USER_ID, title: title.trim() })
+    .insert({ user_id: userId, title: title.trim() })
     .select("id")
     .single();
   if (error || !data) throw new Error("Failed to create project.");
@@ -41,14 +44,14 @@ export async function createProjectAction(title: string): Promise<string> {
 }
 
 export async function deleteProjectAction(id: string) {
-  const supabase = createAdminClient();
-  await supabase.from("projects").delete().eq("id", id).eq("user_id", DEMO_USER_ID);
+  const { supabase, userId } = await getContext();
+  await supabase.from("projects").delete().eq("id", id).eq("user_id", userId);
   revalidateAfterChange();
 }
 
 export async function updateProjectStatusAction(id: string, status: ProjectStatus) {
-  const supabase = createAdminClient();
-  await supabase.from("projects").update({ status }).eq("id", id).eq("user_id", DEMO_USER_ID);
+  const { supabase, userId } = await getContext();
+  await supabase.from("projects").update({ status }).eq("id", id).eq("user_id", userId);
   revalidateAfterChange();
 }
 
@@ -68,7 +71,7 @@ export type ProjectDetailsInput = {
 };
 
 export async function updateProjectDetailsAction(id: string, input: ProjectDetailsInput) {
-  const supabase = createAdminClient();
+  const { supabase, userId } = await getContext();
   await supabase
     .from("projects")
     .update({
@@ -86,64 +89,64 @@ export async function updateProjectDetailsAction(id: string, input: ProjectDetai
       target_completion_date: input.targetCompletionDate,
     })
     .eq("id", id)
-    .eq("user_id", DEMO_USER_ID);
+    .eq("user_id", userId);
   revalidateAfterChange();
 }
 
 export async function addProjectTaskAction(id: string, text: string) {
   if (!text.trim()) return;
-  const row = await getProject(id);
+  const { supabase, userId } = await getContext();
+  const row = await getProject(supabase, userId, id);
   const tasks = ((row.tasks as ProjectTask[]) ?? []).concat({ text: text.trim(), completed: false });
-  const supabase = createAdminClient();
   await supabase.from("projects").update({ tasks }).eq("id", id);
   revalidateAfterChange();
 }
 
 export async function toggleProjectTaskAction(id: string, index: number) {
-  const row = await getProject(id);
+  const { supabase, userId } = await getContext();
+  const row = await getProject(supabase, userId, id);
   const tasks = [...((row.tasks as ProjectTask[]) ?? [])];
   if (!tasks[index]) return;
   tasks[index] = { ...tasks[index], completed: !tasks[index].completed };
-  const supabase = createAdminClient();
   await supabase.from("projects").update({ tasks }).eq("id", id);
   revalidateAfterChange();
 }
 
 export async function removeProjectTaskAction(id: string, index: number) {
-  const row = await getProject(id);
+  const { supabase, userId } = await getContext();
+  const row = await getProject(supabase, userId, id);
   const tasks = ((row.tasks as ProjectTask[]) ?? []).filter((_, i) => i !== index);
-  const supabase = createAdminClient();
   await supabase.from("projects").update({ tasks }).eq("id", id);
   revalidateAfterChange();
 }
 
 export async function addProjectMilestoneAction(id: string, text: string, targetDate: string | null) {
   if (!text.trim()) return;
-  const row = await getProject(id);
+  const { supabase, userId } = await getContext();
+  const row = await getProject(supabase, userId, id);
   const milestones = ((row.milestones as ProjectMilestone[]) ?? []).concat({
     text: text.trim(),
     targetDate,
     completed: false,
   });
-  const supabase = createAdminClient();
   await supabase.from("projects").update({ milestones }).eq("id", id);
   revalidateAfterChange();
 }
 
 export async function toggleProjectMilestoneAction(id: string, index: number) {
-  const row = await getProject(id);
+  const { supabase, userId } = await getContext();
+  const row = await getProject(supabase, userId, id);
   const milestones = [...((row.milestones as ProjectMilestone[]) ?? [])];
   if (!milestones[index]) return;
   milestones[index] = { ...milestones[index], completed: !milestones[index].completed };
-  const supabase = createAdminClient();
   await supabase.from("projects").update({ milestones }).eq("id", id);
   revalidateAfterChange();
 }
 
 export async function removeProjectMilestoneAction(id: string, index: number) {
-  const row = await getProject(id);
+  const { supabase, userId } = await getContext();
+  const row = await getProject(supabase, userId, id);
   const milestones = ((row.milestones as ProjectMilestone[]) ?? []).filter((_, i) => i !== index);
-  const supabase = createAdminClient();
   await supabase.from("projects").update({ milestones }).eq("id", id);
   revalidateAfterChange();
 }
@@ -152,11 +155,11 @@ export async function uploadProjectScreenshotAction(id: string, formData: FormDa
   const file = formData.get("file") as File | null;
   if (!file || file.size === 0) return;
 
-  const row = await getProject(id);
-  const supabase = createAdminClient();
+  const { supabase, userId } = await getContext();
+  const row = await getProject(supabase, userId, id);
 
   const extension = file.name.split(".").pop() ?? "png";
-  const path = `${DEMO_USER_ID}/project-${id}/${Date.now()}.${extension}`;
+  const path = `${userId}/project-${id}/${Date.now()}.${extension}`;
 
   const { error: uploadError } = await supabase.storage.from("screenshots").upload(path, file);
   if (uploadError) throw new Error(`Failed to upload screenshot: ${uploadError.message}`);
@@ -171,8 +174,8 @@ export async function uploadProjectScreenshotAction(id: string, formData: FormDa
 }
 
 export async function removeProjectScreenshotAction(id: string, path: string) {
-  const row = await getProject(id);
-  const supabase = createAdminClient();
+  const { supabase, userId } = await getContext();
+  const row = await getProject(supabase, userId, id);
 
   await supabase.storage.from("screenshots").remove([path]);
 

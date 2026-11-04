@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 
 export type JournalFields = {
   notes: string;
@@ -16,12 +17,13 @@ export type JournalFields = {
 };
 
 export async function saveJournalEntryAction(dayNumber: number, fields: JournalFields) {
-  const supabase = createAdminClient();
+  const user = await getCurrentUser();
+  const supabase = await createClient();
 
   const { data: existing } = await supabase
     .from("learning_journal")
     .select("id")
-    .eq("user_id", DEMO_USER_ID)
+    .eq("user_id", user.id)
     .eq("day_number", dayNumber)
     .maybeSingle();
 
@@ -40,14 +42,15 @@ export async function saveJournalEntryAction(dayNumber: number, fields: JournalF
   if (existing) {
     await supabase.from("learning_journal").update(payload).eq("id", existing.id);
   } else {
-    await supabase.from("learning_journal").insert({ user_id: DEMO_USER_ID, day_number: dayNumber, ...payload });
+    await supabase.from("learning_journal").insert({ user_id: user.id, day_number: dayNumber, ...payload });
   }
 
   revalidatePath("/journal");
 }
 
 export async function deleteJournalEntryAction(id: string) {
-  const supabase = createAdminClient();
-  await supabase.from("learning_journal").delete().eq("id", id).eq("user_id", DEMO_USER_ID);
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  await supabase.from("learning_journal").delete().eq("id", id).eq("user_id", user.id);
   revalidatePath("/journal");
 }

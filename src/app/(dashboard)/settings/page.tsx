@@ -1,22 +1,17 @@
-import { Settings } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { StageStub } from "@/components/stage-stub";
+import { SettingsForm } from "@/components/settings/settings-form";
+import { getProfile } from "@/lib/profile-data";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 
-export default function SettingsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function SettingsPage() {
+  const [profile, user] = await Promise.all([getProfile(), getCurrentUser()]);
+
   return (
     <div>
       <PageHeader title="Settings" description="Configure your program, targets, and account." />
-      <StageStub
-        icon={Settings}
-        title="Settings"
-        stage={9}
-        whatItWillDo={[
-          "Set your start date, daily and weekly study targets, and timezone",
-          "Switch themes and manage notification preferences",
-          "Sign in with Supabase authentication",
-          "Export your data",
-        ]}
-      />
+      <SettingsForm profile={profile} userEmail={user.email ?? ""} />
     </div>
   );
 }

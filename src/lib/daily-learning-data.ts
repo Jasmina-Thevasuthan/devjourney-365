@@ -1,5 +1,6 @@
 import "server-only";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import type { Resource } from "../../curriculum/schema";
 import { PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
 
@@ -65,20 +66,21 @@ const DEFAULT_PROGRESS: DailyLearningProgress = {
 };
 
 export async function getDailyLearningData(dayNumber: number): Promise<DailyLearningData> {
-  const supabase = createAdminClient();
+  const user = await getCurrentUser();
+  const supabase = await createClient();
 
   const [{ data: dayRow }, { data: progressRow }, { data: sessionRows }] = await Promise.all([
     supabase.from("curriculum_days").select("*").eq("day_number", dayNumber).maybeSingle(),
     supabase
       .from("daily_progress")
       .select("*")
-      .eq("user_id", DEMO_USER_ID)
+      .eq("user_id", user.id)
       .eq("day_number", dayNumber)
       .maybeSingle(),
     supabase
       .from("learning_sessions")
       .select("id, started_at, ended_at")
-      .eq("user_id", DEMO_USER_ID)
+      .eq("user_id", user.id)
       .eq("day_number", dayNumber)
       .is("ended_at", null),
   ]);

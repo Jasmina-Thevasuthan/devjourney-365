@@ -1,5 +1,6 @@
 import "server-only";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import { TOTAL_WEEKS } from "../../curriculum/schema";
 
 export type WeeklyReview = {
@@ -33,8 +34,9 @@ function emptyReview(weekNumber: number): WeeklyReview {
 }
 
 export async function getAllWeeklyReviews(): Promise<Map<number, WeeklyReview>> {
-  const supabase = createAdminClient();
-  const { data } = await supabase.from("weekly_reviews").select("*").eq("user_id", DEMO_USER_ID);
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  const { data } = await supabase.from("weekly_reviews").select("*").eq("user_id", user.id);
 
   const map = new Map<number, WeeklyReview>();
   for (let week = 1; week <= TOTAL_WEEKS; week++) {

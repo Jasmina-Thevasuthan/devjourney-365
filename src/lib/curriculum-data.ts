@@ -1,5 +1,6 @@
 import "server-only";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import { getWeekNumber } from "../../curriculum/schema";
 import type { Resource } from "../../curriculum/schema";
 
@@ -29,11 +30,12 @@ export type CurriculumDayDetail = {
 };
 
 export async function getCurriculumDays(): Promise<CurriculumDayDetail[]> {
-  const supabase = createAdminClient();
+  const user = await getCurrentUser();
+  const supabase = await createClient();
 
   const [{ data: days }, { data: progressRows }] = await Promise.all([
     supabase.from("curriculum_days").select("*").order("day_number", { ascending: true }),
-    supabase.from("daily_progress").select("day_number, status").eq("user_id", DEMO_USER_ID),
+    supabase.from("daily_progress").select("day_number, status").eq("user_id", user.id),
   ]);
 
   const progressByDay = new Map(progressRows?.map((row) => [row.day_number, row.status as ProgressStatus]) ?? []);

@@ -1,15 +1,17 @@
 import "server-only";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import type { Project, ProjectTask, ProjectMilestone } from "@/lib/projects-types";
 
 export type { Project, ProjectStatus, ProjectTask, ProjectMilestone } from "@/lib/projects-types";
 
 export async function getProjects(): Promise<Project[]> {
-  const supabase = createAdminClient();
+  const user = await getCurrentUser();
+  const supabase = await createClient();
   const { data } = await supabase
     .from("projects")
     .select("*")
-    .eq("user_id", DEMO_USER_ID)
+    .eq("user_id", user.id)
     .order("created_at", { ascending: true });
 
   return (data ?? []).map((row) => ({

@@ -1,6 +1,7 @@
 import "server-only";
 import { format, differenceInCalendarMonths, startOfMonth } from "date-fns";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import { getAllWeekSummaries, getCurrentWeekNumber } from "@/lib/week-summary";
 import { inferAssignmentCategory } from "@/lib/assignment-category";
 import { SKILLS_CATALOG } from "@/config/skills-catalog";
@@ -19,7 +20,8 @@ export type AnalyticsData = {
 };
 
 export async function getAnalyticsData(): Promise<AnalyticsData> {
-  const supabase = createAdminClient();
+  const user = await getCurrentUser();
+  const supabase = await createClient();
   const currentDayNumber = getCurrentDayNumber();
   const currentWeekNumber = getCurrentWeekNumber(currentDayNumber);
 
@@ -28,13 +30,13 @@ export async function getAnalyticsData(): Promise<AnalyticsData> {
       supabase
         .from("daily_progress")
         .select("day_number, actual_minutes")
-        .eq("user_id", DEMO_USER_ID)
+        .eq("user_id", user.id)
         .order("day_number", { ascending: true }),
-      supabase.from("skill_progress").select("level").eq("user_id", DEMO_USER_ID),
-      supabase.from("assignment_submissions").select("day_number, score").eq("user_id", DEMO_USER_ID).not("score", "is", null),
+      supabase.from("skill_progress").select("level").eq("user_id", user.id),
+      supabase.from("assignment_submissions").select("day_number, score").eq("user_id", user.id).not("score", "is", null),
       supabase.from("curriculum_days").select("day_number, phase_number, day_type, topic"),
-      supabase.from("projects").select("status").eq("user_id", DEMO_USER_ID),
-      supabase.from("linkedin_posts").select("status").eq("user_id", DEMO_USER_ID),
+      supabase.from("projects").select("status").eq("user_id", user.id),
+      supabase.from("linkedin_posts").select("status").eq("user_id", user.id),
     ]);
 
   // Daily hours: last 30 elapsed program days.

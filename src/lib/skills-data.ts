@@ -1,5 +1,6 @@
 import "server-only";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import { SKILLS_CATALOG, type SkillLevel, type SkillDefinition } from "@/config/skills-catalog";
 
 export type SkillWithProgress = SkillDefinition & {
@@ -8,8 +9,9 @@ export type SkillWithProgress = SkillDefinition & {
 };
 
 export async function getSkillsWithProgress(): Promise<SkillWithProgress[]> {
-  const supabase = createAdminClient();
-  const { data } = await supabase.from("skill_progress").select("*").eq("user_id", DEMO_USER_ID);
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  const { data } = await supabase.from("skill_progress").select("*").eq("user_id", user.id);
 
   const progressByKey = new Map(data?.map((row) => [row.skill_key, row]) ?? []);
 

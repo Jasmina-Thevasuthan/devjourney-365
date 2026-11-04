@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Flame, Menu, Settings, User } from "lucide-react";
+import { Flame, LogOut, Menu, Settings, User } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,14 +19,28 @@ import { Progress } from "@/components/ui/progress";
 import { NavList } from "@/components/layout/nav-list";
 import { GlobalSearch } from "@/components/layout/global-search";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { signOutAction } from "@/app/(dashboard)/settings/actions";
 import { getCurrentDayNumber, getDateForDay, formatLearningDate, PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
 
-export function Topbar() {
+function initialsFor(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+export function Topbar({
+  userEmail,
+  displayName,
+  completionPercent,
+}: {
+  userEmail: string;
+  displayName: string;
+  completionPercent: number;
+}) {
   const [sheetOpen, setSheetOpen] = React.useState(false);
+  const [isPending, startTransition] = React.useTransition();
   const dayNumber = getCurrentDayNumber();
   const today = getDateForDay(dayNumber);
-  // No progress backend wired yet (arrives in Stage 3) — 0 is the true count, never a placeholder guess.
-  const completionPercent = 0;
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:px-6">
@@ -75,13 +89,15 @@ export function Topbar() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="gap-2 px-1.5 sm:px-2.5">
               <Avatar className="size-7">
-                <AvatarFallback className="bg-primary/15 text-xs font-semibold text-primary">DJ</AvatarFallback>
+                <AvatarFallback className="bg-primary/15 text-xs font-semibold text-primary">
+                  {initialsFor(displayName)}
+                </AvatarFallback>
               </Avatar>
-              <span className="hidden text-sm font-medium sm:inline">Learner</span>
+              <span className="hidden text-sm font-medium sm:inline">{displayName}</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel className="truncate font-normal text-muted-foreground">{userEmail}</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Link href="/settings">
@@ -92,6 +108,16 @@ export function Topbar() {
               <Link href="/settings">
                 <Settings className="size-4" /> Settings
               </Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              disabled={isPending}
+              onSelect={(e) => {
+                e.preventDefault();
+                startTransition(() => signOutAction());
+              }}
+            >
+              <LogOut className="size-4" /> Sign Out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

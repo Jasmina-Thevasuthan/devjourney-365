@@ -1,8 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import type { ProgressStatus } from "@/lib/daily-learning-data";
+import type { Database } from "@/lib/supabase/types";
 
 function revalidateAfterChange() {
   revalidatePath("/daily");
@@ -10,12 +13,17 @@ function revalidateAfterChange() {
   revalidatePath("/roadmap");
 }
 
-async function getOrCreateProgressRow(dayNumber: number) {
-  const supabase = createAdminClient();
+async function getContext() {
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  return { supabase, userId: user.id };
+}
+
+async function getOrCreateProgressRow(supabase: SupabaseClient<Database>, userId: string, dayNumber: number) {
   const { data: existing } = await supabase
     .from("daily_progress")
     .select("*")
-    .eq("user_id", DEMO_USER_ID)
+    .eq("user_id", userId)
     .eq("day_number", dayNumber)
     .maybeSingle();
 
@@ -23,7 +31,7 @@ async function getOrCreateProgressRow(dayNumber: number) {
 
   const { data: created, error } = await supabase
     .from("daily_progress")
-    .insert({ user_id: DEMO_USER_ID, day_number: dayNumber })
+    .insert({ user_id: userId, day_number: dayNumber })
     .select("*")
     .single();
 
@@ -36,8 +44,8 @@ function bumpToInProgress(current: ProgressStatus): ProgressStatus {
 }
 
 export async function toggleTaskAction(dayNumber: number, index: number) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
   const current = (row.completed_task_indices as number[]) ?? [];
   const next = current.includes(index) ? current.filter((i) => i !== index) : [...current, index];
 
@@ -53,8 +61,8 @@ export async function toggleTaskAction(dayNumber: number, index: number) {
 }
 
 export async function toggleExerciseAction(dayNumber: number, index: number) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
   const current = (row.completed_exercise_indices as number[]) ?? [];
   const next = current.includes(index) ? current.filter((i) => i !== index) : [...current, index];
 
@@ -70,29 +78,29 @@ export async function toggleExerciseAction(dayNumber: number, index: number) {
 }
 
 export async function saveNotesAction(dayNumber: number, notes: string) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
   await supabase.from("daily_progress").update({ notes }).eq("id", row.id);
   revalidateAfterChange();
 }
 
 export async function saveBlockersAction(dayNumber: number, blockers: string) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
   await supabase.from("daily_progress").update({ blockers }).eq("id", row.id);
   revalidateAfterChange();
 }
 
 export async function saveGithubUrlAction(dayNumber: number, githubUrl: string) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
   await supabase.from("daily_progress").update({ github_url: githubUrl }).eq("id", row.id);
   revalidateAfterChange();
 }
 
 export async function setConfidenceAction(dayNumber: number, rating: number) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
   await supabase
     .from("daily_progress")
     .update({ confidence_rating: rating, status: bumpToInProgress(row.status as ProgressStatus) })
@@ -101,20 +109,20 @@ export async function setConfidenceAction(dayNumber: number, rating: number) {
 }
 
 export async function startTimerAction(dayNumber: number) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
 
   const { data: alreadyActive } = await supabase
     .from("learning_sessions")
     .select("id")
-    .eq("user_id", DEMO_USER_ID)
+    .eq("user_id", userId)
     .eq("day_number", dayNumber)
     .is("ended_at", null)
     .maybeSingle();
 
   if (!alreadyActive) {
     await supabase.from("learning_sessions").insert({
-      user_id: DEMO_USER_ID,
+      user_id: userId,
       day_number: dayNumber,
       started_at: new Date().toISOString(),
     });
@@ -129,12 +137,12 @@ export async function startTimerAction(dayNumber: number) {
 }
 
 export async function stopTimerAction(dayNumber: number) {
-  const supabase = createAdminClient();
+  const { supabase, userId } = await getContext();
 
   const { data: active } = await supabase
     .from("learning_sessions")
     .select("id, started_at")
-    .eq("user_id", DEMO_USER_ID)
+    .eq("user_id", userId)
     .eq("day_number", dayNumber)
     .is("ended_at", null)
     .maybeSingle();
@@ -146,7 +154,7 @@ export async function stopTimerAction(dayNumber: number) {
   const { data: allSessions } = await supabase
     .from("learning_sessions")
     .select("started_at, ended_at")
-    .eq("user_id", DEMO_USER_ID)
+    .eq("user_id", userId)
     .eq("day_number", dayNumber)
     .not("ended_at", "is", null);
 
@@ -155,7 +163,7 @@ export async function stopTimerAction(dayNumber: number) {
     return sum + Math.max(0, Math.round(minutes));
   }, 0);
 
-  const row = await getOrCreateProgressRow(dayNumber);
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
   await supabase.from("daily_progress").update({ actual_minutes: totalMinutes }).eq("id", row.id);
 
   revalidateAfterChange();
@@ -164,8 +172,8 @@ export async function stopTimerAction(dayNumber: number) {
 // Explicitly separate from the timer: finishing a timer session never completes a day on its
 // own. Only this user-initiated action can.
 export async function markCompleteAction(dayNumber: number) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
   await supabase
     .from("daily_progress")
     .update({ status: "completed", completed_at: new Date().toISOString() })
@@ -174,8 +182,8 @@ export async function markCompleteAction(dayNumber: number) {
 }
 
 export async function reopenDayAction(dayNumber: number) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
   await supabase.from("daily_progress").update({ status: "in_progress", completed_at: null }).eq("id", row.id);
   revalidateAfterChange();
 }
@@ -184,11 +192,11 @@ export async function uploadScreenshotAction(dayNumber: number, formData: FormDa
   const file = formData.get("file") as File | null;
   if (!file || file.size === 0) return;
 
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
 
   const extension = file.name.split(".").pop() ?? "png";
-  const path = `${DEMO_USER_ID}/day-${dayNumber}/${Date.now()}.${extension}`;
+  const path = `${userId}/day-${dayNumber}/${Date.now()}.${extension}`;
 
   const { error: uploadError } = await supabase.storage.from("screenshots").upload(path, file);
   if (uploadError) throw new Error(`Failed to upload screenshot: ${uploadError.message}`);
@@ -203,8 +211,8 @@ export async function uploadScreenshotAction(dayNumber: number, formData: FormDa
 }
 
 export async function removeScreenshotAction(dayNumber: number, path: string) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateProgressRow(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateProgressRow(supabase, userId, dayNumber);
 
   await supabase.storage.from("screenshots").remove([path]);
 

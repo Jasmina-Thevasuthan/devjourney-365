@@ -1,5 +1,6 @@
 import "server-only";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 
 export type JournalEntry = {
   id: string;
@@ -18,12 +19,13 @@ export type JournalEntry = {
 };
 
 export async function getJournalEntries(): Promise<JournalEntry[]> {
-  const supabase = createAdminClient();
+  const user = await getCurrentUser();
+  const supabase = await createClient();
 
   const { data: entries } = await supabase
     .from("learning_journal")
     .select("*")
-    .eq("user_id", DEMO_USER_ID)
+    .eq("user_id", user.id)
     .order("day_number", { ascending: false });
 
   if (!entries || entries.length === 0) return [];
@@ -50,7 +52,8 @@ export async function getJournalEntries(): Promise<JournalEntry[]> {
 }
 
 export async function getExistingJournalDays(): Promise<Set<number>> {
-  const supabase = createAdminClient();
-  const { data } = await supabase.from("learning_journal").select("day_number").eq("user_id", DEMO_USER_ID);
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  const { data } = await supabase.from("learning_journal").select("day_number").eq("user_id", user.id);
   return new Set((data ?? []).map((d) => d.day_number));
 }

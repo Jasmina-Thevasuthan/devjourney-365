@@ -1,5 +1,6 @@
 import "server-only";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import { getWeekDayRange, getWeekNumber, TOTAL_WEEKS } from "../../curriculum/schema";
 import { inferAssignmentCategory } from "@/lib/assignment-category";
 
@@ -86,15 +87,16 @@ function summarizeWeek(
 
 /** Fetches all program data once and computes every week's summary in memory — avoids 52x N+1 queries. */
 export async function getAllWeekSummaries(): Promise<WeekSummary[]> {
-  const supabase = createAdminClient();
+  const user = await getCurrentUser();
+  const supabase = await createClient();
 
   const [{ data: days }, { data: progressRows }, { data: submissions }] = await Promise.all([
     supabase.from("curriculum_days").select("day_number, phase_number, day_type, topic").order("day_number"),
     supabase
       .from("daily_progress")
       .select("day_number, status, actual_minutes, completed_exercise_indices")
-      .eq("user_id", DEMO_USER_ID),
-    supabase.from("assignment_submissions").select("day_number, status, score").eq("user_id", DEMO_USER_ID),
+      .eq("user_id", user.id),
+    supabase.from("assignment_submissions").select("day_number, status, score").eq("user_id", user.id),
   ]);
 
   const summaries: WeekSummary[] = [];

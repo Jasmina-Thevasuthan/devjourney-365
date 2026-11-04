@@ -1,19 +1,27 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import { statusForScore } from "@/lib/grading";
+import type { Database } from "@/lib/supabase/types";
 
 function revalidateAfterChange() {
   revalidatePath("/assignments");
 }
 
-async function getOrCreateSubmission(dayNumber: number) {
-  const supabase = createAdminClient();
+async function getContext() {
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  return { supabase, userId: user.id };
+}
+
+async function getOrCreateSubmission(supabase: SupabaseClient<Database>, userId: string, dayNumber: number) {
   const { data: existing } = await supabase
     .from("assignment_submissions")
     .select("*")
-    .eq("user_id", DEMO_USER_ID)
+    .eq("user_id", userId)
     .eq("day_number", dayNumber)
     .maybeSingle();
 
@@ -21,7 +29,7 @@ async function getOrCreateSubmission(dayNumber: number) {
 
   const { data: created, error } = await supabase
     .from("assignment_submissions")
-    .insert({ user_id: DEMO_USER_ID, day_number: dayNumber })
+    .insert({ user_id: userId, day_number: dayNumber })
     .select("*")
     .single();
 
@@ -33,8 +41,8 @@ export async function saveSubmissionDraftAction(
   dayNumber: number,
   fields: { githubUrl?: string; demoUrl?: string; submissionNotes?: string }
 ) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateSubmission(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateSubmission(supabase, userId, dayNumber);
 
   const update: Record<string, string> = {};
   if (fields.githubUrl !== undefined) update.github_url = fields.githubUrl;
@@ -50,8 +58,8 @@ export async function saveSubmissionDraftAction(
 }
 
 export async function submitAssignmentAction(dayNumber: number) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateSubmission(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateSubmission(supabase, userId, dayNumber);
 
   const hasEvidence = row.github_url || row.demo_url || row.submission_notes;
   if (!hasEvidence) {
@@ -67,8 +75,8 @@ export async function submitAssignmentAction(dayNumber: number) {
 }
 
 export async function withdrawSubmissionAction(dayNumber: number) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateSubmission(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateSubmission(supabase, userId, dayNumber);
   await supabase
     .from("assignment_submissions")
     .update({ status: "in_progress", submitted_at: null })
@@ -81,8 +89,8 @@ export async function withdrawSubmissionAction(dayNumber: number) {
 export async function gradeSubmissionAction(dayNumber: number, score: number, feedback: string) {
   if (score < 0 || score > 100) throw new Error("Score must be between 0 and 100.");
 
-  const supabase = createAdminClient();
-  const row = await getOrCreateSubmission(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateSubmission(supabase, userId, dayNumber);
 
   await supabase
     .from("assignment_submissions")
@@ -101,11 +109,11 @@ export async function uploadAssignmentScreenshotAction(dayNumber: number, formDa
   const file = formData.get("file") as File | null;
   if (!file || file.size === 0) return;
 
-  const supabase = createAdminClient();
-  const row = await getOrCreateSubmission(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateSubmission(supabase, userId, dayNumber);
 
   const extension = file.name.split(".").pop() ?? "png";
-  const path = `${DEMO_USER_ID}/assignment-${dayNumber}/${Date.now()}.${extension}`;
+  const path = `${userId}/assignment-${dayNumber}/${Date.now()}.${extension}`;
 
   const { error: uploadError } = await supabase.storage.from("screenshots").upload(path, file);
   if (uploadError) throw new Error(`Failed to upload screenshot: ${uploadError.message}`);
@@ -120,8 +128,8 @@ export async function uploadAssignmentScreenshotAction(dayNumber: number, formDa
 }
 
 export async function removeAssignmentScreenshotAction(dayNumber: number, path: string) {
-  const supabase = createAdminClient();
-  const row = await getOrCreateSubmission(dayNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateSubmission(supabase, userId, dayNumber);
 
   await supabase.storage.from("screenshots").remove([path]);
 

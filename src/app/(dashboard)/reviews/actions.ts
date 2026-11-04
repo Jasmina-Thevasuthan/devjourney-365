@@ -1,18 +1,26 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
+import type { Database } from "@/lib/supabase/types";
 
 function revalidateAfterChange() {
   revalidatePath("/reviews");
 }
 
-async function getOrCreateReview(weekNumber: number) {
-  const supabase = createAdminClient();
+async function getContext() {
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  return { supabase, userId: user.id };
+}
+
+async function getOrCreateReview(supabase: SupabaseClient<Database>, userId: string, weekNumber: number) {
   const { data: existing } = await supabase
     .from("weekly_reviews")
     .select("*")
-    .eq("user_id", DEMO_USER_ID)
+    .eq("user_id", userId)
     .eq("week_number", weekNumber)
     .maybeSingle();
 
@@ -20,7 +28,7 @@ async function getOrCreateReview(weekNumber: number) {
 
   const { data: created, error } = await supabase
     .from("weekly_reviews")
-    .insert({ user_id: DEMO_USER_ID, week_number: weekNumber })
+    .insert({ user_id: userId, week_number: weekNumber })
     .select("*")
     .single();
 
@@ -40,10 +48,10 @@ export type ReviewFields = Partial<{
 }>;
 
 export async function saveReviewDraftAction(weekNumber: number, fields: ReviewFields) {
-  const row = await getOrCreateReview(weekNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateReview(supabase, userId, weekNumber);
   if (row.locked) throw new Error("This week's review is locked and can no longer be edited.");
 
-  const supabase = createAdminClient();
   await supabase
     .from("weekly_reviews")
     .update({
@@ -63,7 +71,8 @@ export async function saveReviewDraftAction(weekNumber: number, fields: ReviewFi
 }
 
 export async function lockReviewAction(weekNumber: number) {
-  const row = await getOrCreateReview(weekNumber);
+  const { supabase, userId } = await getContext();
+  const row = await getOrCreateReview(supabase, userId, weekNumber);
   if (row.locked) return;
 
   const hasContent = row.learned || row.built || row.difficult || row.next_week_goals;
@@ -71,7 +80,6 @@ export async function lockReviewAction(weekNumber: number) {
     throw new Error("Write something real in at least one field before locking this review.");
   }
 
-  const supabase = createAdminClient();
   await supabase.from("weekly_reviews").update({ locked: true, locked_at: new Date().toISOString() }).eq("id", row.id);
   revalidateAfterChange();
 }

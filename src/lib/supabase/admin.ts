@@ -5,9 +5,10 @@ import type { Database } from "@/lib/supabase/types";
 /**
  * Service-role client. Bypasses RLS — server-only, never import from a Client Component.
  *
- * Used until Stage 9 adds real sign-in: queries are scoped to DEMO_USER_ID instead of a
- * session. Once auth lands, pages should switch to `@/lib/supabase/server`'s session-scoped
- * client and let RLS do the scoping.
+ * As of Stage 9, the app itself uses `@/lib/supabase/server`'s session-scoped client
+ * everywhere, with RLS as the real enforcement. This client is no longer used by any page or
+ * Server Action — kept for seed/admin scripts and any future cross-user mentor/admin
+ * operation that must legitimately bypass RLS.
  */
 export function createAdminClient() {
   return createSupabaseClient<Database>(
@@ -17,4 +18,5 @@ export function createAdminClient() {
   );
 }
 
+// The demo learner seeded in supabase/seed.sql — useful for local testing/debugging scripts.
 export const DEMO_USER_ID = "a0000000-0000-0000-0000-000000000001";

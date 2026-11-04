@@ -1,6 +1,7 @@
 import "server-only";
 import { startOfDay, subDays, format, isSameDay } from "date-fns";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import { getCurrentDayNumber, getDateForDay, DEFAULT_START_DATE, PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
 
 export type DayActivity = {
@@ -26,11 +27,12 @@ export type DashboardData = {
 };
 
 export async function getDashboardData(): Promise<DashboardData> {
-  const supabase = createAdminClient();
+  const user = await getCurrentUser();
+  const supabase = await createClient();
 
   const [{ data: profile }, { data: progressRows }] = await Promise.all([
-    supabase.from("profiles").select("*").eq("id", DEMO_USER_ID).single(),
-    supabase.from("daily_progress").select("*").eq("user_id", DEMO_USER_ID),
+    supabase.from("profiles").select("*").eq("id", user.id).single(),
+    supabase.from("daily_progress").select("*").eq("user_id", user.id),
   ]);
 
   const startDate = profile ? new Date(`${profile.start_date}T00:00:00`) : DEFAULT_START_DATE;

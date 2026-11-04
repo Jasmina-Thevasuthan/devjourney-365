@@ -1,5 +1,6 @@
 import "server-only";
-import { createAdminClient, DEMO_USER_ID } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/current-user";
 import { TOTAL_WEEKS } from "../../curriculum/schema";
 
 export type LinkedInPostStatus = "idea" | "draft" | "ready_to_publish" | "published";
@@ -27,8 +28,9 @@ function emptyPost(weekNumber: number): LinkedInPost {
 }
 
 export async function getAllLinkedInPosts(): Promise<Map<number, LinkedInPost>> {
-  const supabase = createAdminClient();
-  const { data } = await supabase.from("linkedin_posts").select("*").eq("user_id", DEMO_USER_ID);
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  const { data } = await supabase.from("linkedin_posts").select("*").eq("user_id", user.id);
 
   const map = new Map<number, LinkedInPost>();
   for (let week = 1; week <= TOTAL_WEEKS; week++) {
