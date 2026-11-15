@@ -9,8 +9,8 @@ export default async function SettingsPage() {
   const [profile, user] = await Promise.all([getProfile(), getCurrentUser()]);
 
   return (
-    <div>
-      <PageHeader title="Settings" description="Configure your program, targets, and account." />
+    <div className="mx-auto w-full max-w-3xl">
+      <PageHeader title="Settings" description="Your account, password, learning plan and theme." />
       <SettingsForm profile={profile} userEmail={user.email ?? ""} />
     </div>
   );

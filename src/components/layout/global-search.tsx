@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { NAV_ITEMS } from "@/config/nav";
+import { SEARCHABLE_SECTIONS } from "@/config/nav";
 import { cn } from "@/lib/utils";
 
 export function GlobalSearch() {
@@ -16,7 +16,7 @@ export function GlobalSearch() {
   const results = React.useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return NAV_ITEMS.filter(
+    return SEARCHABLE_SECTIONS.filter(
       (item) => item.title.toLowerCase().includes(q) || item.description.toLowerCase().includes(q)
     );
   }, [query]);

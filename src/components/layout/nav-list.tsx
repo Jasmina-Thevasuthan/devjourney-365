@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_ITEMS } from "@/config/nav";
+import { NAV_ITEMS, isNavItemActive } from "@/config/nav";
 import { cn } from "@/lib/utils";
 
 export function NavList({ onNavigate }: { onNavigate?: () => void }) {
@@ -11,7 +11,7 @@ export function NavList({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-1 px-3">
       {NAV_ITEMS.map((item) => {
-        const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+        const isActive = isNavItemActive(item, pathname);
         const Icon = item.icon;
         return (
           <Link

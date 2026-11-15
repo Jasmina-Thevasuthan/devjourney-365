@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { Flame } from "lucide-react";
 import { NavList } from "@/components/layout/nav-list";
-import { getCurrentDayNumber } from "@/lib/learning-date";
 import { getPhaseForDay } from "@/config/phases";
 
-export function Sidebar() {
-  const dayNumber = getCurrentDayNumber();
+export function Sidebar({ dayNumber }: { dayNumber: number }) {
   const phase = getPhaseForDay(dayNumber);
 
   return (

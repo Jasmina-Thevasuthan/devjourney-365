@@ -7,7 +7,8 @@ import type { WeekSummary } from "@/lib/week-summary";
  */
 export function generateLinkedInDraft(era: LinkedInEra, week: WeekSummary): string {
   const hoursLogged = Math.round((week.totalMinutes / 60) * 10) / 10;
-  const topics = week.topics.length > 0 ? week.topics.join(", ") : "this week's planned topics";
+  // Only topics from days actually completed — never the week's whole plan.
+  const topics = week.completedTopics.length > 0 ? week.completedTopics.join(", ") : "the first lessons of the week";
 
   return era.template
     .replaceAll("{week}", String(week.weekNumber))

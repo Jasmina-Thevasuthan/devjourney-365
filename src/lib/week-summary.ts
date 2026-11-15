@@ -9,6 +9,8 @@ export type WeekSummary = {
   startDay: number;
   endDay: number;
   topics: string[];
+  /** Topics of days actually marked complete — the only topics safe to claim publicly. */
+  completedTopics: string[];
   daysCompleted: number;
   totalDaysInWeek: number;
   totalMinutes: number;
@@ -33,7 +35,9 @@ function summarizeWeek(
   const { startDay, endDay } = getWeekDayRange(weekNumber);
 
   const topics = days.map((d) => d.topic);
-  const daysCompleted = progressRows.filter((p) => p.status === "completed").length;
+  const completedDayNumbers = new Set(progressRows.filter((p) => p.status === "completed").map((p) => p.day_number));
+  const completedTopics = days.filter((d) => completedDayNumbers.has(d.day_number)).map((d) => d.topic);
+  const daysCompleted = completedDayNumbers.size;
   const totalMinutes = progressRows.reduce((sum, p) => sum + (p.actual_minutes ?? 0), 0);
   const exercisesCompleted = progressRows.reduce(
     (sum, p) => sum + ((p.completed_exercise_indices as number[]) ?? []).length,
@@ -73,6 +77,7 @@ function summarizeWeek(
     startDay,
     endDay,
     topics,
+    completedTopics,
     daysCompleted,
     totalDaysInWeek: endDay - startDay + 1,
     totalMinutes,

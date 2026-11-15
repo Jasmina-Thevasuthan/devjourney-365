@@ -12,6 +12,7 @@
     "db:seed": "tsx scripts/seed-curriculum.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
     "@base-ui/react": "^1.9.0",
     "@hookform/resolvers": "^7.0.2",
     "@supabase/ssr": "^0.12.7",

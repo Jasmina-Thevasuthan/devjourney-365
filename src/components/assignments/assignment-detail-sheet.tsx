@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Send, Undo2, Upload, X } from "lucide-react";
+import { Loader2, Sparkles, Undo2, Upload, X } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -22,12 +22,11 @@ import { SubmissionStatusBadge } from "@/components/assignments/status-badge";
 import { getGradeBand, GRADE_BAND_CLASSES } from "@/lib/grading";
 import {
   saveSubmissionDraftAction,
-  submitAssignmentAction,
   withdrawSubmissionAction,
-  gradeSubmissionAction,
   uploadAssignmentScreenshotAction,
   removeAssignmentScreenshotAction,
 } from "@/app/(dashboard)/assignments/actions";
+import { submitForMentorReviewAction } from "@/app/(dashboard)/progress/actions";
 import type { AssignmentDetail } from "@/lib/assignments-data";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -49,37 +48,27 @@ export function AssignmentDetailSheet({
   const [githubUrl, setGithubUrl] = React.useState(assignment?.githubUrl ?? "");
   const [demoUrl, setDemoUrl] = React.useState(assignment?.demoUrl ?? "");
   const [notes, setNotes] = React.useState(assignment?.submissionNotes ?? "");
-  const [score, setScore] = React.useState(assignment?.score?.toString() ?? "");
-  const [feedback, setFeedback] = React.useState(assignment?.feedback ?? "");
   const [submitError, setSubmitError] = React.useState<string | null>(null);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   if (!assignment) return null;
 
-  const canGrade = assignment.status === "submitted" || assignment.status === "needs_revision" || assignment.status === "passed";
+  const graded = assignment.score !== null;
+  const band = graded ? getGradeBand(assignment.score!) : null;
 
-  function handleSubmit() {
+  // Grades only come from the AI mentor evaluating the submitted work (no self-scoring).
+  function handleMentorReview() {
     setSubmitError(null);
     startTransition(async () => {
+      if (!assignment) return;
       try {
-        if (!assignment) return;
         await saveSubmissionDraftAction(assignment.dayNumber, { githubUrl, demoUrl, submissionNotes: notes });
-        await submitAssignmentAction(assignment.dayNumber);
+        const result = await submitForMentorReviewAction(assignment.dayNumber);
+        if (!result.ok) setSubmitError(result.error);
       } catch (err) {
         setSubmitError(err instanceof Error ? err.message : "Could not submit.");
       }
     });
-  }
-
-  function handleSaveGrade() {
-    if (!assignment) return;
-    const numericScore = Number(score);
-    if (!Number.isFinite(numericScore) || numericScore < 0 || numericScore > 100) {
-      setSubmitError("Score must be a number between 0 and 100.");
-      return;
-    }
-    setSubmitError(null);
-    startTransition(() => gradeSubmissionAction(assignment.dayNumber, numericScore, feedback));
   }
 
   function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -227,11 +216,22 @@ export function AssignmentDetailSheet({
 
                 {submitError ? <p className="text-sm text-destructive">{submitError}</p> : null}
 
-                {assignment.status === "not_started" || assignment.status === "in_progress" ? (
-                  <Button className="w-fit gap-2" onClick={handleSubmit} disabled={isPending}>
-                    <Send className="size-4" /> Submit Assignment
-                  </Button>
-                ) : (
+                {assignment.status !== "passed" ? (
+                  <div className="flex flex-col gap-1.5">
+                    <Button className="w-fit gap-2" onClick={handleMentorReview} disabled={isPending}>
+                      {isPending ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+                      {isPending
+                        ? "Working…"
+                        : assignment.status === "not_started" || assignment.status === "in_progress"
+                          ? "Submit for mentor review"
+                          : "Ask the mentor to review again"}
+                    </Button>
+                    <p className="text-xs text-muted-foreground">
+                      The AI mentor opens your links and grades the actual work against the criteria above.
+                    </p>
+                  </div>
+                ) : null}
+                {assignment.status === "submitted" || assignment.status === "needs_revision" ? (
                   <Button
                     variant="outline"
                     size="sm"
@@ -241,57 +241,28 @@ export function AssignmentDetailSheet({
                   >
                     <Undo2 className="size-3.5" /> Withdraw &amp; Edit
                   </Button>
-                )}
+                ) : null}
               </div>
             </div>
 
-            {canGrade ? (
+            {graded && band ? (
               <>
                 <Separator />
                 <div>
-                  <h3 className="text-sm font-semibold">Mentor Grading</h3>
+                  <h3 className="text-sm font-semibold">Mentor grade</h3>
                   <p className="mt-1 text-xs text-muted-foreground">
                     90–100 Excellent · 80–89 Strong · 70–79 Acceptable · Below 70 Needs Revision
                   </p>
-                  <div className="mt-3 flex flex-col gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-24">
-                        <Label htmlFor="assignment-score" className="text-xs text-muted-foreground">
-                          Score
-                        </Label>
-                        <Input
-                          id="assignment-score"
-                          type="number"
-                          min={0}
-                          max={100}
-                          value={score}
-                          onChange={(e) => setScore(e.target.value)}
-                          disabled={isPending}
-                        />
-                      </div>
-                      {score && Number.isFinite(Number(score)) ? (
-                        <Badge variant="outline" className={GRADE_BAND_CLASSES[getGradeBand(Number(score))]}>
-                          {getGradeBand(Number(score))}
-                        </Badge>
-                      ) : null}
-                    </div>
-                    <div>
-                      <Label htmlFor="assignment-feedback" className="text-xs text-muted-foreground">
-                        Feedback
-                      </Label>
-                      <Textarea
-                        id="assignment-feedback"
-                        value={feedback}
-                        onChange={(e) => setFeedback(e.target.value)}
-                        placeholder="What was strong? What needs revision?"
-                        rows={3}
-                        disabled={isPending}
-                      />
-                    </div>
-                    <Button size="sm" className="w-fit" onClick={handleSaveGrade} disabled={isPending}>
-                      Save Grade
-                    </Button>
+                  <div className="mt-3 flex items-center gap-2">
+                    <span className="text-2xl font-semibold tabular-nums">{assignment.score}</span>
+                    <span className="text-sm text-muted-foreground">/ 100</span>
+                    <Badge variant="outline" className={GRADE_BAND_CLASSES[band]}>
+                      {band}
+                    </Badge>
                   </div>
+                  {assignment.feedback ? (
+                    <p className="mt-3 text-sm whitespace-pre-wrap text-muted-foreground">{assignment.feedback}</p>
+                  ) : null}
                 </div>
               </>
             ) : null}

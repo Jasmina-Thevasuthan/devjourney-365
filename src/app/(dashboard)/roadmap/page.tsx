@@ -1,21 +1,25 @@
 import { PageHeader } from "@/components/layout/page-header";
 import { RoadmapExplorer } from "@/components/roadmap/roadmap-explorer";
-import { getCurriculumDays } from "@/lib/curriculum-data";
-import { PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
+import { getRoadmapDays } from "@/lib/curriculum-data";
+import { getLearnerStartDate } from "@/lib/profile-data";
+import { getCurrentDayNumber, PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
 
 export const dynamic = "force-dynamic";
 
 export default async function RoadmapPage() {
-  const days = await getCurriculumDays();
+  const [days, startDate] = await Promise.all([getRoadmapDays(), getLearnerStartDate()]);
+  const currentDayNumber = getCurrentDayNumber(startDate);
   const completedCount = days.filter((d) => d.progressStatus === "completed").length;
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-4xl">
       <PageHeader
         title="365-Day Roadmap"
-        description={`${days.length} of ${PROGRAM_LENGTH_DAYS} days written so far · ${completedCount} completed. Click any day to see its full plan.`}
+        description={`You're on Day ${currentDayNumber} of ${PROGRAM_LENGTH_DAYS} · ${completedCount} ${
+          completedCount === 1 ? "day" : "days"
+        } completed. Open a phase, then a week, then any day to read its full lesson.`}
       />
-      <RoadmapExplorer days={days} />
+      <RoadmapExplorer days={days} currentDayNumber={currentDayNumber} />
     </div>
   );
 }

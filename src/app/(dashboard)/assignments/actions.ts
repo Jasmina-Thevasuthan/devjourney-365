@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/current-user";
-import { statusForScore } from "@/lib/grading";
 import type { Database } from "@/lib/supabase/types";
 
 function revalidateAfterChange() {
@@ -57,23 +56,6 @@ export async function saveSubmissionDraftAction(
   revalidateAfterChange();
 }
 
-export async function submitAssignmentAction(dayNumber: number) {
-  const { supabase, userId } = await getContext();
-  const row = await getOrCreateSubmission(supabase, userId, dayNumber);
-
-  const hasEvidence = row.github_url || row.demo_url || row.submission_notes;
-  if (!hasEvidence) {
-    throw new Error("Add a GitHub link, demo link, or submission notes before submitting.");
-  }
-
-  await supabase
-    .from("assignment_submissions")
-    .update({ status: "submitted", submitted_at: new Date().toISOString() })
-    .eq("id", row.id);
-
-  revalidateAfterChange();
-}
-
 export async function withdrawSubmissionAction(dayNumber: number) {
   const { supabase, userId } = await getContext();
   const row = await getOrCreateSubmission(supabase, userId, dayNumber);
@@ -84,26 +66,8 @@ export async function withdrawSubmissionAction(dayNumber: number) {
   revalidateAfterChange();
 }
 
-// The mentor-grading step: scores and feedback only ever come from this deliberate action,
-// never computed/assumed elsewhere, so "passed" always reflects an actual evaluated score.
-export async function gradeSubmissionAction(dayNumber: number, score: number, feedback: string) {
-  if (score < 0 || score > 100) throw new Error("Score must be between 0 and 100.");
-
-  const { supabase, userId } = await getContext();
-  const row = await getOrCreateSubmission(supabase, userId, dayNumber);
-
-  await supabase
-    .from("assignment_submissions")
-    .update({
-      score,
-      feedback,
-      status: statusForScore(score),
-      graded_at: new Date().toISOString(),
-    })
-    .eq("id", row.id);
-
-  revalidateAfterChange();
-}
+// Grading happens only in submitForMentorReviewAction (progress/actions.ts), where the AI mentor
+// evaluates the submitted work. There is deliberately no action that lets a score be typed in.
 
 export async function uploadAssignmentScreenshotAction(dayNumber: number, formData: FormData) {
   const file = formData.get("file") as File | null;

@@ -2,9 +2,9 @@ import type { LucideIcon } from "lucide-react";
 import { BookOpen, Dumbbell, Hammer, RotateCcw, ClipboardCheck, CheckCircle2, CircleDot, Circle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import type { CurriculumDayDetail, ProgressStatus } from "@/lib/curriculum-data";
+import type { DayType, Difficulty, ProgressStatus } from "@/lib/curriculum-data";
 
-const DAY_TYPE_META: Record<CurriculumDayDetail["dayType"], { label: string; icon: LucideIcon }> = {
+const DAY_TYPE_META: Record<DayType, { label: string; icon: LucideIcon }> = {
   learning: { label: "Learning", icon: BookOpen },
   practice: { label: "Practice", icon: Dumbbell },
   project: { label: "Project", icon: Hammer },
@@ -12,7 +12,7 @@ const DAY_TYPE_META: Record<CurriculumDayDetail["dayType"], { label: string; ico
   assessment: { label: "Assessment", icon: ClipboardCheck },
 };
 
-export function DayTypeBadge({ dayType }: { dayType: CurriculumDayDetail["dayType"] }) {
+export function DayTypeBadge({ dayType }: { dayType: DayType }) {
   const meta = DAY_TYPE_META[dayType];
   const Icon = meta.icon;
   return (
@@ -22,13 +22,13 @@ export function DayTypeBadge({ dayType }: { dayType: CurriculumDayDetail["dayTyp
   );
 }
 
-const DIFFICULTY_META: Record<CurriculumDayDetail["difficulty"], string> = {
+const DIFFICULTY_META: Record<Difficulty, string> = {
   beginner: "border-success/40 text-success",
   intermediate: "border-warning/40 text-warning",
   advanced: "border-primary/40 text-primary",
 };
 
-export function DifficultyBadge({ difficulty }: { difficulty: CurriculumDayDetail["difficulty"] }) {
+export function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
   return (
     <Badge variant="outline" className={cn("capitalize font-normal", DIFFICULTY_META[difficulty])}>
       {difficulty}

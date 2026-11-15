@@ -20,7 +20,7 @@ import { NavList } from "@/components/layout/nav-list";
 import { GlobalSearch } from "@/components/layout/global-search";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { signOutAction } from "@/app/(dashboard)/settings/actions";
-import { getCurrentDayNumber, getDateForDay, formatLearningDate, PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
+import { PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
 
 function initialsFor(name: string): string {
   const parts = name.trim().split(/\s+/);
@@ -32,15 +32,17 @@ export function Topbar({
   userEmail,
   displayName,
   completionPercent,
+  dayNumber,
+  dateLabel,
 }: {
   userEmail: string;
   displayName: string;
   completionPercent: number;
+  dayNumber: number;
+  dateLabel: string;
 }) {
   const [sheetOpen, setSheetOpen] = React.useState(false);
   const [isPending, startTransition] = React.useTransition();
-  const dayNumber = getCurrentDayNumber();
-  const today = getDateForDay(dayNumber);
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:px-6">
@@ -72,7 +74,7 @@ export function Topbar({
         <Badge variant="secondary" className="gap-1.5 px-2.5 py-1 font-medium">
           Day {dayNumber} <span className="text-muted-foreground">/ {PROGRAM_LENGTH_DAYS}</span>
         </Badge>
-        <span className="text-sm text-muted-foreground">{formatLearningDate(today)}</span>
+        <span className="text-sm text-muted-foreground">{dateLabel}</span>
         <div className="flex items-center gap-2 border-l pl-3">
           <Progress value={completionPercent} className="h-1.5 w-20" />
           <span className="text-xs font-medium text-muted-foreground">{completionPercent}% complete</span>

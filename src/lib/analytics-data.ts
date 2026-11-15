@@ -5,7 +5,8 @@ import { getCurrentUser } from "@/lib/supabase/current-user";
 import { getAllWeekSummaries, getCurrentWeekNumber } from "@/lib/week-summary";
 import { inferAssignmentCategory } from "@/lib/assignment-category";
 import { SKILLS_CATALOG } from "@/config/skills-catalog";
-import { DEFAULT_START_DATE, getCurrentDayNumber, getDateForDay } from "@/lib/learning-date";
+import { getCurrentDayNumber, getDateForDay } from "@/lib/learning-date";
+import { getLearnerStartDate } from "@/lib/profile-data";
 import type { BarDatum } from "@/components/analytics/simple-bar-chart";
 
 export type AnalyticsData = {
@@ -22,7 +23,8 @@ export type AnalyticsData = {
 export async function getAnalyticsData(): Promise<AnalyticsData> {
   const user = await getCurrentUser();
   const supabase = await createClient();
-  const currentDayNumber = getCurrentDayNumber();
+  const startDate = await getLearnerStartDate();
+  const currentDayNumber = getCurrentDayNumber(startDate);
   const currentWeekNumber = getCurrentWeekNumber(currentDayNumber);
 
   const [{ data: progressRows }, { data: skillRows }, { data: submissions }, { data: days }, { data: projects }, { data: linkedInPosts }] =
@@ -45,7 +47,7 @@ export async function getAnalyticsData(): Promise<AnalyticsData> {
   const startDay = Math.max(1, currentDayNumber - 29);
   for (let day = startDay; day <= currentDayNumber; day++) {
     dailyHours.push({
-      label: format(getDateForDay(day), "MMM d"),
+      label: format(getDateForDay(day, startDate), "MMM d"),
       value: Math.round(((minutesByDay.get(day) ?? 0) / 60) * 10) / 10,
     });
   }
@@ -61,15 +63,15 @@ export async function getAnalyticsData(): Promise<AnalyticsData> {
     }));
 
   // Monthly hours: real calendar months since start date.
-  const monthsElapsed = differenceInCalendarMonths(getDateForDay(currentDayNumber), DEFAULT_START_DATE) + 1;
+  const monthsElapsed = differenceInCalendarMonths(getDateForDay(currentDayNumber, startDate), startDate) + 1;
   const monthlyMinutes = new Map<number, number>();
   for (const p of progressRows ?? []) {
-    const date = getDateForDay(p.day_number);
-    const monthIndex = differenceInCalendarMonths(date, DEFAULT_START_DATE);
+    const date = getDateForDay(p.day_number, startDate);
+    const monthIndex = differenceInCalendarMonths(date, startDate);
     monthlyMinutes.set(monthIndex, (monthlyMinutes.get(monthIndex) ?? 0) + (p.actual_minutes ?? 0));
   }
   const monthlyHours: BarDatum[] = [];
-  const startMonth = startOfMonth(DEFAULT_START_DATE);
+  const startMonth = startOfMonth(startDate);
   for (let m = 0; m < monthsElapsed; m++) {
     monthlyHours.push({
       label: format(new Date(startMonth.getFullYear(), startMonth.getMonth() + m, 1), "MMM yyyy"),

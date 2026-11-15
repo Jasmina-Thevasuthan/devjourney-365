@@ -2,7 +2,7 @@ import "server-only";
 import { startOfDay, subDays, format, isSameDay } from "date-fns";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/current-user";
-import { getCurrentDayNumber, getDateForDay, DEFAULT_START_DATE, PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
+import { getCurrentDayNumber, getDateForDay, parseStartDate, DEFAULT_START_DATE, PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
 
 export type DayActivity = {
   dayNumber: number;
@@ -35,7 +35,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     supabase.from("daily_progress").select("*").eq("user_id", user.id),
   ]);
 
-  const startDate = profile ? new Date(`${profile.start_date}T00:00:00`) : DEFAULT_START_DATE;
+  const startDate = profile ? parseStartDate(profile.start_date) : DEFAULT_START_DATE;
   const dailyTargetMinutes = profile?.daily_target_minutes ?? 180;
   const weeklyTargetMinutes = profile?.weekly_target_minutes ?? 1260;
   const currentDayNumber = getCurrentDayNumber(startDate);
@@ -57,8 +57,12 @@ export async function getDashboardData(): Promise<DashboardData> {
   const completionPercent = Math.round((daysCompleted / PROGRAM_LENGTH_DAYS) * 1000) / 10;
   const totalMinutes = heatmap.reduce((sum, d) => sum + d.minutes, 0);
 
+  // Today still being in progress doesn't break the streak — it only counts from yesterday back
+  // until today is completed. A missed past day does break it.
   let currentStreak = 0;
-  for (let i = heatmap.length - 1; i >= 0; i--) {
+  const lastIndex = heatmap.length - 1;
+  const startIndex = lastIndex >= 0 && heatmap[lastIndex].status !== "completed" ? lastIndex - 1 : lastIndex;
+  for (let i = startIndex; i >= 0; i--) {
     if (heatmap[i].status === "completed") currentStreak++;
     else break;
   }

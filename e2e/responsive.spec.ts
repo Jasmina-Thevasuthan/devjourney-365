@@ -21,8 +21,9 @@ test.describe("mobile layout", () => {
     await expect(menuButton).toBeVisible();
     await menuButton.click();
 
-    await expect(page.getByRole("link", { name: "365-Day Roadmap" })).toBeVisible();
-    await page.getByRole("link", { name: "365-Day Roadmap" }).click();
+    const roadmapLink = page.getByRole("dialog").getByRole("link", { name: "Roadmap", exact: true });
+    await expect(roadmapLink).toBeVisible();
+    await roadmapLink.click();
     await expect(page).toHaveURL("/roadmap");
   });
 });

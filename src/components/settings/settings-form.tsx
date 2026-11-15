@@ -1,32 +1,41 @@
 "use client";
 
 import * as React from "react";
-import { LogOut, Save } from "lucide-react";
+import { KeyRound, LogOut, Save } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { updateProfileAction, signOutAction, type ProfileFields } from "@/app/(dashboard)/settings/actions";
+import { SaveStatus, useSaveStatus } from "@/components/today/save-status";
+import {
+  changePasswordAction,
+  signOutAction,
+  updateProfileAction,
+  type ProfileFields,
+} from "@/app/(dashboard)/settings/actions";
 import type { Profile } from "@/lib/profile-data";
 
 export function SettingsForm({ profile, userEmail }: { profile: Profile; userEmail: string }) {
-  const [isPending, startTransition] = React.useTransition();
-  const [saved, setSaved] = React.useState(false);
   const [form, setForm] = React.useState<ProfileFields>({
     displayName: profile.displayName,
     startDate: profile.startDate,
     dailyTargetMinutes: profile.dailyTargetMinutes,
-    weeklyTargetMinutes: profile.weeklyTargetMinutes,
-    timezone: profile.timezone,
   });
+  const profileStatus = useSaveStatus();
 
-  function handleSave() {
-    startTransition(async () => {
-      await updateProfileAction(form);
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2000);
-    });
+  const [password, setPassword] = React.useState("");
+  const [confirm, setConfirm] = React.useState("");
+  const passwordStatus = useSaveStatus();
+
+  const [signingOut, startSignOut] = React.useTransition();
+
+  async function changePassword() {
+    const ok = await passwordStatus.run(() => changePasswordAction(password, confirm));
+    if (ok) {
+      setPassword("");
+      setConfirm("");
+    }
   }
 
   return (
@@ -35,78 +44,115 @@ export function SettingsForm({ profile, userEmail }: { profile: Profile; userEma
         <CardHeader>
           <CardTitle className="text-base">Account</CardTitle>
         </CardHeader>
-        <CardContent className="flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">{userEmail}</p>
-          <Button
-            variant="outline"
-            size="sm"
-            className="gap-2"
-            onClick={() => startTransition(() => signOutAction())}
-            disabled={isPending}
-          >
-            <LogOut className="size-3.5" /> Sign Out
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Program Settings</CardTitle>
-        </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <div>
-            <Label htmlFor="display-name">Display Name</Label>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs text-muted-foreground">Signed in as</p>
+              <p className="text-sm font-medium">{userEmail}</p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-2"
+              onClick={() => startSignOut(() => signOutAction())}
+              disabled={signingOut}
+            >
+              <LogOut className="size-3.5" /> Sign out
+            </Button>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="display-name">Display name</Label>
             <Input
               id="display-name"
               value={form.displayName}
               onChange={(e) => setForm((f) => ({ ...f, displayName: e.target.value }))}
             />
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label htmlFor="start-date">Start Date</Label>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Learning plan</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="start-date">Start date (Day 1)</Label>
               <Input
                 id="start-date"
                 type="date"
                 value={form.startDate}
                 onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value }))}
               />
+              <p className="text-xs text-muted-foreground">Changing this changes which day is &ldquo;today&rdquo;.</p>
             </div>
-            <div>
-              <Label htmlFor="timezone">Timezone</Label>
-              <Input
-                id="timezone"
-                value={form.timezone}
-                onChange={(e) => setForm((f) => ({ ...f, timezone: e.target.value }))}
-                placeholder="Asia/Colombo"
-              />
-            </div>
-            <div>
-              <Label htmlFor="daily-target">Daily Target (minutes)</Label>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="daily-target">Daily study target (minutes)</Label>
               <Input
                 id="daily-target"
                 type="number"
                 min={30}
+                max={960}
+                step={15}
                 value={form.dailyTargetMinutes}
                 onChange={(e) => setForm((f) => ({ ...f, dailyTargetMinutes: Number(e.target.value) }))}
               />
+              <p className="text-xs text-muted-foreground">Shown next to the study timer on Today.</p>
             </div>
-            <div>
-              <Label htmlFor="weekly-target">Weekly Target (minutes)</Label>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              size="sm"
+              className="w-fit gap-2"
+              onClick={() => profileStatus.run(() => updateProfileAction(form))}
+              disabled={profileStatus.state.kind === "saving"}
+            >
+              <Save className="size-3.5" /> Save changes
+            </Button>
+            <SaveStatus state={profileStatus.state} />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Password</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="new-password">New password</Label>
               <Input
-                id="weekly-target"
-                type="number"
-                min={60}
-                value={form.weeklyTargetMinutes}
-                onChange={(e) => setForm((f) => ({ ...f, weeklyTargetMinutes: Number(e.target.value) }))}
+                id="new-password"
+                type="password"
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="confirm-password">Confirm new password</Label>
+              <Input
+                id="confirm-password"
+                type="password"
+                autoComplete="new-password"
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
               />
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Button size="sm" className="w-fit gap-2" onClick={handleSave} disabled={isPending}>
-              <Save className="size-3.5" /> Save Changes
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              size="sm"
+              variant="outline"
+              className="w-fit gap-2"
+              onClick={changePassword}
+              disabled={!password || passwordStatus.state.kind === "saving"}
+            >
+              <KeyRound className="size-3.5" /> Change password
             </Button>
-            {saved ? <span className="text-sm text-success">Saved</span> : null}
+            <SaveStatus state={passwordStatus.state} />
           </div>
         </CardContent>
       </Card>
@@ -116,15 +162,8 @@ export function SettingsForm({ profile, userEmail }: { profile: Profile; userEma
           <CardTitle className="text-base">Appearance</CardTitle>
         </CardHeader>
         <CardContent className="flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">Switch between dark and light mode.</p>
+          <p className="text-sm text-muted-foreground">Dark is the default. Switch to light here.</p>
           <ThemeToggle />
-        </CardContent>
-      </Card>
-
-      <Card className="border-dashed">
-        <CardContent className="py-5 text-sm text-muted-foreground">
-          Notification preferences, data export, and curriculum preferences aren&apos;t built yet — this settings
-          page covers what actually affects the app today (your schedule, timezone, theme, and account).
         </CardContent>
       </Card>
     </div>
