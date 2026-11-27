@@ -47,3 +47,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Downloaded artwork used only for local practice; not ours to republish.
+devjourney-365-practice/html/girl.jpg
