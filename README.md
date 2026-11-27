@@ -1,6 +1,6 @@
 # DevJourney 365
 
-A personal developer-learning dashboard for a 365-day curriculum (Nov 4, 2026 – Nov 3, 2027): JavaScript foundations through full-stack engineering, AI engineering, AI agents, and a startup MVP build. Every page reads and writes real data — there is no mock data path in production code.
+A personal developer-learning dashboard for a 365-day curriculum (Nov 28, 2026 – Nov 27, 2027): JavaScript foundations through full-stack engineering, AI engineering, AI agents, and a startup MVP build. Every page reads and writes real data — there is no mock data path in production code.
 
 **Stack:** Next.js 16 (App Router) · TypeScript (strict) · Tailwind CSS v4 · shadcn/ui (Radix) · Supabase (Postgres + Auth + Row Level Security) · Recharts · React Hook Form + Zod.
 

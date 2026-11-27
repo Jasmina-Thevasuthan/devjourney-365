@@ -5,7 +5,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { TodayView } from "@/components/today/today-view";
 import { getDailyLearningData } from "@/lib/daily-learning-data";
 import { getLearnerStartDate, getProfile } from "@/lib/profile-data";
-import { formatLearningDate, getCurrentDayNumber, getDateForDay, PROGRAM_LENGTH_DAYS } from "@/lib/learning-date";
+import {
+  formatLearningDate,
+  getCurrentDayNumber,
+  getDateForDay,
+  hasProgramStarted,
+  PROGRAM_LENGTH_DAYS,
+} from "@/lib/learning-date";
 import { getPhaseForDay } from "@/config/phases";
 
 // Reads live progress and "today"'s date on every request — must never be statically cached.
@@ -58,6 +64,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
       hasPrevDay={data.hasPrevDay}
       hasNextDay={data.hasNextDay}
       dailyTargetMinutes={profile.dailyTargetMinutes}
+      programStarted={hasProgramStarted(startDate)}
     />
   );
 }

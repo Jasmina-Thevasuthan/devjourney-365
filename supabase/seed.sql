@@ -35,7 +35,7 @@ insert into public.profiles (id, display_name, start_date, daily_target_minutes,
 values (
   'a0000000-0000-0000-0000-000000000001',
   'Learner',
-  '2026-11-04',
+  '2026-11-28',
   180,
   1260,
   'Asia/Colombo'

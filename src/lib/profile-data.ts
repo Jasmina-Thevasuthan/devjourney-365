@@ -30,7 +30,7 @@ export async function getProfile(): Promise<Profile> {
 
   return {
     displayName: data?.display_name ?? "Learner",
-    startDate: data?.start_date ?? "2026-11-04",
+    startDate: data?.start_date ?? "2026-11-28",
     dailyTargetMinutes: data?.daily_target_minutes ?? 180,
     weeklyTargetMinutes: data?.weekly_target_minutes ?? 1260,
     timezone: data?.timezone ?? "Asia/Colombo",

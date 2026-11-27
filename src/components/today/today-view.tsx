@@ -24,6 +24,8 @@ export type TodayViewProps = {
   hasPrevDay: boolean;
   hasNextDay: boolean;
   dailyTargetMinutes: number;
+  /** False before the start date: Day 1 is shown as a preview of what starts tomorrow. */
+  programStarted: boolean;
 };
 
 function Section({
@@ -63,6 +65,7 @@ export function TodayView({
   hasPrevDay,
   hasNextDay,
   dailyTargetMinutes,
+  programStarted,
 }: TodayViewProps) {
   const dayNumber = day.dayNumber;
   const isToday = dayNumber === currentDayNumber;
@@ -90,7 +93,7 @@ export function TodayView({
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{day.topic}</h1>
           {day.subtopic ? <p className="mt-1 text-muted-foreground">{day.subtopic}</p> : null}
           <p className="mt-1 text-sm text-muted-foreground">
-            {isToday ? "Today · " : ""}
+            {!programStarted ? "Starts " : isToday ? "Today · " : ""}
             {dateLabel} · about {Math.round((day.estimatedMinutes / 60) * 10) / 10}h
           </p>
         </div>
